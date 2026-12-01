@@ -6,9 +6,11 @@ Live app: https://greatness-hub-ops.github.io/gna-athlete/
 
 ## What it does
 
-* Dashboard with a start date picker, countdown to the end date, rotating mindset quotes, daily protocols and the eating plan for the current week.
-* Session timer: 60 minutes of weights, then a notification to move to 30 minutes of core and isometrics. A session only logs as finished when the 90 minutes are done, unless it is cut short for a valid reason (work, emergency, school, family, injury or illness, other).
-* Reports: sessions finished, minutes trained, minutes per week and the full session log.
+* Dashboard with a start date picker, countdown, rotating mindset quotes, the greatness meter, daily core, daily protocols and the fuel rules for the current week.
+* Every session opens with the Creeping Death 1 warm up protocol (full or short on time), then the main block, core and isometrics.
+* A session is done well when every muscle group of the day has at least one set ticked and the athlete answers "Did I give my best today?". Cut short for a valid reason it still counts; with no reason it is logged but not counted. There is no timer.
+* Greatness meter: a daily score out of 100 (session 40, core 15, protocols 20, fuel 15, warm up 5, isometrics 5; recovery days score core, protocols and fuel) averaged over the programme so far.
+* Tracker: daily scores, sessions done well, best effort answers, habits kept and the full session log.
 
 ## Where the data lives
 
