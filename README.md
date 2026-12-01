@@ -19,3 +19,13 @@ To create the token: GitHub, Settings, Developer settings, Fine grained tokens, 
 ## Editing the programme
 
 All programme content (sessions, core, isometrics, mobility, eating plan, quotes) sits in the PROGRAMME DATA block at the top of the script in `index.html`.
+
+## Kuhle: Off Season Builder (`/kuhle/`)
+
+Live: https://greatness-hub-ops.github.io/gna-athlete/kuhle/
+
+* Start 2 December 2026, end date set by the athlete in Profile (default 12 January 2027). Weeks are split in half: hypertrophy (Creeping Death) first, then strength and power.
+* Six sessions a week Monday to Saturday: four gym sessions and two running blocks (intervals, tempo and shuttles, Bronco, repeat sprints). Sunday afternoon is a light session.
+* Usual days off (Hamiltons, school) are set in Profile; one off clashes are ticked on the day. The week rebuilds around them: running blocks double up with an upper body day, and anything left is shown as still owed.
+* A session counts only once it passes 1 hour and closes itself at 1 hour 30.
+* Data file: `athletes/<name>-off-season.json` in `gna-athlete-data`.
