@@ -31,3 +31,12 @@ Live: https://greatness-hub-ops.github.io/gna-athlete/kuhle/
 * Usual days off (Hamiltons, school) are set in Profile; one off clashes are ticked on the day. The week rebuilds around them: running blocks double up with an upper body day, and anything left is shown as still owed.
 * A session counts only once it passes 1 hour and closes itself at 1 hour 30.
 * Data file: `athletes/<name>-off-season.json` in `gna-athlete-data`.
+
+## Recalibration and Birthday Bash (root app, default programme)
+
+* 22 to 27 Dec: Wake up week, very light 30 to 60 minute sessions. Christmas Day and Sunday rest.
+* 28 Dec to 2 Jan: Flow week, light gym at about 6 out of 10 and easy running. 29 Dec is a travel day off.
+* 3 to 10 Jan: summer camp, no sessions; core, mobility and fuel still score.
+* From 11 Jan: Birthday Bash build (Base, Build, Peak, then Bash week). Mon Strength A, Tue 1 km repeats, Wed recovery, Thu Strength B, Fri tempo, Sat Bash simulation (4 rounds rising to 14), Sun rest.
+* The Bash: 26 rounds of 1 km plus 3 exercises. The date and the 3 exercises are set in Profile; the build resizes to fit the date (default 10 weeks, Bash on 20 Mar 2027).
+* Profile switches between this and the Foundation Builder; both logs are kept.
