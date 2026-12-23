@@ -349,7 +349,7 @@ const BUILTIN=[
 ];
 
 /* ===================================================================== */
-const APP_VERSION="2026.12.23.4";
+const APP_VERSION="2026.12.23.5";
 /* SIGN IN AND SYNC (Firebase). Paste the web app config from the Firebase console here.
    Google sign in works on every device. Apple sign in also needs an Apple Developer account: set APPLE_ON to true once it is added in Firebase. */
 const FIREBASE_CONFIG={apiKey:"AIzaSyBt2bSih8SeEN05OipUod2JwqI4IE9l5hc",authDomain:"gna-power-station.firebaseapp.com",projectId:"gna-power-station",storageBucket:"gna-power-station.firebasestorage.app",messagingSenderId:"517316109248",appId:"1:517316109248:web:8249da258c2ec9c7ab1e25"};
@@ -625,7 +625,11 @@ function parseLine(line){
 }
 
 /* ===== IMPORT FROM A LINK OR PASTED TEXT ===== */
-const PROXIES=[u=>"https://api.allorigins.win/raw?url="+encodeURIComponent(u),u=>"https://corsproxy.io/?url="+encodeURIComponent(u),u=>"https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(u)];
+const PROXIES=[
+ {u:u=>"https://api.allorigins.win/raw?url="+encodeURIComponent(u)},
+ {u:u=>"https://r.jina.ai/"+u,h:{"X-Return-Format":"html"}},
+ {u:u=>"https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(u)},
+ {u:u=>"https://corsproxy.io/?url="+encodeURIComponent(u)}];
 const clean=x=>{const d=document.createElement("textarea");d.innerHTML=String(x||"").replace(/<[^>]+>/g," ");return d.value.replace(/\s+/g," ").trim();};
 const isoMin=d=>{const m=String(d||"").match(/P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?/);if(!m)return 0;return (+m[1]||0)*1440+(+m[2]||0)*60+(+m[3]||0);};
 const minTxt=n=>!n?"":n>=60?Math.floor(n/60)+" hr"+(n%60?" "+n%60+" min":""):n+" min";
@@ -668,7 +672,7 @@ function fromText(txt,url){
 }
 async function importUrl(url){
  let last="";
- for(const px of PROXIES){try{const r=await fetch(px(url));if(!r.ok){last="HTTP "+r.status;continue;}const html=await r.text();if(html.length<200){last="empty";continue;}
+ for(const px of PROXIES){try{const r=await fetch(px.u(url),px.h?{headers:px.h}:{});if(!r.ok){last="HTTP "+r.status;continue;}const html=await r.text();if(html.length<200){last="empty";continue;}
    const rec=fromLd(html,url); if(rec) return rec; return {none:1};}catch(e){last=e.message;}}
  return {fail:last};
 }
