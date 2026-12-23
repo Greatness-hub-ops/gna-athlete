@@ -349,15 +349,16 @@ const BUILTIN=[
 ];
 
 /* ===================================================================== */
-const APP_VERSION="2026.12.23.6";
+const APP_VERSION="2026.12.23.7";
 /* SIGN IN AND SYNC (Firebase). Paste the web app config from the Firebase console here.
    Google sign in works on every device. Apple sign in also needs an Apple Developer account: set APPLE_ON to true once it is added in Firebase. */
 const FIREBASE_CONFIG={apiKey:"AIzaSyBt2bSih8SeEN05OipUod2JwqI4IE9l5hc",authDomain:"gna-power-station.firebaseapp.com",projectId:"gna-power-station",storageBucket:"gna-power-station.firebasestorage.app",messagingSenderId:"517316109248",appId:"1:517316109248:web:8249da258c2ec9c7ab1e25"};
 const APPLE_ON=false;
 const K="gna-powerstation-v1";
 const load=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}};
-let S=Object.assign({mine:[],edits:{},hidden:[],list:{},got:{},tick:{},tab:null},load());
-const SYNC_KEYS=["mine","edits","hidden","list","got","home","serv","tick"];
+let S=Object.assign({mine:[],edits:{},hidden:[],list:{},got:{},tick:{},dish:{},tab:null},load());
+S.dish=S.dish||{};
+const SYNC_KEYS=["mine","edits","hidden","list","got","home","serv","tick","dish"];
 let FB=null, user=null, docRef=null, unsub=null, pushT=null, lastSync=null, syncErr="";
 const save=()=>{S.updated=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){} if(user&&docRef){clearTimeout(pushT);pushT=setTimeout(push,500);}};
 function pack(){const o={};SYNC_KEYS.forEach(k=>o[k]=S[k]);return JSON.stringify(o);}
@@ -370,11 +371,18 @@ function startSync(u){docRef=FB.firestore().collection("powerstation").doc(u.uid
  }).catch(e=>{syncErr=e.message;paintMe();});}
 function loadFirebase(){if(!FIREBASE_CONFIG||FB)return;const v="10.12.2",libs=["app","auth","firestore"];
  const next=i=>{if(i===libs.length){FB=firebase;FB.initializeApp(FIREBASE_CONFIG);
+   FB.auth().getRedirectResult().catch(()=>{});
    FB.auth().onAuthStateChanged(u=>{user=u;if(unsub){unsub();unsub=null;}docRef=null;if(u)startSync(u);render();});return;}
   const sc=document.createElement("script");sc.src=`https://www.gstatic.com/firebasejs/${v}/firebase-${libs[i]}-compat.js`;sc.onload=()=>next(i+1);sc.onerror=()=>{syncErr="Couldn't reach Google sign in. Check your connection.";paintMe();};document.head.appendChild(sc);};
  next(0);}
 function signIn(kind){if(!FB)return;const prov=kind==="apple"?new FB.auth.OAuthProvider("apple.com"):new FB.auth.GoogleAuthProvider();
- FB.auth().signInWithPopup(prov).catch(e=>{if(/popup/i.test(e.code||""))FB.auth().signInWithRedirect(prov);else{syncErr=e.message;render();}});}
+ prov.setCustomParameters({prompt:"select_account"});
+ FB.auth().signInWithPopup(prov).catch(e=>{const c=e.code||"";
+  syncErr=c==="auth/popup-blocked"?"Your browser blocked the Google sign in window. Allow pop-ups for this site (the icon at the end of the address bar), then tap Continue with Google again."
+   :/popup-closed|cancelled-popup/.test(c)?"The Google window closed before sign in finished. Tap Continue with Google and pick your account."
+   :c==="auth/network-request-failed"?"No connection to Google. Check your internet and try again."
+   :"Sign in didn't work ("+c.replace("auth/","")+"). Try again, or tell Claude this code.";
+  render();});}
 function paintMe(){const l=document.getElementById("melab"),d=document.getElementById("medot");if(!l)return;
  l.textContent=user?(user.displayName||"Me").split(" ")[0]:"Sign in";d.hidden=!user; if(view==="me"&&!editing){const st=document.getElementById("syncst");if(st)st.innerHTML=syncTxt();}}
 const syncTxt=()=>syncErr?`<span class="red">${esc(syncErr)}</span>`:lastSync?`Synced ${lastSync.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}. Changes show on your other devices within seconds.`:"Syncing…";
@@ -412,6 +420,18 @@ const app=document.getElementById("app");
 const ic=r=>{const t=(r.tags||[]).join(" ").toLowerCase();return t.includes("christmas")?"red":t.includes("lamb")||t.includes("beef")?"cream":t.includes("chicken")?"":"green"};
 const card=r=>`<button class="rc" data-open="${esc(r.id)}"><span class="ic ${ic(r)}">${esc((r.title||"?").trim()[0].toUpperCase())}</span><span><b>${esc(r.title)}</b><small>${esc([r.prep&&("Prep "+r.prep),r.cook&&("Cook "+r.cook)].filter(Boolean).join(" · ")||r.by||"")}</small></span><span class="go" aria-hidden="true">›</span></button>`;
 
+/* which recipe sits under a Christmas menu dish */
+const dishRecipe=d=>(d.rid&&byId(d.rid))||(S.dish[d.t]&&byId(S.dish[d.t]))||all().find(x=>x.tab==="christmas"&&x.title.toLowerCase()===d.t.toLowerCase());
+const menuDishes=()=>XMAS.flatMap(dy=>dy.courses.flatMap(c=>c.d.filter(d=>!d.none&&!d.rid).map(d=>({t:d.t,day:dy.day,c:c.c}))));
+const dishCard=(t,r)=>`<button class="rc" data-open="${esc(r.id)}"><span class="ic ${ic(r)}">${esc(t.trim()[0].toUpperCase())}</span><span><b>${esc(t)}</b><small>${r.title.toLowerCase()!==t.toLowerCase()?esc(r.title)+" · ":""}${esc([r.prep&&("Prep "+r.prep),r.cook&&("Cook "+r.cook)].filter(Boolean).join(" · ")||"Recipe ready")}</small></span><span class="go" aria-hidden="true">›</span></button>`;
+/* one off tidy: link a saved Christmas recipe to the empty menu dish it clearly belongs to */
+(function(){const stop=new Set(["with","and","the","fried","from","easy","best","recipe","crispy"]);
+ const words=t=>t.toLowerCase().match(/[a-z]{4,}/g)?.filter(w=>!stop.has(w))||[];
+ const used=new Set(Object.values(S.dish));
+ menuDishes().forEach(d=>{ if(dishRecipe(d))return; const dw=words(d.t);
+  const cands=S.mine.filter(r=>r.tab==="christmas"&&!used.has(r.id)).filter(r=>{const rw=words(r.title);const hit=dw.filter(w=>rw.includes(w)||rw.includes(w.replace(/s$/,""))||rw.includes(w+"s"));return hit.length>=2||hit.some(w=>w.length>=6);});
+  if(cands.length){const r=cands[cands.length-1];S.dish[d.t]=r.id;used.add(r.id);}});
+ try{localStorage.setItem(K,JSON.stringify(S))}catch(e){} })();
 function book(){
  const tab=TABS.find(t=>t.id===S.tab)||TABS[0];
  let h=`<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label for="q" style="position:absolute;left:-9999px">Search recipes</label><input id="q" type="search" placeholder="Search every recipe" value="${esc(q)}"></div>`;
@@ -427,8 +447,8 @@ function book(){
   const linked=new Set();
   XMAS.forEach(dy=>{ h+=`<div class="day"><h2 class="script">${esc(dy.day)}</h2></div>`;
    dy.courses.forEach(c=>{ h+=`<div class="course mono red">${esc(c.c)}</div><div class="rlist">`;
-    c.d.forEach(d=>{ const r=d.rid&&byId(d.rid)||all().find(x=>x.tab==="christmas"&&x.title.toLowerCase()===d.t.toLowerCase());
-     if(r){linked.add(r.id);h+=card(r);}
+    c.d.forEach(d=>{ const r=dishRecipe(d);
+     if(r){linked.add(r.id);h+=dishCard(d.t,r);}
      else if(d.none) h+=`<div class="rc todo" style="cursor:default"><span class="ic">✓</span><span><b>${esc(d.t)}</b><small>No recipe needed</small></span></div>`;
      else h+=`<button class="rc todo" data-addfor="${esc(d.t)}"><span class="ic">+</span><span><b>${esc(d.t)}</b><small>Recipe to add</small></span><span class="go">Add</span></button>`; }); h+=`</div>`; }); });
   const extra=mine.filter(r=>!linked.has(r.id));
@@ -591,6 +611,8 @@ function form(r){
  <form id="rf" class="card">
  <label class="f" for="f-title">Recipe name</label><input id="f-title" required value="${esc(t.title||"")}">
  <label class="f" for="f-tab">Tab</label><select id="f-tab">${TABS.map(x=>`<option value="${x.id}" ${x.id===t.tab?"selected":""}>${esc(x.n)}</option>`).join("")}</select>
+ <label class="f" for="f-dish">On the Christmas menu as</label><select id="f-dish"><option value="">Not on the Christmas menu</option>${menuDishes().map(m=>{const cur=t.dish||(t.id&&Object.keys(S.dish).find(k=>S.dish[k]===t.id));return `<option value="${esc(m.t)}" ${cur===m.t?"selected":""}>${esc(m.day+", "+m.c+": "+m.t)}</option>`;}).join("")}</select>
+ <p class="hint">Pick the dish this recipe is for and it shows under that dish on the Christmas tab.</p>
  <label class="f" for="f-by">Short line (e.g. Christmas Day lunch, from a video)</label><input id="f-by" value="${esc(t.by||"")}">
  <div class="two"><div><label class="f" for="f-serves">Serves</label><input id="f-serves" type="number" min="1" value="${esc(t.serves||4)}"></div><div><label class="f" for="f-tags">Tags</label><input id="f-tags" value="${esc((t.tags||[]).join(", "))}" placeholder="Chicken, Air fryer"></div></div>
  <div class="two"><div><label class="f" for="f-prep">Prep time</label><input id="f-prep" value="${esc(t.prep||"")}" placeholder="20 min"></div><div><label class="f" for="f-cook">Cook time</label><input id="f-cook" value="${esc(t.cook||"")}" placeholder="40 min"></div></div>
@@ -691,7 +713,7 @@ function readForm(old){
  if(g.i.length) groups.push(g);
  const steps=v("f-steps").split("\n").map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/\[(\d+)\s*min\]\s*$/i);return m?{t:x.slice(0,m.index).trim(),m:+m[1]}:{t:x}});
  const id=old&&old.id||v("f-title").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Date.now().toString(36);
- return {id,mine:old?old.mine:1,tab:v("f-tab"),title:v("f-title").trim(),by:v("f-by").trim(),serves:Math.max(1,+v("f-serves")||1),prep:v("f-prep").trim(),cook:v("f-cook").trim(),
+ return {id,dish:v("f-dish"),mine:old?old.mine:1,tab:v("f-dish")?"christmas":v("f-tab"),title:v("f-title").trim(),by:v("f-by").trim(),serves:Math.max(1,+v("f-serves")||1),prep:v("f-prep").trim(),cook:v("f-cook").trim(),
   tags:v("f-tags").split(",").map(x=>x.trim()).filter(Boolean),groups,steps,notes:v("f-notes").split("\n").map(x=>x.trim()).filter(Boolean)};
 }
 
@@ -718,6 +740,7 @@ function render(){
  const qi=document.getElementById("q"); if(qi){qi.oninput=e=>{q=e.target.value;const p=qi.selectionStart;render();const n2=document.getElementById("q");n2.focus();n2.setSelectionRange(p,p);};}
  const rf=document.getElementById("rf"); if(rf) rf.onsubmit=e=>{e.preventDefault();const old=editing.id?editing:null;const r=readForm(old);
   if(!r.groups.length||!r.steps.length){alert("Add at least one ingredient and one step.");return;}
+  Object.keys(S.dish).forEach(k=>{if(S.dish[k]===r.id)delete S.dish[k];}); if(r.dish) S.dish[r.dish]=r.id; delete r.dish; delete r.imported;
   if(r.mine){S.mine=S.mine.filter(x=>x.id!==r.id);S.mine.push(r);} else S.edits[r.id]=r;
   save();editing=null;open=r.id;view="book";S.tab=r.tab;render();scrollTo(0,0);};
  const imp=document.getElementById("imp"); if(imp) imp.onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);if(!d||!Array.isArray(d.mine))throw 0;S=Object.assign(S,d);save();editing=null;render();alert("Backup loaded.");}catch(x){alert("That file isn't a Power Station backup.");}};rd.readAsText(f);};
@@ -733,15 +756,15 @@ document.addEventListener("click",e=>{
   importUrl(u).then(rec=>{b.disabled=false;b.textContent="Import";
    if(rec.fail){msg.innerHTML='<span class="red">Couldn\'t open that page ('+esc(rec.fail)+'). Try again, or paste the recipe text below.</span>';return;}
    if(rec.none){msg.innerHTML='<span class="red">That page has no recipe the app can read. Videos on Instagram or TikTok usually don\'t. Copy the caption and paste it below.</span>';document.querySelector(".pastebox").open=true;if(rec.caption)document.getElementById("imp-text").value=rec.caption;return;}
-   if(editing&&editing.tab) rec.tab=editing.tab; editing=rec; render(); scrollTo(0,0);});return;}
+   if(editing&&editing.tab) rec.tab=editing.tab; if(editing&&editing.dish){rec.dish=editing.dish;rec.tab="christmas";} editing=rec; render(); scrollTo(0,0);});return;}
  if(d.importtext!=null){const t=document.getElementById("imp-text").value;if(t.trim().length<20)return;const u=(document.getElementById("imp-url").value||"").trim();
-  const rec=fromText(t,/^https?:/.test(u)?u:""); if(editing&&editing.tab) rec.tab=editing.tab; editing=rec;render();scrollTo(0,0);return;}
+  const rec=fromText(t,/^https?:/.test(u)?u:""); if(editing&&editing.tab) rec.tab=editing.tab; if(editing&&editing.dish){rec.dish=editing.dish;rec.tab="christmas";} editing=rec;render();scrollTo(0,0);return;}
  if(d.signin){syncErr="";signIn(d.signin);return;}
  if(d.signout!=null){FB.auth().signOut();return;}
  if(d.tab){S.tab=d.tab;save();render();return;}
  if(d.open){open=d.open;view="book";render();scrollTo(0,0);return;}
  if(d.back!=null){if(editing){editing=null;}else open=null;render();scrollTo(0,0);return;}
- if(d.addfor){editing={title:d.addfor,tab:"christmas"};render();scrollTo(0,0);return;}
+ if(d.addfor){editing={title:d.addfor,tab:"christmas",dish:d.addfor};render();scrollTo(0,0);return;}
  if(d.addtab){editing={tab:d.addtab,title:""};render();scrollTo(0,0);return;}
  if(d.sv){const r=byId(open);S.serv=S.serv||{};const cur=S.serv[r.id]||r.serves;S.serv[r.id]=Math.max(1,cur+ +d.sv);save();render();return;}
  if(d.ing){const [id,k]=d.ing.split("|");S.tick[id]=S.tick[id]||{};S.tick[id][k]=!S.tick[id][k];save();render();return;}
@@ -753,7 +776,7 @@ document.addEventListener("click",e=>{
  if(d.tmr){const k=d.tmr;if(T[k]){delete T[k];b.className="tmr";b.textContent="Start "+d.min+" min timer";}else{T[k]={end:Date.now()+d.min*60000};tick();}return;}
  if(d.edit){editing=byId(d.edit);render();scrollTo(0,0);return;}
  if(d.reset){delete S.edits[d.reset];save();render();return;}
- if(d.del){if(confirm("Delete this recipe from the Power Station?")){S.mine=S.mine.filter(r=>r.id!==d.del);delete S.list[d.del];save();open=null;render();}return;}
+ if(d.del){if(confirm("Delete this recipe from the Power Station?")){S.mine=S.mine.filter(r=>r.id!==d.del);delete S.list[d.del];Object.keys(S.dish).forEach(k=>{if(S.dish[k]===d.del)delete S.dish[k];});save();open=null;render();}return;}
  if(d.export!=null){const blob=new Blob([JSON.stringify({mine:S.mine,edits:S.edits,hidden:S.hidden,serv:S.serv||{}},null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="gna-power-station-backup.json";a.click();return;}
  if(d.rtog){if(S.list[d.rtog]!=null)delete S.list[d.rtog];else S.list[d.rtog]=1;save();render();return;}
  if(d.home){S.home=S.home||{};S.home[d.home]=!S.home[d.home];if(!S.home[d.home])delete S.home[d.home];save();render();return;}
