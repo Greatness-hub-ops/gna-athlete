@@ -40,3 +40,14 @@ Live: https://greatness-hub-ops.github.io/gna-athlete/kuhle/
 * From 11 Jan: Birthday Bash build (Base, Build, Peak, then Bash week). Mon Strength A, Tue 1 km repeats, Wed recovery, Thu Strength B, Fri tempo, Sat Bash simulation (4 rounds rising to 14), Sun rest.
 * The Bash: 26 rounds of 1 km plus 3 exercises. The date and the 3 exercises are set in Profile; the build resizes to fit the date (default 10 weeks, Bash on 20 Mar 2027).
 * Profile switches between this and the Foundation Builder; both logs are kept.
+
+## The GNA Power Station (`/powerstation/`)
+
+Live: https://greatness-hub-ops.github.io/gna-athlete/powerstation/
+
+Chiky's cookbook, powered by GNA. A personal app, not for sale.
+
+* Tabs: Christmas (Nkalashe's Christmas Menu 2026, every dish with its recipe or a slot to add it), Everyday, and one tab per GNA programme (Foundation Builder, Recalibration and Birthday Bash, Off Season Builder) showing that programme's fuel rules with recipes that fit it.
+* Each recipe: servings scaling, ingredient tick off, step timers, notes, edit.
+* Shopping list combines the recipes you add and scales them to your servings; copy or share it from the phone.
+* Built in recipes sit in the COOKBOOK DATA block at the top of the script in `powerstation/index.html`. Recipes added in the app are saved on the phone; use Add, Backup to save or load a backup file.

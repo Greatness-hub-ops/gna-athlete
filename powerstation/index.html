@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The GNA Power Station | Cookbook</title>
+<meta name="theme-color" content="#17130F">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&family=Bebas+Neue&family=Shrikhand&family=Space+Mono:wght@400;700&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#17130F; --ink2:#221C16; --ink3:#2E261E; --line:#3A3027;
+  --cream:#F4E8D0; --cream2:#CBBFA6; --mute:#8F8573;
+  --gold:#F4B41A; --red:#D42A1E; --amber:#B9560B; --blue:#2C5DA9; --green:#2E8B4E;
+  --r:26px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:#0E0B08}
+body{font-family:Archivo,system-ui,sans-serif;color:var(--cream);background:var(--ink);max-width:480px;margin:0 auto;min-height:100vh;padding:18px 16px 120px;position:relative;line-height:1.4}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--cream);background:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;width:100%}
+textarea{min-height:120px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-weight:400}
+.disp{font-family:Shrikhand,serif;line-height:.95;letter-spacing:.5px}
+.bebas{font-family:"Bebas Neue",sans-serif;letter-spacing:1.5px}
+.mono{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.script{font-family:Yellowtail,cursive}
+.mute{color:var(--mute)} .gold{color:var(--gold)} .red{color:var(--red)}
+.view{display:none} .view.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.top img{width:52px;height:52px;display:block}
+.top b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:17px;display:block;letter-spacing:.3px}
+.top span{font-size:13px;color:var(--cream2)}
+
+.hero{background:var(--gold);color:var(--ink);border-radius:var(--r);position:relative;overflow:hidden;min-height:170px;padding:20px;margin-bottom:14px}
+.hero h1{font-size:36px;max-width:64%}
+.hero p{font-weight:600;font-size:13.5px;margin-top:8px;max-width:62%}
+.hero img{position:absolute;right:-30px;top:50%;transform:translateY(-50%) rotate(-8deg);width:180px;filter:drop-shadow(0 8px 0 rgba(23,19,15,.25))}
+.hero.xmas{background:var(--red);color:var(--cream)}
+
+.search{position:relative;margin-bottom:12px}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--mute)}
+.search input{padding-left:42px;border-radius:999px}
+
+.tabs{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;margin:0 -16px 8px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:1.5px solid var(--line);border-radius:999px;padding:10px 15px;font-size:13px;font-weight:600;color:var(--cream2);min-height:44px}
+.tabs button.on{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.tabs button.xm.on{background:var(--red);border-color:var(--red);color:var(--cream)}
+
+.card{background:var(--ink2);border-radius:var(--r);padding:18px;margin-bottom:12px;border:1px solid var(--line)}
+.sech{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 2px 12px}
+.sech h3{font-family:"Archivo Black",sans-serif;font-size:21px}
+.day h2{font-size:30px;color:var(--gold);margin:26px 2px 4px}
+.course{margin:14px 2px 8px}
+
+.rc{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--ink2);border:1px solid var(--line);border-radius:22px;padding:14px 16px;margin-bottom:9px;min-height:64px}
+.rc .ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-family:"Bebas Neue";font-size:22px;color:var(--ink);background:var(--gold)}
+.rc .ic.red{background:var(--red);color:var(--cream)} .rc .ic.cream{background:var(--cream)} .rc .ic.blue{background:var(--blue);color:var(--cream)} .rc .ic.green{background:var(--green);color:var(--cream)}
+.rc b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:15px;display:block;line-height:1.2}
+.rc small{display:block;color:var(--cream2);font-size:12px;margin-top:3px}
+.rc .go{margin-left:auto;font-family:"Bebas Neue";font-size:22px;color:var(--gold);flex:none}
+.rc.todo{background:none;border-style:dashed}
+.rc.todo .ic{background:var(--ink3);color:var(--mute)}
+.rc.todo .go{color:var(--mute);font-family:Archivo;font-size:12px;font-weight:600}
+
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:600;background:var(--ink3);color:var(--cream2);margin:2px 4px 2px 0}
+.pill.g{background:var(--gold);color:var(--ink)} .pill.r{background:var(--red);color:var(--cream)}
+
+ul.plain,ol.plain{padding-left:20px;font-size:14px} ul.plain li,ol.plain li{padding:4px 0}
+.note{font-size:12.5px;color:var(--cream2);background:var(--ink);border-left:3px solid var(--gold);border-radius:8px;padding:10px 12px;margin:10px 0}
+.note.r{border-color:var(--red)}
+.empty{text-align:center;color:var(--mute);font-size:14px;padding:22px 10px;border:1.5px dashed var(--line);border-radius:22px;margin-bottom:10px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:var(--cream);font-family:"Archivo Black",sans-serif;font-size:13px;letter-spacing:.6px;text-transform:uppercase;padding:13px 20px;border-radius:999px;min-height:46px}
+.btn.gold{background:var(--gold);color:var(--ink)} .btn.red{background:var(--red);color:var(--cream)}
+.btn.ghost{background:none;border:1.5px solid var(--line);color:var(--cream)}
+.btn.full{width:100%}
+.btn.sm{padding:9px 14px;font-size:11.5px;min-height:40px}
+.row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+
+/* recipe page */
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--cream2);font-weight:600;font-size:14px;margin-bottom:12px;min-height:44px}
+.rh{background:var(--gold);color:var(--ink);border-radius:var(--r);padding:20px;margin-bottom:12px}
+.rh.xmas{background:var(--red);color:var(--cream)}
+.rh h1{font-size:30px}
+.rh .by{font-family:Yellowtail,cursive;font-size:22px;margin-top:6px}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.meta div{background:var(--ink2);border:1px solid var(--line);border-radius:20px;padding:12px 8px;text-align:center}
+.meta b{font-family:"Bebas Neue";font-size:28px;line-height:1;display:block;color:var(--gold);font-weight:400}
+.meta span{font-size:11px;color:var(--cream2)}
+.serves{display:flex;align-items:center;justify-content:center;gap:4px}
+.serves button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);font-weight:700;font-size:18px;line-height:1}
+.chk{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);width:100%;text-align:left;min-height:44px}
+.chk:last-child{border:0}
+.chk .box{flex:none;width:24px;height:24px;border-radius:8px;border:1.5px solid var(--mute);display:grid;place-items:center;margin-top:1px}
+.chk.on .box{background:var(--gold);border-color:var(--gold)}
+.chk.on .box:after{content:"";width:10px;height:5px;border-left:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(-45deg) translateY(-1px)}
+.chk.on span{color:var(--mute);text-decoration:line-through}
+.chk span{font-size:14.5px} .chk q{quotes:none;font-weight:700;color:var(--gold)} .chk.on q{color:var(--mute)}
+.chk small{display:block;color:var(--mute);font-size:12px;text-decoration:none}
+.grp{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--red);margin:14px 0 2px}
+.grp:first-child{margin-top:0}
+.step{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border:0}
+.step .n{flex:none;font-family:"Bebas Neue";font-size:30px;line-height:.9;color:var(--gold);width:28px}
+.step p{font-size:14.5px}
+.step.done p{color:var(--mute)}
+.tmr{margin-top:8px;display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--gold);color:var(--gold);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;min-height:40px}
+.tmr.run{background:var(--gold);color:var(--ink)}
+.tmr.end{background:var(--red);border-color:var(--red);color:var(--cream);animation:pulse 1s ease 3}
+@keyframes pulse{50%{transform:scale(1.05)}}
+
+/* list */
+.lrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.lrow:last-child{border:0}
+
+/* form */
+label.f{display:block;font-size:12px;color:var(--cream2);margin:14px 2px 6px;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{font-size:12px;color:var(--mute);margin:6px 2px 0}
+
+nav{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(448px,calc(100% - 32px));background:#0B0907;border:1px solid var(--line);border-radius:999px;padding:7px;display:grid;grid-template-columns:repeat(3,1fr);z-index:20}
+nav button{height:54px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:7px;color:var(--cream2);font-weight:600;font-size:12.5px}
+nav button svg{width:21px;height:21px;flex:none}
+nav button.on{background:var(--gold);color:var(--ink)}
+nav .badge{background:var(--red);color:var(--cream);border-radius:999px;font-size:10.5px;padding:1px 6px;font-weight:700}
+.foot{text-align:center;font-size:12px;color:var(--mute);margin-top:26px}
+.foot b{color:var(--gold);font-weight:700}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <img src="../roundel.png" alt="GNA Performance">
+  <div><b>THE GNA POWER STATION</b><span>Chiky's cookbook. Powered by GNA</span></div>
+</header>
+
+<main id="app"></main>
+
+<nav aria-label="Main">
+  <button data-nav="book" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2.5z"/><path d="M20 19v3H6"/></svg>Cookbook</button>
+  <button data-nav="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg>List <span class="badge" id="lc" hidden></span></button>
+  <button data-nav="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button>
+</nav>
+
+<script>
+/* =====================================================================
+   COOKBOOK DATA
+   Tabs, the Christmas menu and the built in recipes all live here.
+   Recipes added in the app are saved on the phone and merged in.
+   Quantities: q (number), u (unit), t (item), n (note).
+   ===================================================================== */
+const TABS=[
+ {id:"christmas",n:"Christmas",xm:1},
+ {id:"everyday",n:"Everyday"},
+ {id:"foundation",n:"Foundation Builder",prog:1},
+ {id:"bash",n:"Recalibration and Birthday Bash",prog:1},
+ {id:"offseason",n:"Off Season Builder",prog:1}
+];
+
+/* Fuel rules copied from the programmes in the GNA Athlete app (../ and ../kuhle/) */
+const PROG={
+ foundation:{t:"7 Week Foundation Builder",d:"The GNA Athlete foundation programme. Cook to these rules.",app:"../",
+  sets:[
+   {n:"Eating plan, weeks 1 to 4",l:["No eating after 22:00","No sugar (desserts, juice that is not 100% juice, cool drinks)","No fast food","No fatty or oily snacks (chips, biscuits and so on)","8 hours of sleep","2 L of water","Only 3 meals"]},
+   {n:"Eating plan, weeks 5 to 7",l:["No eating after 21:30","No fast food","No sugar","No fatty or oily snacks","No artificial sweeteners, ingredients checked","8 hours of sleep","Water bottle carried, 2 L or more","3 meals","Cold shower"]},
+   {n:"Non negotiable",r:1,l:["Protein at every meal","No seconds","Plate never overflowing","Fuel the body, not the pleasures"]}]},
+ bash:{t:"Recalibration and Birthday Bash",d:"Holiday recalibration from 22 December, then the Birthday Bash build from 11 January.",app:"../",
+  sets:[
+   {n:"Recalibration and summer camp, 22 Dec to 10 Jan",l:["Protein at every meal","No seconds","Plate never overflowing","2 L of water","8 hours of sleep","Fuel the body, not the pleasures"]},
+   {n:"Birthday Bash build, from 11 Jan",l:["No eating after 21:30","No fast food","No sugar","No fatty or oily snacks","No artificial sweeteners, ingredients checked","8 hours of sleep","Water bottle carried, 2 L or more","3 meals","Cold shower","Carbs on the plate the night before the long Saturday"]},
+   {n:"Non negotiable",r:1,l:["Protein at every meal","No seconds","Plate never overflowing","Fuel the body, not the pleasures"]}]},
+ offseason:{t:"Off Season Builder",d:"Kuhle's off season. The goal is to gain, so eat often and eat enough.",app:"../kuhle/",
+  sets:[
+   {n:"Fuel to gain",l:["3 main meals and 2 to 3 snacks every day. Never skip breakfast","Protein at every meal and every snack","Carbs on every plate: rice, pap, potatoes, oats, bread or pasta","Eat within an hour of finishing training","Something before bed: a glass of milk or a peanut butter sandwich","Drink 2 to 3 L of water daily","Sleep 8 to 9 hours","Fast food and sugary drinks stay the exception, not the fuel","Weigh in once a week, same day, same time"]},
+   {n:"Non negotiable",r:1,l:["Protein at every meal","Fuel the body, not the pleasures."]}],
+  warn:"This eating guide was drafted as a starting point. Coach to confirm."}
+};
+
+/* Nkalashe's Christmas Menu 2026. rid links a dish to its recipe. */
+const XMAS=[
+ {day:"Christmas Eve",courses:[
+   {c:"Main",d:[{t:"Hot honey lollipop fried chicken",rid:"hot-honey-lollipop-chicken"},{t:"Air fried potato wedges"}]},
+   {c:"Dessert",d:[{t:"Biscoff banana pudding"}]}]},
+ {day:"Christmas Day",courses:[
+   {c:"Breakfast",d:[{t:"French toast and maple syrup with beef bacon and fruit"}]},
+   {c:"Lunch",d:[{t:"Gammon"},{t:"Chiky's lamb chops with mint chimichurri",rid:"chikys-lamb-chops"},{t:"Oven roasted veggies"},{t:"Boiled and fried potatoes"}]},
+   {c:"Dessert",d:[{t:"Peppermint tart"},{t:"Ice cream and waffles with chocolate syrup"}]},
+   {c:"Dinner",d:[{t:"Leftovers of everything",none:1}]}]}
+];
+
+const BUILTIN=[
+ {id:"hot-honey-lollipop-chicken",tab:"christmas",title:"Hot Honey Lollipop Fried Chicken",by:"Christmas Eve main",serves:6,prep:"30 min + marinate",cook:"45 min",tags:["Chicken","Fried","Christmas Eve"],
+  groups:[
+   {n:"Chicken",i:[{q:12,t:"chicken drumsticks",n:"amount not in the original recipe: this much coating does 10 to 12"}]},
+   {n:"Marinade",i:[{q:475,u:"ml",t:"buttermilk",n:"16 oz, so one 500 ml carton"},{q:1.25,u:"tsp",t:"fine sea salt",n:"or 2 tsp kosher or coarse salt"},{q:2,u:"tsp",t:"garlic powder"},{q:2,u:"tsp",t:"onion powder"},{q:2,u:"tsp",t:"paprika"},{q:1,u:"tsp",t:"cayenne pepper"},{q:1,u:"tsp",t:"black pepper"},{q:1,u:"tsp",t:"dried oregano",n:"optional"},{t:"hot tomato or chilli sauce",n:"a splash"}]},
+   {n:"Coating",i:[{q:3,u:"cups",t:"cake flour",n:"all purpose flour"},{q:1,u:"tsp",t:"paprika"},{q:0.5,u:"tsp",t:"salt"},{q:1,u:"tsp",t:"onion powder"},{q:1,u:"tsp",t:"garlic powder"},{q:0.5,u:"tsp",t:"black pepper"},{q:1,u:"tsp",t:"baking powder",n:"optional, for a crispier crust"},{t:"vegetable oil",n:"for frying, enough for 5 cm in the pot"}]},
+   {n:"Hot honey sauce",i:[{q:115,u:"g",t:"unsalted butter",n:"½ cup"},{q:125,u:"ml",t:"honey",n:"½ cup"},{q:60,u:"ml",t:"hot sauce",n:"¼ cup"},{q:1,u:"tsp",t:"garlic powder"}]},
+   {n:"To serve",i:[{t:"ranch dressing"}]}],
+  steps:[
+   {t:"Pat the drumsticks dry. Cut around the narrow end of each drumstick, about 4 cm (1½ inches) below the joint. Remove the skin and meat from that section of bone, trim the tendons, and push the rest of the meat down to form the lollipop shape."},
+   {t:"Put the chicken in a bowl with the buttermilk and all the marinade seasonings. Make sure every piece is coated, then refrigerate for at least an hour. Overnight is even better.",m:60},
+   {t:"Mix all the coating ingredients in a separate bowl. Take each drumstick out of the marinade, coat it well in the seasoned flour and shake off the extra. Dip and coat a second time for a thicker crust."},
+   {t:"Heat the oil to 160 to 165°C (325°F). Fry about three drumsticks at a time for 10 to 15 minutes, turning now and then, until golden brown and cooked through. The meat at the bone should read 74°C.",m:12},
+   {t:"For the sauce, put the butter, honey, hot sauce and garlic powder in a small pot over medium low heat. Simmer gently until smooth, glossy and slightly thickened.",m:5},
+   {t:"Brush, drizzle or toss the fried chicken in the hot honey sauce, then serve with ranch."}],
+  notes:["Kosher salt question: yes, normal salt works. Fine sea salt is saltier per spoon than kosher salt, so use about 1¼ tsp of fine salt in place of 2 tsp kosher. Coarse sea salt can go in at the full 2 tsp.","No thermometer for the oil? Drop in a cube of bread. It should turn golden in about 60 seconds.","Ovens are out this year, so keep the fried chicken warm on a rack in the switched off air fryer while you do the next batch."]},
+ {id:"chikys-lamb-chops",tab:"christmas",title:"Chiky's Lamb Chops with Mint Chimichurri",by:"Christmas Day lunch",serves:6,prep:"25 min",cook:"10 min a batch",tags:["Lamb","Air fryer","Christmas Day","No alcohol"],
+  groups:[
+   {n:"Lamb chops",i:[{q:12,t:"lamb loin chops",n:"about 2 a person"},{q:2,u:"tbsp",t:"olive oil"},{q:3,t:"garlic cloves",n:"crushed"},{q:1,u:"tsp",t:"salt"},{q:0.5,u:"tsp",t:"black pepper"}]},
+   {n:"Mint chimichurri",i:[{q:1,u:"cup",t:"fresh mint leaves",n:"finely chopped"},{q:0.5,u:"cup",t:"fresh flat leaf parsley",n:"finely chopped"},{q:3,t:"garlic cloves",n:"finely grated"},{q:1,t:"small red chilli",n:"deseeded and finely chopped"},{q:2,t:"spring onions",n:"finely sliced"},{q:3,u:"tbsp",t:"lemon juice"},{q:1,u:"tsp",t:"lemon zest"},{q:1,u:"tbsp",t:"apple cider vinegar"},{q:2,u:"tsp",t:"honey"},{q:125,u:"ml",t:"extra virgin olive oil"},{q:0.75,u:"tsp",t:"salt"},{q:0.5,u:"tsp",t:"black pepper"}]}],
+  steps:[
+   {t:"Chimichurri first. Finely chop the mint and parsley by hand. A food processor bruises mint and turns it dark."},
+   {t:"In a bowl, mix the garlic, chilli, spring onion, lemon zest, vinegar, honey and salt until the salt and honey dissolve. Stir in the herbs, then the olive oil and pepper. Leave the lemon juice out for now."},
+   {t:"Leave the chimichurri to stand at room temperature so the flavours come together.",m:20},
+   {t:"Rub the chops with the olive oil, crushed garlic, salt, pepper and a spoonful of the chimichurri. For deeper flavour do this an hour before you cook."},
+   {t:"Air fry at 200°C for 8 to 10 minutes, turning halfway, until just pink (60 to 63°C in the middle). Cook in batches so the chops don't touch. In a hot pan instead: 3 to 4 minutes a side.",m:9},
+   {t:"Rest the chops under foil while the next batch cooks.",m:5},
+   {t:"Stir the lemon juice into the chimichurri, spoon it over the chops and put the rest in a bowl on the table."}],
+  notes:["No alcohol anywhere in this one. Apple cider vinegar is used so there isn't even the trace you get in wine vinegar.","Chimichurri can be made up to 6 hours ahead. Add the lemon juice just before serving so the mint stays bright green."]}
+];
+
+/* ===================================================================== */
+const K="gna-powerstation-v1";
+const load=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}};
+let S=Object.assign({mine:[],edits:{},hidden:[],list:{},got:{},tick:{},tab:null},load());
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const all=()=>BUILTIN.filter(r=>!S.hidden.includes(r.id)).map(r=>S.edits[r.id]||r).concat(S.mine);
+const byId=id=>all().find(r=>r.id===id);
+const isXmasSeason=()=>{const d=new Date();return d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=6)};
+if(!S.tab) S.tab=isXmasSeason()?"christmas":"everyday";
+
+/* quantities */
+const FR=[[.125,"⅛"],[.25,"¼"],[1/3,"⅓"],[.5,"½"],[2/3,"⅔"],[.75,"¾"]];
+function fmt(q,u){
+ if(q==null) return "";
+ if(["g","ml"].includes(u)){ const r=q>=100?Math.round(q/5)*5:Math.round(q); return r+" "+u; }
+ const w=Math.floor(q+1e-9), f=q-w; let s="";
+ if(f<.06) s=String(w||(q>0?"":0)); else if(f>.94) s=String(w+1);
+ else{ const best=FR.reduce((a,b)=>Math.abs(b[0]-f)<Math.abs(a[0]-f)?b:a); s=(w?w+" ":"")+best[1]; }
+ if(s==="") s=(Math.round(q*100)/100).toString();
+ return u?s+" "+u:s;
+}
+const factor=r=>(S.serv&&S.serv[r.id]||r.serves||1)/(r.serves||1);
+
+/* timers */
+const T={};
+function tmrTxt(sec){const m=Math.floor(sec/60),s=sec%60;return m+":"+String(s).padStart(2,"0")}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.25,a.currentTime+t);o.start(a.currentTime+t);o.stop(a.currentTime+t+.22)});}catch(e){} if(navigator.vibrate) navigator.vibrate([300,150,300]);}
+function tick(){Object.keys(T).forEach(k=>{const el=document.querySelector('[data-tmr="'+k+'"]');const left=Math.max(0,Math.round((T[k].end-Date.now())/1000));
+ if(left===0&&!T[k].done){T[k].done=1;beep();}
+ if(el){el.className="tmr "+(left?"run":"end");el.textContent=left?"Running "+tmrTxt(left):"Time's up. Tap to reset";}});}
+setInterval(tick,500);
+
+/* ===================================================================== VIEWS */
+let view="book", open=null, q="", editing=null;
+const app=document.getElementById("app");
+const ic=r=>{const t=(r.tags||[]).join(" ").toLowerCase();return t.includes("christmas")?"red":t.includes("lamb")||t.includes("beef")?"cream":t.includes("chicken")?"":"green"};
+const card=r=>`<button class="rc" data-open="${esc(r.id)}"><span class="ic ${ic(r)}">${esc((r.title||"?").trim()[0].toUpperCase())}</span><span><b>${esc(r.title)}</b><small>${esc([r.prep&&("Prep "+r.prep),r.cook&&("Cook "+r.cook)].filter(Boolean).join(" · ")||r.by||"")}</small></span><span class="go" aria-hidden="true">›</span></button>`;
+
+function book(){
+ const tab=TABS.find(t=>t.id===S.tab)||TABS[0];
+ let h=`<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label for="q" style="position:absolute;left:-9999px">Search recipes</label><input id="q" type="search" placeholder="Search every recipe" value="${esc(q)}"></div>`;
+ if(q.trim()){
+  const k=q.trim().toLowerCase();
+  const hits=all().filter(r=>(r.title+" "+(r.tags||[]).join(" ")+" "+r.groups.map(g=>g.i.map(i=>i.t).join(" ")).join(" ")).toLowerCase().includes(k));
+  return h+`<div class="sech"><h3>Results</h3><span class="mono mute">${hits.length}</span></div>`+(hits.length?hits.map(card).join(""):`<div class="empty">Nothing yet for "${esc(q)}".</div>`);
+ }
+ h+=`<div class="tabs" role="tablist">${TABS.map(t=>`<button role="tab" aria-selected="${t.id===tab.id}" class="${t.id===tab.id?"on":""} ${t.xm?"xm":""}" data-tab="${t.id}">${esc(t.n)}</button>`).join("")}</div>`;
+ const mine=all().filter(r=>r.tab===tab.id);
+ if(tab.id==="christmas"){
+  h+=`<section class="hero xmas"><h1 class="disp">Christmas 2026</h1><p>Nkalashe's Christmas Menu. Every dish, and the recipes as they come in.</p><img src="../roundel.png" alt=""></section>`;
+  const linked=new Set();
+  XMAS.forEach(dy=>{ h+=`<div class="day"><h2 class="script">${esc(dy.day)}</h2></div>`;
+   dy.courses.forEach(c=>{ h+=`<div class="course mono red">${esc(c.c)}</div>`;
+    c.d.forEach(d=>{ const r=d.rid&&byId(d.rid)||all().find(x=>x.tab==="christmas"&&x.title.toLowerCase()===d.t.toLowerCase());
+     if(r){linked.add(r.id);h+=card(r);}
+     else if(d.none) h+=`<div class="rc todo" style="cursor:default"><span class="ic">✓</span><span><b>${esc(d.t)}</b><small>No recipe needed</small></span></div>`;
+     else h+=`<button class="rc todo" data-addfor="${esc(d.t)}"><span class="ic">+</span><span><b>${esc(d.t)}</b><small>Recipe to add</small></span><span class="go">Add</span></button>`; }); }); });
+  const extra=mine.filter(r=>!linked.has(r.id));
+  if(extra.length) h+=`<div class="sech"><h3>More Christmas recipes</h3></div>`+extra.map(card).join("");
+  h+=`<div class="row"><button class="btn gold full" data-listall="christmas">Add every Christmas recipe to the list</button></div>`;
+ } else if(tab.prog){
+  const p=PROG[tab.id];
+  h+=`<section class="hero"><h1 class="disp" style="font-size:30px">${esc(p.t)}</h1><p>${esc(p.d)}</p><img src="../roundel.png" alt=""></section>`;
+  h+=`<div class="sech"><h3>Fuel rules</h3><a class="mono gold" href="${p.app}" style="text-decoration:none">Open programme ›</a></div><div class="card">`+p.sets.map(s=>`<div class="grp" style="${s.r?"":"color:var(--gold)"}">${esc(s.n)}</div><ul class="plain">${s.l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`).join("")+(p.warn?`<div class="note r">${esc(p.warn)}</div>`:"")+`</div>`;
+  h+=`<div class="sech"><h3>Recipes for this plan</h3><span class="mono mute">${mine.length}</span></div>`+(mine.length?mine.map(card).join(""):`<div class="empty">No recipes on this plan yet. Add meals that keep to the rules above.</div>`);
+  h+=`<button class="btn gold full" data-addtab="${tab.id}">Add a recipe to ${esc(tab.n)}</button>`;
+ } else {
+  h+=`<section class="hero"><h1 class="disp">Everyday</h1><p>Normal life meals. The ones you make again and again.</p><img src="../roundel.png" alt=""></section>`;
+  h+=`<div class="sech"><h3>Recipes</h3><span class="mono mute">${mine.length}</span></div>`+(mine.length?mine.map(card).join(""):`<div class="empty">No everyday recipes yet. Add the first one.</div>`);
+  h+=`<button class="btn gold full" data-addtab="everyday">Add an everyday recipe</button>`;
+ }
+ return h;
+}
+
+function recipe(r){
+ const f=factor(r), sv=Math.round(r.serves*f), tk=S.tick[r.id]||{}, inList=S.list[r.id]!=null, x=r.tab==="christmas";
+ let h=`<button class="back" data-back>‹ Back</button><section class="rh ${x?"xmas":""}"><div class="mono">${esc((TABS.find(t=>t.id===r.tab)||{}).n||"")}</div><h1 class="disp" style="margin-top:6px">${esc(r.title)}</h1>${r.by?`<div class="by">${esc(r.by)}</div>`:""}<div style="margin-top:8px">${(r.tags||[]).map(t=>`<span class="pill" style="background:rgba(23,19,15,.25);color:inherit">${esc(t)}</span>`).join("")}</div></section>`;
+ h+=`<div class="meta"><div><div class="serves"><button data-sv="-1" aria-label="Fewer servings">−</button><b>${sv}</b><button data-sv="1" aria-label="More servings">+</button></div><span>Serves</span></div><div><b style="font-size:17px;line-height:1.3">${esc(r.prep||"–")}</b><span>Prep</span></div><div><b style="font-size:17px;line-height:1.3">${esc(r.cook||"–")}</b><span>Cook</span></div></div>`;
+ if(f!==1) h+=`<div class="note">Amounts scaled from ${r.serves} to ${sv} servings. Times stay the same.</div>`;
+ h+=`<div class="sech"><h3>Ingredients</h3><button class="mono gold" data-clear="${esc(r.id)}" style="min-height:40px">Untick all</button></div><div class="card">`;
+ r.groups.forEach((g,gi)=>{ if(g.n) h+=`<div class="grp">${esc(g.n)}</div>`;
+  g.i.forEach((it,ii)=>{const key=gi+"-"+ii, qq=it.q!=null?fmt(it.q*f,it.u):"";
+   h+=`<button class="chk ${tk[key]?"on":""}" data-ing="${esc(r.id)}|${key}"><i class="box"></i><span>${qq?`<q>${esc(qq)}</q> `:""}${esc(it.t)}${it.n?`<small>${esc(it.n)}</small>`:""}</span></button>`;}); });
+ h+=`</div><button class="btn ${inList?"ghost":"gold"} full" data-list="${esc(r.id)}">${inList?"On the shopping list ✓ Remove":"Add to shopping list"}</button>`;
+ h+=`<div class="sech"><h3>Method</h3></div><div class="card">`;
+ r.steps.forEach((s,i)=>{const k=r.id+"-"+i, t=T[k];
+  h+=`<div class="step"><span class="n">${i+1}</span><div><p>${esc(s.t)}</p>${s.m?`<button class="tmr ${t?(t.end>Date.now()?"run":"end"):""}" data-tmr="${k}" data-min="${s.m}">${t?"…":"Start "+s.m+" min timer"}</button>`:""}</div></div>`;});
+ h+=`</div>`;
+ if(r.notes&&r.notes.length) h+=`<div class="sech"><h3>Chiky's notes</h3></div><div class="card"><ul class="plain">${r.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div>`;
+ h+=`<div class="row"><button class="btn ghost" data-edit="${esc(r.id)}">Edit recipe</button>${S.edits[r.id]?`<button class="btn ghost" data-reset="${esc(r.id)}">Undo my edits</button>`:""}${r.mine?`<button class="btn ghost" data-del="${esc(r.id)}" style="color:var(--red)">Delete</button>`:""}</div>`;
+ return h;
+}
+
+function list(){
+ const ids=Object.keys(S.list).filter(byId);
+ let h=`<section class="hero"><h1 class="disp">Shopping list</h1><p>Everything from the recipes you've added, scaled to your servings.</p><img src="../roundel.png" alt=""></section>`;
+ if(!ids.length) return h+`<div class="empty">The list is empty. Open a recipe and tap Add to shopping list.</div>`;
+ const merged={}, order=[];
+ ids.forEach(id=>{const r=byId(id), f=factor(r);
+  r.groups.forEach(g=>g.i.forEach(it=>{const k=(it.t.toLowerCase()+"|"+(it.u||"")).trim();
+   if(!merged[k]){merged[k]={t:it.t,u:it.u,q:it.q!=null?0:null,from:[],extra:[]};order.push(k);}
+   const m=merged[k]; if(it.q!=null&&m.q!=null) m.q+=it.q*f; if(it.q==null&&it.n) m.extra.push(it.n);
+   if(!m.from.includes(r.title)) m.from.push(r.title);}));});
+ h+=`<div class="sech"><h3>From ${ids.length} recipe${ids.length>1?"s":""}</h3><button class="mono gold" data-clearlist style="min-height:40px">Clear list</button></div><div class="card">`+ids.map(id=>{const r=byId(id);return `<div class="lrow"><span>${esc(r.title)}</span><span class="mono mute">serves ${Math.round(r.serves*factor(r))}</span></div>`}).join("")+`</div>`;
+ const left=order.filter(k=>!S.got[k]).length;
+ h+=`<div class="sech"><h3>To buy</h3><span class="mono mute">${left} left</span></div><div class="card">`+order.map(k=>{const m=merged[k];const qq=m.q?fmt(m.q,m.u):"";
+  return `<button class="chk ${S.got[k]?"on":""}" data-got="${esc(k)}"><i class="box"></i><span>${qq?`<q>${esc(qq)}</q> `:""}${esc(m.t)}<small>${esc((m.extra.length?m.extra.join("; ")+". ":"")+m.from.join(", "))}</small></span></button>`}).join("")+`</div>`;
+ h+=`<div class="note">Salt, pepper and spices you already have still show here. Tick off what's in the cupboard before you go.</div><button class="btn gold full" data-share>Copy list to send</button>`;
+ return h;
+}
+
+function form(r){
+ const t=r||{tab:S.tab==="christmas"?"christmas":S.tab,serves:4,groups:[],steps:[],tags:[],notes:[]};
+ const ing=t.groups.map(g=>(g.n?g.n+":\n":"")+g.i.map(i=>[i.q!=null?fmt(i.q,i.u):"",i.t,i.n?"("+i.n+")":""].filter(Boolean).join(" ")).join("\n")).join("\n\n");
+ const st=t.steps.map(s=>s.t+(s.m?" ["+s.m+" min]":"")).join("\n");
+ return `<button class="back" data-back>‹ Back</button><section class="hero"><h1 class="disp">${r&&r.id?"Edit recipe":"New recipe"}</h1><p>It saves on this phone. Use backup below to keep a copy.</p><img src="../roundel.png" alt=""></section>
+ <form id="rf" class="card">
+ <label class="f" for="f-title">Recipe name</label><input id="f-title" required value="${esc(t.title||"")}">
+ <label class="f" for="f-tab">Tab</label><select id="f-tab">${TABS.map(x=>`<option value="${x.id}" ${x.id===t.tab?"selected":""}>${esc(x.n)}</option>`).join("")}</select>
+ <label class="f" for="f-by">Short line (e.g. Christmas Day lunch, from a video)</label><input id="f-by" value="${esc(t.by||"")}">
+ <div class="two"><div><label class="f" for="f-serves">Serves</label><input id="f-serves" type="number" min="1" value="${esc(t.serves||4)}"></div><div><label class="f" for="f-tags">Tags</label><input id="f-tags" value="${esc((t.tags||[]).join(", "))}" placeholder="Chicken, Air fryer"></div></div>
+ <div class="two"><div><label class="f" for="f-prep">Prep time</label><input id="f-prep" value="${esc(t.prep||"")}" placeholder="20 min"></div><div><label class="f" for="f-cook">Cook time</label><input id="f-cook" value="${esc(t.cook||"")}" placeholder="40 min"></div></div>
+ <label class="f" for="f-ing">Ingredients, one per line</label><textarea id="f-ing" placeholder="Marinade:&#10;475 ml buttermilk&#10;2 tsp garlic powder&#10;1 ½ cups flour (sifted)">${esc(ing)}</textarea>
+ <p class="hint">Start a line with a name and a colon, like "Sauce:", to make a group. Put notes in brackets.</p>
+ <label class="f" for="f-steps">Method, one step per line</label><textarea id="f-steps" placeholder="Fry the chicken until golden [12 min]">${esc(st)}</textarea>
+ <p class="hint">Add [10 min] at the end of a step to get a timer.</p>
+ <label class="f" for="f-notes">Notes, one per line</label><textarea id="f-notes" style="min-height:80px">${esc((t.notes||[]).join("\n"))}</textarea>
+ <div class="row"><button class="btn gold" type="submit">Save recipe</button><button class="btn ghost" type="button" data-back>Cancel</button></div>
+ </form>
+ ${r?"":`<div class="sech"><h3>Backup</h3></div><div class="card"><p style="font-size:14px;color:var(--cream2)">Your own recipes and edits live on this phone. Save a backup file now and then, and load it on a new phone.</p><div class="row"><button class="btn ghost sm" data-export>Save backup</button><label class="btn ghost sm" for="imp" style="cursor:pointer">Load backup</label><input id="imp" type="file" accept="application/json" style="display:none"></div></div>`}`;
+}
+
+const UNITS=["kg","g","ml","l","tsp","tbsp","cups","cup","pinch","cans","can","packets","packet","cloves","bunch"];
+const UF={"½":.5,"¼":.25,"¾":.75,"⅓":1/3,"⅔":2/3,"⅛":.125};
+function parseLine(line){
+ let s=line.trim(), n=null; const nm=s.match(/\(([^)]*)\)\s*$/); if(nm){n=nm[1];s=s.slice(0,nm.index).trim();}
+ const m=s.match(/^(\d+(?:[.,]\d+)?)?\s*([½¼¾⅓⅔⅛])?(?:\s*\/\s*(\d+))?\s*/); let q=null;
+ if(m&&(m[1]||m[2])){ q=m[1]?parseFloat(m[1].replace(",",".")):0; if(m[3]&&m[1]&&!m[2]) q=q/parseFloat(m[3]); if(m[2]) q+=UF[m[2]]; s=s.slice(m[0].length);}
+ let u=null; const w=s.split(/\s+/)[0]; if(q!=null&&w&&UNITS.includes(w.toLowerCase())){u=w.toLowerCase();s=s.slice(w.length).trim();}
+ return {q,u,t:s||line.trim(),n};
+}
+function readForm(old){
+ const v=id=>document.getElementById(id).value;
+ const groups=[]; let g={n:"",i:[]};
+ v("f-ing").split("\n").forEach(l=>{const L=l.trim(); if(!L) return; if(/:$/.test(L)){ if(g.i.length||g.n) groups.push(g); g={n:L.slice(0,-1),i:[]}; } else g.i.push(parseLine(L)); });
+ if(g.i.length) groups.push(g);
+ const steps=v("f-steps").split("\n").map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/\[(\d+)\s*min\]\s*$/i);return m?{t:x.slice(0,m.index).trim(),m:+m[1]}:{t:x}});
+ const id=old&&old.id||v("f-title").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Date.now().toString(36);
+ return {id,mine:old?old.mine:1,tab:v("f-tab"),title:v("f-title").trim(),by:v("f-by").trim(),serves:Math.max(1,+v("f-serves")||1),prep:v("f-prep").trim(),cook:v("f-cook").trim(),
+  tags:v("f-tags").split(",").map(x=>x.trim()).filter(Boolean),groups,steps,notes:v("f-notes").split("\n").map(x=>x.trim()).filter(Boolean)};
+}
+
+function render(){
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.nav===view&&!editing||(b.dataset.nav==="add"&&editing&&!editing.id)));
+ const n=Object.keys(S.list).filter(byId).length, lc=document.getElementById("lc"); lc.hidden=!n; lc.textContent=n;
+ let h="";
+ if(editing) h=form(editing.id?editing:null,editing);
+ else if(view==="list") h=list();
+ else if(open&&byId(open)) h=recipe(byId(open));
+ else h=book();
+ h+=`<p class="foot">The GNA Power Station · <b>Greatness is not average</b></p>`;
+ app.innerHTML=h;
+ if(editing&&!editing.id&&editing.title){ document.getElementById("f-title").value=editing.title; document.getElementById("f-tab").value=editing.tab; }
+ const qi=document.getElementById("q"); if(qi){qi.oninput=e=>{q=e.target.value;const p=qi.selectionStart;render();const n2=document.getElementById("q");n2.focus();n2.setSelectionRange(p,p);};}
+ const rf=document.getElementById("rf"); if(rf) rf.onsubmit=e=>{e.preventDefault();const old=editing.id?editing:null;const r=readForm(old);
+  if(!r.groups.length||!r.steps.length){alert("Add at least one ingredient and one step.");return;}
+  if(r.mine){S.mine=S.mine.filter(x=>x.id!==r.id);S.mine.push(r);} else S.edits[r.id]=r;
+  save();editing=null;open=r.id;view="book";S.tab=r.tab;render();scrollTo(0,0);};
+ const imp=document.getElementById("imp"); if(imp) imp.onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);if(!d||!Array.isArray(d.mine))throw 0;S=Object.assign(S,d);save();editing=null;render();alert("Backup loaded.");}catch(x){alert("That file isn't a Power Station backup.");}};rd.readAsText(f);};
+ tick();
+}
+
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button,[data-open]"); if(!b) return; const d=b.dataset;
+ if(d.nav){view=d.nav==="add"?"book":d.nav;editing=d.nav==="add"?{}:null;open=null;q="";render();scrollTo(0,0);return;}
+ if(d.tab){S.tab=d.tab;save();render();return;}
+ if(d.open){open=d.open;view="book";render();scrollTo(0,0);return;}
+ if(d.back!=null){if(editing){editing=null;}else open=null;render();scrollTo(0,0);return;}
+ if(d.addfor){editing={title:d.addfor,tab:"christmas"};render();scrollTo(0,0);return;}
+ if(d.addtab){editing={tab:d.addtab,title:""};render();scrollTo(0,0);return;}
+ if(d.sv){const r=byId(open);S.serv=S.serv||{};const cur=S.serv[r.id]||r.serves;S.serv[r.id]=Math.max(1,cur+ +d.sv);save();render();return;}
+ if(d.ing){const [id,k]=d.ing.split("|");S.tick[id]=S.tick[id]||{};S.tick[id][k]=!S.tick[id][k];save();render();return;}
+ if(d.clear){S.tick[d.clear]={};save();render();return;}
+ if(d.list){if(S.list[d.list]!=null)delete S.list[d.list];else S.list[d.list]=1;save();render();return;}
+ if(d.listall){all().filter(r=>r.tab===d.listall).forEach(r=>S.list[r.id]=1);save();view="list";render();scrollTo(0,0);return;}
+ if(d.got){S.got[d.got]=!S.got[d.got];save();render();return;}
+ if(d.clearlist!=null){if(confirm("Clear the whole shopping list?")){S.list={};S.got={};save();render();}return;}
+ if(d.tmr){const k=d.tmr;if(T[k]){delete T[k];b.className="tmr";b.textContent="Start "+d.min+" min timer";}else{T[k]={end:Date.now()+d.min*60000};tick();}return;}
+ if(d.edit){editing=byId(d.edit);render();scrollTo(0,0);return;}
+ if(d.reset){delete S.edits[d.reset];save();render();return;}
+ if(d.del){if(confirm("Delete this recipe from the Power Station?")){S.mine=S.mine.filter(r=>r.id!==d.del);delete S.list[d.del];save();open=null;render();}return;}
+ if(d.export!=null){const blob=new Blob([JSON.stringify({mine:S.mine,edits:S.edits,hidden:S.hidden,serv:S.serv||{}},null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="gna-power-station-backup.json";a.click();return;}
+ if(d.share!=null){const t=app.querySelectorAll(".card")[1];const lines=[...t.querySelectorAll(".chk:not(.on) span")].map(s=>{const c=s.cloneNode(true);const sm=c.querySelector("small");if(sm)sm.remove();return "• "+c.textContent.trim();}).join("\n");
+  const txt="GNA Power Station shopping list\n"+lines;
+  if(navigator.share) navigator.share({text:txt}).catch(()=>{}); else navigator.clipboard.writeText(txt).then(()=>alert("List copied."));return;}
+});
+render();
+</script>
+</body>
+</html>
