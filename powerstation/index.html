@@ -309,11 +309,11 @@ const PROG={
 const XMAS=[
  {day:"Christmas Eve",courses:[
    {c:"Main",d:[{t:"Hot honey lollipop fried chicken",rid:"hot-honey-lollipop-chicken"},{t:"Air fried potato wedges"}]},
-   {c:"Dessert",d:[{t:"Biscoff banana pudding"}]}]},
+   {c:"Dessert",d:[{t:"Ice cream and waffles with chocolate or Biscoff syrup",rid:"waffles-ice-cream"}]}]},
  {day:"Christmas Day",courses:[
    {c:"Breakfast",d:[{t:"French toast and maple syrup with beef bacon and fruit"}]},
-   {c:"Lunch",d:[{t:"Gammon"},{t:"Chiky's lamb chops with mint chimichurri",rid:"chikys-lamb-chops"},{t:"Oven roasted veggies"},{t:"Boiled and fried potatoes"}]},
-   {c:"Dessert",d:[{t:"Peppermint tart"},{t:"Ice cream and waffles with chocolate syrup"}]},
+   {c:"Lunch",d:[{t:"Gammon",rid:"sa-glazed-gammon"},{t:"Chiky's lamb chops with mint chimichurri",rid:"chikys-lamb-chops"},{t:"Oven roasted veggies",rid:"air-fryer-roast-veg"},{t:"Boiled and fried potatoes",rid:"boiled-fried-potatoes"}]},
+   {c:"Dessert",d:[{t:"Biscoff banana pudding"}]},
    {c:"Dinner",d:[{t:"Leftovers of everything",none:1}]}]}
 ];
 
@@ -345,11 +345,54 @@ const BUILTIN=[
    {t:"Air fry at 200°C for 8 to 10 minutes, turning halfway, until just pink (60 to 63°C in the middle). Cook in batches so the chops don't touch. In a hot pan instead: 3 to 4 minutes a side.",m:9},
    {t:"Rest the chops under foil while the next batch cooks.",m:5},
    {t:"Stir the lemon juice into the chimichurri, spoon it over the chops and put the rest in a bowl on the table."}],
-  notes:["No alcohol anywhere in this one. Apple cider vinegar is used so there isn't even the trace you get in wine vinegar.","Chimichurri can be made up to 6 hours ahead. Add the lemon juice just before serving so the mint stays bright green."]}
+  notes:["No alcohol anywhere in this one. Apple cider vinegar is used so there isn't even the trace you get in wine vinegar.","Chimichurri can be made up to 6 hours ahead. Add the lemon juice just before serving so the mint stays bright green."]},
+ {id:"sa-glazed-gammon",tab:"christmas",title:"Apricot and Mustard Glazed Gammon",by:"Christmas Day lunch. Boil Christmas Eve, glaze on the day",serves:8,prep:"15 min",cook:"2 hrs boil + 25 min glaze",tags:["Gammon","Christmas Day","No oven","No alcohol"],
+  groups:[
+   {n:"To boil",i:[{q:2000,u:"g",t:"boneless smoked gammon",n:"feeds 8 with leftovers; check it fits your air fryer, or plan to slice it"},{q:1,t:"brown onion",n:"peeled, studded with the cloves below"},{q:10,t:"whole cloves",n:"plus a few more for the fat"},{q:3,t:"bay leaves"},{q:1,u:"tsp",t:"black peppercorns"}]},
+   {n:"Glaze",i:[{q:125,u:"ml",t:"smooth apricot jam",n:"½ cup"},{q:2,u:"tbsp",t:"prepared mustard",n:"Dijon or wholegrain"},{q:1,u:"tbsp",t:"brown sugar"},{q:2,u:"tbsp",t:"cooking liquid from the pot",nobuy:1}]}],
+  steps:[
+   {t:"Christmas Eve. Rinse the gammon and put it in your biggest pot with the clove studded onion, bay leaves and peppercorns. Cover with cold water and bring to the boil, then turn down to a gentle simmer."},
+   {t:"Simmer for 25 to 30 minutes per 500 g, so about 2 hours for a 2 kg gammon. Top up with boiling water if it drops below the meat.",m:120},
+   {t:"Turn off the heat and let the gammon cool in its cooking liquid, then put the whole pot (or the gammon in some of the liquid) in the fridge overnight. Cooling it in the stock keeps it juicy."},
+   {t:"Christmas Day. Lift out the gammon and pat it dry. Peel off the skin, leaving a thin layer of fat. Score the fat in diamonds and push a clove into some of the crossings."},
+   {t:"Make the glaze: warm the apricot jam, mustard, brown sugar and 2 tbsp of the cooking liquid in a small pot, stirring until smooth and glossy.",m:5},
+   {t:"If it fits your air fryer without touching the element: air fry at 160°C, brushing on glaze every 8 minutes, until sticky and golden. Too big? Cut it into 2 cm slices, brush with glaze and air fry at 180°C for 6 to 8 minutes, or caramelise them in a hot non stick pan.",m:25},
+   {t:"Rest for 10 minutes, then carve and spoon over the last of the glaze. The gammon is already cooked from boiling, so the glazing is only for flavour and colour.",m:10}],
+  notes:["Keeping it lean: apricot jam, mustard and brown sugar are the classic South African glaze and are all cupboard basics.","Want extra flavour? Swap 1 L of the boiling water for ginger beer. It's a soft drink, so there's no alcohol.","Leftovers make Christmas dinner and Boxing Day sandwiches. Keep sliced gammon covered in the fridge for up to 3 days."]},
+ {id:"air-fryer-roast-veg",tab:"christmas",title:"Spiced Roast Veggies in the Air Fryer",by:"Christmas Day lunch",serves:8,prep:"15 min",cook:"5 min boil + 16 min a batch",tags:["Veg","Air fryer","Christmas Day"],
+  groups:[
+   {n:"Veggies",i:[{q:500,u:"g",t:"carrots",n:"cut into thick sticks"},{q:1,t:"butternut",n:"peeled, cut into 3 cm chunks"},{q:2,t:"red onions",n:"cut into wedges"},{q:2,t:"sweet peppers",n:"red or yellow, cut into chunks"}]},
+   {n:"Seasoning",i:[{q:2,u:"tbsp",t:"sunflower oil"},{q:1,u:"tsp",t:"paprika"},{q:1,u:"tsp",t:"garlic powder"},{q:1,u:"tsp",t:"dried mixed herbs"},{q:0.5,u:"tsp",t:"salt"},{q:0.5,u:"tsp",t:"black pepper"},{q:1,u:"tbsp",t:"honey",n:"optional, for a sticky finish"}]}],
+  steps:[
+   {t:"Boil the carrots and butternut in salted water until just starting to soften. Drain well and let them steam dry for a few minutes, so they crisp up instead of steaming.",m:5},
+   {t:"Toss all the veggies in a big bowl with the oil, paprika, garlic powder, mixed herbs, salt and pepper."},
+   {t:"Air fry at 200°C in a single layer, in batches, shaking the basket halfway, until browned at the edges.",m:16},
+   {t:"For the last 2 minutes, drizzle over the honey and shake to coat. Keep the first batches warm in the switched off air fryer drawer or under foil."}],
+  notes:["Any mix works: use whatever veg is cheapest at Checkers that week, or a ready cut roast veg pack to save time.","No butternut? Use extra carrots or baby marrows (marrows don't need the boiling step)."]},
+ {id:"boiled-fried-potatoes",tab:"christmas",title:"Boiled and Fried Potatoes",by:"Christmas Day lunch",serves:8,prep:"10 min",cook:"15 min boil + 10 min fry",tags:["Potatoes","Christmas Day","No oven"],
+  groups:[
+   {n:"Potatoes",i:[{q:1500,u:"g",t:"potatoes",n:"baby potatoes whole, or medium ones halved"},{q:1,u:"tbsp",t:"salt",n:"for the boiling water"}]},
+   {n:"To fry",i:[{q:3,u:"tbsp",t:"sunflower oil"},{q:2,u:"tbsp",t:"butter"},{q:1,u:"tsp",t:"garlic powder"},{q:1,u:"tsp",t:"paprika"},{q:0.5,u:"tsp",t:"black pepper"}]}],
+  steps:[
+   {t:"Put the potatoes in a pot of cold salted water, bring to the boil and cook until a knife slides in but they still hold their shape.",m:13},
+   {t:"Drain and let them steam dry in the colander. Dry potatoes fry crispier.",m:5},
+   {t:"Heat the oil and butter in a large pan over medium high heat. Add the potatoes and press each one lightly with a fork so it cracks open a little."},
+   {t:"Fry, turning now and then, until golden and crisp on all sides. Do it in two batches if the pan is crowded.",m:10},
+   {t:"Sprinkle over the garlic powder, paprika and pepper, toss and taste for salt."}],
+  notes:["Air fryer instead of the pan: after step 2, toss in the oil and spices and air fry at 200°C for 15 to 18 minutes, shaking halfway.","Boil them on Christmas Eve, keep in the fridge, and only fry on the day."]},
+ {id:"waffles-ice-cream",tab:"christmas",title:"Ice Cream and Waffles with Chocolate or Biscoff Syrup",by:"Christmas Eve dessert",serves:6,prep:"5 min",cook:"5 min",tags:["Dessert","Christmas Eve","Quick"],
+  groups:[
+   {n:"Waffles and ice cream",i:[{q:12,t:"waffles",n:"store bought, 2 a person"},{q:1,t:"vanilla ice cream",n:"2 L tub"}]},
+   {n:"Syrups",i:[{q:1,t:"chocolate syrup",n:"1 bottle"},{q:200,u:"g",t:"Biscoff spread",n:"for the Biscoff syrup"},{q:3,u:"tbsp",t:"milk"}]}],
+  steps:[
+   {t:"Warm the waffles in the air fryer at 180°C until crisp on the outside.",m:4},
+   {t:"Biscoff syrup: warm the Biscoff spread with the milk in a small pot over low heat, stirring until smooth and pourable. Add a little more milk if it's too thick.",m:3},
+   {t:"Top each pair of waffles with a scoop or two of ice cream, and let everyone choose chocolate syrup, Biscoff syrup or both."}],
+  notes:["Take the ice cream out of the freezer 5 minutes before serving so it scoops easily."]}
 ];
 
 /* ===================================================================== */
-const APP_VERSION="2026.12.23.7";
+const APP_VERSION="2026.12.23.8";
 /* SIGN IN AND SYNC (Firebase). Paste the web app config from the Firebase console here.
    Google sign in works on every device. Apple sign in also needs an Apple Developer account: set APPLE_ON to true once it is added in Firebase. */
 const FIREBASE_CONFIG={apiKey:"AIzaSyBt2bSih8SeEN05OipUod2JwqI4IE9l5hc",authDomain:"gna-power-station.firebaseapp.com",projectId:"gna-power-station",storageBucket:"gna-power-station.firebasestorage.app",messagingSenderId:"517316109248",appId:"1:517316109248:web:8249da258c2ec9c7ab1e25"};
@@ -532,7 +575,7 @@ const PRODUCTS=[
  P("honey","Honey",/honey/,"sauce","honey",{pack:[270,"ml","375 g squeeze bottle"]}),
  P("hotsauce","Hot sauce",/hot sauce|chilli sauce|hot tomato/,"sauce","hot sauce",{one:"1 bottle"}),
  P("ranch","Ranch dressing",/ranch/,"sauce","ranch dressing",{one:"1 bottle"}),
- P("frying","Sunflower oil (for frying)",/vegetable oil|sunflower oil|for frying/,"sauce","sunflower oil",{one:"1 x 2 L bottle"}),
+ P("frying","Sunflower oil",/vegetable oil|sunflower oil|for frying/,"sauce","sunflower oil",{one:"1 x 2 L bottle"}),
  P("olive","Extra virgin olive oil",/olive oil/,"sauce","extra virgin olive oil",{pack:[500,"ml","500 ml bottle"]}),
  P("acv","Apple cider vinegar",/cider vinegar/,"sauce","apple cider vinegar",{pack:[500,"ml","500 ml bottle"]}),
  P("garlic","Fresh garlic",/garlic clove|cloves? garlic|\bgarlic\b(?! powder)/,"veg","fresh garlic",{per:c=>`${Math.max(1,Math.ceil(c/10))} bulb${c>10?"s":""} (${c} cloves)`}),
@@ -542,9 +585,26 @@ const PRODUCTS=[
  P("spring","Spring onions",/spring onion/,"veg","spring onions",{per:c=>`${Math.max(1,Math.ceil(c/7))} bunch`}),
  P("lemon","Lemons",/lemon/,"veg","lemons",{lemon:1}),
  P("banana","Bananas",/banana/,"veg","bananas",{per:c=>`${c} bananas`}),
- P("potato","Potatoes",/potato/,"veg","potatoes",{one:"1 bag"})
+ P("potato","Potatoes",/potato/,"veg","potatoes",{pack:[2000,"g","2 kg bag"]}),
+ P("gammon","Boneless smoked gammon",/gammon/,"meat","smoked gammon",{weight:1}),
+ P("jam","Smooth apricot jam",/apricot jam/,"cupboard","apricot jam",{pack:[450,"g","450 g jar"],gcup:330}),
+ P("mustard","Prepared mustard",/mustard/,"sauce","mustard",{one:"1 bottle"}),
+ P("brownsugar","Brown sugar",/brown sugar/,"cupboard","brown sugar",{one:"1 kg bag"}),
+ P("cloves","Whole cloves",/whole cloves/,"spice","whole cloves",{one:"1 packet"}),
+ P("bay","Bay leaves",/bay lea/,"spice","bay leaves",{one:"1 packet"}),
+ P("peppercorns","Black peppercorns",/peppercorns/,"spice","black peppercorns",{one:"1 jar"}),
+ P("onion","Brown onions",/^brown onions?$/,"veg","onions",{per:c=>`${c} onion${c>1?"s":""} (or a 1 kg bag)`}),
+ P("redonion","Red onions",/red onion/,"veg","red onions",{per:c=>`${c} red onions`}),
+ P("carrots","Carrots",/carrot/,"veg","carrots",{pack:[1000,"g","1 kg bag"]}),
+ P("butternut","Butternut",/butternut/,"veg","butternut",{per:c=>`${c} butternut`}),
+ P("sweetpep","Sweet peppers",/sweet pepper|red pepper|yellow pepper|green pepper|bell pepper/,"veg","sweet peppers",{per:c=>`${c} peppers`}),
+ P("herbs","Dried mixed herbs",/mixed herbs/,"spice","mixed herbs",{one:"1 jar"}),
+ P("waffles","Waffles",/waffle/,"bakery","waffles",{per:c=>`${c} waffles (about ${Math.ceil(c/6)} packs)`}),
+ P("biscoff","Biscoff spread",/biscoff spread/,"cupboard","biscoff spread",{pack:[400,"g","400 g jar"]}),
+ P("chocsyrup","Chocolate syrup",/chocolate syrup/,"sauce","chocolate syrup",{one:"1 bottle"})
 ];
-const prodOf=t=>{const x=t.toLowerCase();return PRODUCTS.find(p=>p.m.test(x))};
+const FIRST=["jam","brownsugar","cloves","peppercorns","sweetpep","redonion","onion","biscoff","chocsyrup","icecream","waffles","gammon"];
+const prodOf=t=>{const x=t.toLowerCase().trim();return PRODUCTS.find(p=>FIRST.includes(p.id)&&p.m.test(x))||PRODUCTS.find(p=>p.m.test(x))};
 const checkers=q=>"https://www.checkers.co.za/search?Search="+encodeURIComponent(q);
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const niceNeed=(ml,g,cnt,other)=>{const out=[];
@@ -554,7 +614,7 @@ const niceNeed=(ml,g,cnt,other)=>{const out=[];
 function buildList(){
  const ids=Object.keys(S.list).filter(byId), map={}, order=[];
  ids.forEach(id=>{const r=byId(id), f=factor(r);
-  r.groups.forEach(g=>g.i.forEach(it=>{
+  r.groups.forEach(g=>g.i.forEach(it=>{ if(it.nobuy) return;
    const pr=prodOf(it.t), key=pr?pr.id:"x:"+it.t.toLowerCase().trim();
    if(!map[key]){map[key]={k:key,home:key,p:pr,name:pr?pr.n:cap(it.t),ml:0,g:0,cnt:0,juice:0,zest:0,other:[],from:[]};order.push(key);}
    const m=map[key], q=it.q!=null?it.q*f:null, u=(it.u||"").toLowerCase();
@@ -569,6 +629,7 @@ function buildList(){
   else if(p&&p.per&&m.cnt) buy=p.per(Math.ceil(m.cnt));
   else if(p&&p.pack){ const [size,unit,label]=p.pack; let amt=unit==="g"?m.g+(m.ml&&p.gcup?m.ml/250*p.gcup:0):m.ml; if(unit==="g"&&!amt&&m.ml) amt=m.ml;
    const n=Math.max(1,Math.ceil(amt/size-1e-9)); buy=/^[a-z]+$/.test(label)?n+" "+label+(n>1?"s":""):n+" x "+label; }
+  else if(p&&p.weight&&m.g) buy=(m.g>=1000?Math.round(m.g/100)/10+" kg":fmt(m.g,"g"))+" (one piece, or two smaller ones)";
   else if(p&&p.one) buy=p.one;
   else if(m.cnt&&!m.ml&&!m.g) buy=String(Math.ceil(m.cnt));
   else if(m.g) buy=fmt(m.g,"g"); else if(m.ml>=60) buy=fmt(m.ml,"ml"); else buy="1 pack";
