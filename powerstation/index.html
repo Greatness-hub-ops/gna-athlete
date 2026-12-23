@@ -123,6 +123,41 @@ ul.plain,ol.plain{padding-left:20px;font-size:14px} ul.plain li,ol.plain li{padd
 .lrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
 .lrow:last-child{border:0}
 
+.picks{display:grid;gap:7px;margin-bottom:6px}
+.pick{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:18px;padding:11px 14px;min-height:52px}
+.pick .box{flex:none;width:24px;height:24px;border-radius:8px;border:1.5px solid var(--mute);display:grid;place-items:center}
+.pick.on{border-color:var(--gold);background:rgba(244,180,26,.08)}
+.pick.on .box{background:var(--gold);border-color:var(--gold)}
+.pick.on .box:after{content:"";width:10px;height:5px;border-left:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(-45deg) translateY(-1px)}
+.pick b{font-weight:700;font-size:14px;display:block}.pick small{font-size:12px;color:var(--mute)}
+.prog{margin-top:14px}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.stats3 b{font-family:"Bebas Neue";font-size:38px;line-height:1;display:block;color:var(--gold);font-weight:400}
+.stats3 div:nth-child(2) b{color:var(--green)} .stats3 div:nth-child(3) b{color:var(--cream2)}
+.stats3 span{font-size:11.5px;color:var(--cream2)}
+.bar{height:8px;background:var(--ink);border-radius:9px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--green);border-radius:9px;transition:width .3s}
+.done{text-align:center;font-weight:700;color:var(--green);margin-top:10px;font-size:14px}
+.hm-i svg{width:14px;height:14px;vertical-align:-2px;color:var(--gold)}
+.aisle{margin-bottom:6px}
+.ah{display:flex;justify-content:space-between;align-items:baseline;margin:16px 4px 8px}
+.ah b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:16px}
+.gi{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.gi:last-child{border:0}
+.gi .chk{border:0;flex:1}
+.hm{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--cream2);border:1.5px solid var(--line);border-radius:14px;padding:6px 8px;min-width:52px;min-height:48px;font-size:10px;font-weight:600}
+.hm svg{width:18px;height:18px;color:var(--gold)}
+.gi.on .hm{opacity:.4}
+.homebox{background:var(--ink2);border:1px solid var(--line);border-radius:22px;margin:16px 0 4px;overflow:hidden}
+.homebox summary{list-style:none;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer}
+.homebox summary::-webkit-details-marker{display:none}
+.homebox summary b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:15.5px}
+.homebox summary small{display:block;color:var(--mute);font-size:12px}
+.homebox summary:after{content:"+";font-family:"Bebas Neue";font-size:24px;color:var(--gold)}
+.homebox[open] summary:after{content:"\2212"}
+.dbody{padding:0 18px 16px}
+.homeitem{display:flex;justify-content:space-between;align-items:center;width:100%;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;min-height:44px;text-align:left;color:var(--cream2)}
+.homeitem em{font-style:normal;font-size:12px;color:var(--gold);font-weight:700}
 /* form */
 label.f{display:block;font-size:12px;color:var(--cream2);margin:14px 2px 6px;font-weight:600}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -135,10 +170,57 @@ nav button.on{background:var(--gold);color:var(--ink)}
 nav .badge{background:var(--red);color:var(--cream);border-radius:999px;font-size:10.5px;padding:1px 6px;font-weight:700}
 .foot{text-align:center;font-size:12px;color:var(--mute);margin-top:26px}
 .foot b{color:var(--gold);font-weight:700}
+
+/* splash */
+#splash{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 42%,#2E261E 0,#17130F 55%,#0E0B08 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;cursor:pointer;transition:opacity .5s ease,visibility .5s}
+#splash.gone{opacity:0;visibility:hidden}
+#splash img{width:min(240px,56vw);animation:pop .9s cubic-bezier(.2,1.4,.4,1) both,spin 12s linear 1s infinite;filter:drop-shadow(0 14px 30px rgba(0,0,0,.5))}
+#splash h1{font-family:Shrikhand,serif;font-size:clamp(34px,7vw,64px);color:var(--gold);margin-top:22px;line-height:1;animation:up .6s .35s ease both}
+#splash p{color:var(--cream2);margin-top:10px;font-size:15px;animation:up .6s .55s ease both}
+#splash .script{font-size:26px;color:var(--cream);margin-top:4px}
+#splash .tap{margin-top:30px;font-family:"Space Mono",monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--mute);animation:up .6s .9s ease both,blink 1.6s 1.5s ease infinite}
+@keyframes pop{from{transform:scale(.4) rotate(-40deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes up{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes blink{50%{opacity:.35}}
+
+/* tablet and laptop */
+.rlist{display:grid;gap:0}
+@media (min-width:720px){
+ body{max-width:1000px;padding:28px 32px 130px}
+ .top img{width:60px;height:60px} .top b{font-size:20px}
+ .rlist{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+ .hero{min-height:210px;padding:30px}
+ .hero h1{font-size:50px} .hero p{font-size:15px;max-width:55%}
+ .hero img{width:250px;right:-20px}
+ .rh{padding:30px} .rh h1{font-size:44px}
+ .rgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:start}
+ .rgrid>div:first-child{position:sticky;top:12px}
+ .picks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .aisles{columns:2;column-gap:16px} .aisle{break-inside:avoid;display:inline-block;width:100%}
+ .tabs{flex-wrap:wrap;overflow:visible;margin:0 0 8px;padding:0}
+ .meta{max-width:520px}
+ .search{max-width:520px}
+ #rf{max-width:720px}
+ nav{width:420px}
+}
+@media (min-width:1180px){
+ body{max-width:1200px}
+ .rlist{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .aisles{columns:3}
+}
+@media (hover:hover){.rc:hover,.pick:hover{border-color:var(--gold)} .btn:hover{filter:brightness(1.08)}}
 </style>
 </head>
 <body>
 
+<div id="splash" role="button" tabindex="0" aria-label="Enter the GNA Power Station">
+  <img src="../roundel.png" alt="GNA Performance">
+  <h1>GNA Power Station</h1>
+  <p class="script">Chiky's cookbook</p>
+  <p>Powered by GNA. Greatness is not average.</p>
+  <div class="tap">Tap to start cooking</div>
+</div>
 <header class="top">
   <img src="../roundel.png" alt="GNA Performance">
   <div><b>THE GNA POWER STATION</b><span>Chiky's cookbook. Powered by GNA</span></div>
@@ -148,7 +230,7 @@ nav .badge{background:var(--red);color:var(--cream);border-radius:999px;font-siz
 
 <nav aria-label="Main">
   <button data-nav="book" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2.5z"/><path d="M20 19v3H6"/></svg>Cookbook</button>
-  <button data-nav="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg>List <span class="badge" id="lc" hidden></span></button>
+  <button data-nav="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21.5 7H6"/></svg>Buy list <span class="badge" id="lc" hidden></span></button>
   <button data-nav="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button>
 </nav>
 
@@ -274,7 +356,7 @@ function book(){
  if(q.trim()){
   const k=q.trim().toLowerCase();
   const hits=all().filter(r=>(r.title+" "+(r.tags||[]).join(" ")+" "+r.groups.map(g=>g.i.map(i=>i.t).join(" ")).join(" ")).toLowerCase().includes(k));
-  return h+`<div class="sech"><h3>Results</h3><span class="mono mute">${hits.length}</span></div>`+(hits.length?hits.map(card).join(""):`<div class="empty">Nothing yet for "${esc(q)}".</div>`);
+  return h+`<div class="sech"><h3>Results</h3><span class="mono mute">${hits.length}</span></div>`+(hits.length?`<div class="rlist">${hits.map(card).join("")}</div>`:`<div class="empty">Nothing yet for "${esc(q)}".</div>`);
  }
  h+=`<div class="tabs" role="tablist">${TABS.map(t=>`<button role="tab" aria-selected="${t.id===tab.id}" class="${t.id===tab.id?"on":""} ${t.xm?"xm":""}" data-tab="${t.id}">${esc(t.n)}</button>`).join("")}</div>`;
  const mine=all().filter(r=>r.tab===tab.id);
@@ -282,23 +364,23 @@ function book(){
   h+=`<section class="hero xmas"><h1 class="disp">Christmas 2026</h1><p>Nkalashe's Christmas Menu. Every dish, and the recipes as they come in.</p><img src="../roundel.png" alt=""></section>`;
   const linked=new Set();
   XMAS.forEach(dy=>{ h+=`<div class="day"><h2 class="script">${esc(dy.day)}</h2></div>`;
-   dy.courses.forEach(c=>{ h+=`<div class="course mono red">${esc(c.c)}</div>`;
+   dy.courses.forEach(c=>{ h+=`<div class="course mono red">${esc(c.c)}</div><div class="rlist">`;
     c.d.forEach(d=>{ const r=d.rid&&byId(d.rid)||all().find(x=>x.tab==="christmas"&&x.title.toLowerCase()===d.t.toLowerCase());
      if(r){linked.add(r.id);h+=card(r);}
      else if(d.none) h+=`<div class="rc todo" style="cursor:default"><span class="ic">✓</span><span><b>${esc(d.t)}</b><small>No recipe needed</small></span></div>`;
-     else h+=`<button class="rc todo" data-addfor="${esc(d.t)}"><span class="ic">+</span><span><b>${esc(d.t)}</b><small>Recipe to add</small></span><span class="go">Add</span></button>`; }); }); });
+     else h+=`<button class="rc todo" data-addfor="${esc(d.t)}"><span class="ic">+</span><span><b>${esc(d.t)}</b><small>Recipe to add</small></span><span class="go">Add</span></button>`; }); h+=`</div>`; }); });
   const extra=mine.filter(r=>!linked.has(r.id));
-  if(extra.length) h+=`<div class="sech"><h3>More Christmas recipes</h3></div>`+extra.map(card).join("");
-  h+=`<div class="row"><button class="btn gold full" data-listall="christmas">Add every Christmas recipe to the list</button></div>`;
+  if(extra.length) h+=`<div class="sech"><h3>More Christmas recipes</h3></div>`+`<div class="rlist">${extra.map(card).join("")}</div>`;
+  h+=`<div class="row"><button class="btn gold full" data-listall="christmas">Grocery buy list for all of Christmas</button></div>`;
  } else if(tab.prog){
   const p=PROG[tab.id];
   h+=`<section class="hero"><h1 class="disp" style="font-size:30px">${esc(p.t)}</h1><p>${esc(p.d)}</p><img src="../roundel.png" alt=""></section>`;
   h+=`<div class="sech"><h3>Fuel rules</h3><a class="mono gold" href="${p.app}" style="text-decoration:none">Open programme ›</a></div><div class="card">`+p.sets.map(s=>`<div class="grp" style="${s.r?"":"color:var(--gold)"}">${esc(s.n)}</div><ul class="plain">${s.l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`).join("")+(p.warn?`<div class="note r">${esc(p.warn)}</div>`:"")+`</div>`;
-  h+=`<div class="sech"><h3>Recipes for this plan</h3><span class="mono mute">${mine.length}</span></div>`+(mine.length?mine.map(card).join(""):`<div class="empty">No recipes on this plan yet. Add meals that keep to the rules above.</div>`);
+  h+=`<div class="sech"><h3>Recipes for this plan</h3><span class="mono mute">${mine.length}</span></div>`+(mine.length?`<div class="rlist">${mine.map(card).join("")}</div>`:`<div class="empty">No recipes on this plan yet. Add meals that keep to the rules above.</div>`);
   h+=`<button class="btn gold full" data-addtab="${tab.id}">Add a recipe to ${esc(tab.n)}</button>`;
  } else {
   h+=`<section class="hero"><h1 class="disp">Everyday</h1><p>Normal life meals. The ones you make again and again.</p><img src="../roundel.png" alt=""></section>`;
-  h+=`<div class="sech"><h3>Recipes</h3><span class="mono mute">${mine.length}</span></div>`+(mine.length?mine.map(card).join(""):`<div class="empty">No everyday recipes yet. Add the first one.</div>`);
+  h+=`<div class="sech"><h3>Recipes</h3><span class="mono mute">${mine.length}</span></div>`+(mine.length?`<div class="rlist">${mine.map(card).join("")}</div>`:`<div class="empty">No everyday recipes yet. Add the first one.</div>`);
   h+=`<button class="btn gold full" data-addtab="everyday">Add an everyday recipe</button>`;
  }
  return h;
@@ -309,35 +391,68 @@ function recipe(r){
  let h=`<button class="back" data-back>‹ Back</button><section class="rh ${x?"xmas":""}"><div class="mono">${esc((TABS.find(t=>t.id===r.tab)||{}).n||"")}</div><h1 class="disp" style="margin-top:6px">${esc(r.title)}</h1>${r.by?`<div class="by">${esc(r.by)}</div>`:""}<div style="margin-top:8px">${(r.tags||[]).map(t=>`<span class="pill" style="background:rgba(23,19,15,.25);color:inherit">${esc(t)}</span>`).join("")}</div></section>`;
  h+=`<div class="meta"><div><div class="serves"><button data-sv="-1" aria-label="Fewer servings">−</button><b>${sv}</b><button data-sv="1" aria-label="More servings">+</button></div><span>Serves</span></div><div><b style="font-size:17px;line-height:1.3">${esc(r.prep||"–")}</b><span>Prep</span></div><div><b style="font-size:17px;line-height:1.3">${esc(r.cook||"–")}</b><span>Cook</span></div></div>`;
  if(f!==1) h+=`<div class="note">Amounts scaled from ${r.serves} to ${sv} servings. Times stay the same.</div>`;
+ h+=`<div class="rgrid"><div>`;
  h+=`<div class="sech"><h3>Ingredients</h3><button class="mono gold" data-clear="${esc(r.id)}" style="min-height:40px">Untick all</button></div><div class="card">`;
  r.groups.forEach((g,gi)=>{ if(g.n) h+=`<div class="grp">${esc(g.n)}</div>`;
   g.i.forEach((it,ii)=>{const key=gi+"-"+ii, qq=it.q!=null?fmt(it.q*f,it.u):"";
    h+=`<button class="chk ${tk[key]?"on":""}" data-ing="${esc(r.id)}|${key}"><i class="box"></i><span>${qq?`<q>${esc(qq)}</q> `:""}${esc(it.t)}${it.n?`<small>${esc(it.n)}</small>`:""}</span></button>`;}); });
- h+=`</div><button class="btn ${inList?"ghost":"gold"} full" data-list="${esc(r.id)}">${inList?"On the shopping list ✓ Remove":"Add to shopping list"}</button>`;
+ h+=`</div><div class="row" style="margin-top:0"><button class="btn ${inList?"ghost":"gold"}" style="flex:1" data-list="${esc(r.id)}">${inList?"On the grocery buy list ✓ Tap to remove":"Add to grocery buy list"}</button>${inList?`<button class="btn gold" data-nav="list">Open buy list</button>`:""}</div>`;
+ h+=`</div><div>`;
  h+=`<div class="sech"><h3>Method</h3></div><div class="card">`;
  r.steps.forEach((s,i)=>{const k=r.id+"-"+i, t=T[k];
   h+=`<div class="step"><span class="n">${i+1}</span><div><p>${esc(s.t)}</p>${s.m?`<button class="tmr ${t?(t.end>Date.now()?"run":"end"):""}" data-tmr="${k}" data-min="${s.m}">${t?"…":"Start "+s.m+" min timer"}</button>`:""}</div></div>`;});
  h+=`</div>`;
  if(r.notes&&r.notes.length) h+=`<div class="sech"><h3>Chiky's notes</h3></div><div class="card"><ul class="plain">${r.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div>`;
+ h+=`</div></div>`;
  h+=`<div class="row"><button class="btn ghost" data-edit="${esc(r.id)}">Edit recipe</button>${S.edits[r.id]?`<button class="btn ghost" data-reset="${esc(r.id)}">Undo my edits</button>`:""}${r.mine?`<button class="btn ghost" data-del="${esc(r.id)}" style="color:var(--red)">Delete</button>`:""}</div>`;
  return h;
 }
 
-function list(){
- const ids=Object.keys(S.list).filter(byId);
- let h=`<section class="hero"><h1 class="disp">Shopping list</h1><p>Everything from the recipes you've added, scaled to your servings.</p><img src="../roundel.png" alt=""></section>`;
- if(!ids.length) return h+`<div class="empty">The list is empty. Open a recipe and tap Add to shopping list.</div>`;
- const merged={}, order=[];
+/* Grocery buy list, laid out by Checkers departments */
+const AISLES=[
+ ["meat","Fresh Meat and Poultry",/chicken|drumstick|lamb|beef|mince|gammon|pork|bacon|steak|chop|wors|sausage|fish|prawn|seafood|hake|calamari|mussel/],
+ ["veg","Fruit, Veg and Herbs",/mint|parsley|coriander|basil|rosemary|thyme leaves|fresh |lemon|lime|chilli|onion(?! powder)|spring onion|garlic clove|potato|banana|apple(?! cider)|tomato(?! sauce)|carrot|pepper(?!corn)|spinach|lettuce|berry|berries|fruit|ginger|avocado|veg|butternut|pumpkin|cucumber|mushroom/],
+ ["dairy","Milk, Dairy and Eggs",/buttermilk|milk|butter|cream|cheese|yoghurt|yogurt|\beggs?\b/],
+ ["bakery","Bakery",/bread|roll|bun|brioche|waffle|croissant|wrap/],
+ ["frozen","Frozen",/ice cream|frozen/],
+ ["spice","Spices and Seasoning",/\bsalt\b|pepper|paprika|cayenne|oregano|powder|cumin|cinnamon|nutmeg|spice|seasoning|stock cube|dried/],
+ ["sauce","Sauces, Oils and Vinegars",/\boil\b|vinegar|sauce|ranch|mayo|dressing|honey|syrup|ketchup|mustard|chutney/],
+ ["cupboard","Food Cupboard and Baking",/flour|sugar|oats|\brice\b|pasta|baking|biscoff|biscuit|cocoa|chocolate|tin|can|beans|caramel|condensed|custard|jelly|vanilla/],
+ ["other","Everything else",/./]];
+/* match order differs from display order so "cayenne pepper" isn't veg and "ice cream" isn't dairy */
+const MATCH=["meat","frozen","sauce","cupboard","spice","dairy","veg","bakery","other"];
+const aisleOf=t=>{const x=" "+t.toLowerCase()+" ";for(const id of MATCH){const a=AISLES.find(z=>z[0]===id);if(a[2].test(x))return a;}};
+function buildList(){
+ const ids=Object.keys(S.list).filter(byId), merged={}, order=[];
  ids.forEach(id=>{const r=byId(id), f=factor(r);
   r.groups.forEach(g=>g.i.forEach(it=>{const k=(it.t.toLowerCase()+"|"+(it.u||"")).trim();
-   if(!merged[k]){merged[k]={t:it.t,u:it.u,q:it.q!=null?0:null,from:[],extra:[]};order.push(k);}
-   const m=merged[k]; if(it.q!=null&&m.q!=null) m.q+=it.q*f; if(it.q==null&&it.n) m.extra.push(it.n);
+   if(!merged[k]){merged[k]={k,t:it.t,u:it.u,q:it.q!=null?0:null,from:[],extra:[],home:it.t.toLowerCase().trim()};order.push(k);}
+   const m=merged[k]; if(it.q!=null&&m.q!=null) m.q+=it.q*f; if(it.q==null&&it.n&&!m.extra.includes(it.n)) m.extra.push(it.n);
    if(!m.from.includes(r.title)) m.from.push(r.title);}));});
- h+=`<div class="sech"><h3>From ${ids.length} recipe${ids.length>1?"s":""}</h3><button class="mono gold" data-clearlist style="min-height:40px">Clear list</button></div><div class="card">`+ids.map(id=>{const r=byId(id);return `<div class="lrow"><span>${esc(r.title)}</span><span class="mono mute">serves ${Math.round(r.serves*factor(r))}</span></div>`}).join("")+`</div>`;
- const left=order.filter(k=>!S.got[k]).length;
- h+=`<div class="sech"><h3>To buy</h3><span class="mono mute">${left} left</span></div><div class="card">`+order.map(k=>{const m=merged[k];const qq=m.q?fmt(m.q,m.u):"";
-  return `<button class="chk ${S.got[k]?"on":""}" data-got="${esc(k)}"><i class="box"></i><span>${qq?`<q>${esc(qq)}</q> `:""}${esc(m.t)}<small>${esc((m.extra.length?m.extra.join("; ")+". ":"")+m.from.join(", "))}</small></span></button>`}).join("")+`</div>`;
- h+=`<div class="note">Salt, pepper and spices you already have still show here. Tick off what's in the cupboard before you go.</div><button class="btn gold full" data-share>Copy list to send</button>`;
+ return {ids,items:order.map(k=>merged[k])};
+}
+const HOUSE=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>`;
+function list(){
+ S.home=S.home||{};
+ const {ids,items}=buildList();
+ let h=`<section class="hero"><h1 class="disp">Grocery buy list</h1><p>Ready for the Checkers run. Sorted by department, scaled to your servings.</p><img src="../roundel.png" alt=""></section>`;
+ h+=`<div class="sech"><h3>Recipes on the list</h3><span class="mono mute">${ids.length} of ${all().length}</span></div><div class="picks">`+all().map(r=>{const on=S.list[r.id]!=null;
+   return `<button class="pick ${on?"on":""}" data-rtog="${esc(r.id)}" aria-pressed="${on}"><i class="box"></i><span><b>${esc(r.title)}</b><small>${on?"Serves "+Math.round(r.serves*factor(r))+". Change it in the recipe":esc((TABS.find(t=>t.id===r.tab)||{}).n||"")}</small></span></button>`}).join("")+`</div>`;
+ if(!ids.length) return h+`<div class="empty">Tick the recipes you're cooking and the buy list builds itself.</div>`;
+ const home=items.filter(m=>S.home[m.home]), need=items.filter(m=>!S.home[m.home]), got=need.filter(m=>S.got[m.k]), left=need.length-got.length;
+ const pct=need.length?Math.round(got.length/need.length*100):100;
+ h+=`<div class="card prog"><div class="stats3"><div><b>${left}</b><span>To buy</span></div><div><b>${got.length}</b><span>In the trolley</span></div><div><b>${home.length}</b><span>At home</span></div></div><div class="bar"><i style="width:${pct}%"></i></div>${left===0?`<p class="done">Everything's in the trolley. Enjoy the cooking.</p>`:""}</div>`;
+ h+=`<p class="hint" style="margin:0 2px 10px">Tick an item when it's in the trolley. Tap ${`<span class="hm-i">${HOUSE}</span>`} if you already have it at home.</p>`;
+ const row=m=>{const qq=m.q?fmt(m.q,m.u):"";const on=S.got[m.k];
+  return `<div class="gi ${on?"on":""}"><button class="chk ${on?"on":""}" data-got="${esc(m.k)}" aria-pressed="${!!on}"><i class="box"></i><span>${qq?`<q>${esc(qq)}</q> `:""}${esc(m.t)}<small>${esc((m.extra.length?m.extra.join("; ")+". ":"")+"For "+m.from.join(", "))}</small></span></button><button class="hm" data-home="${esc(m.home)}" aria-label="I already have ${esc(m.t)} at home">${HOUSE}<span>Have it</span></button></div>`};
+ h+=`<div class="aisles">`;
+ AISLES.forEach(a=>{const its=need.filter(m=>aisleOf(m.t)===a); if(!its.length) return;
+  its.sort((x,y)=>(S.got[x.k]?1:0)-(S.got[y.k]?1:0));
+  const lft=its.filter(m=>!S.got[m.k]).length;
+  h+=`<div class="aisle"><div class="ah"><b>${esc(a[1])}</b><span class="mono ${lft?"gold":"mute"}">${lft?lft+" to get":"Done ✓"}</span></div><div class="card" style="padding:4px 14px">${its.map(row).join("")}</div></div>`;});
+ h+=`</div>`;
+ if(home.length) h+=`<details class="homebox"><summary><span><b>Already at home</b><small>${home.length} item${home.length>1?"s":""}. Tap one if you need to buy it after all</small></span></summary><div class="dbody">${home.map(m=>`<button class="homeitem" data-home="${esc(m.home)}"><span>${esc(m.t)}</span><em>Need to buy</em></button>`).join("")}<p class="hint">At home items stay marked for your next shop too, so salt and spices don't keep coming back.</p><button class="btn ghost sm" data-clearhome style="margin-top:8px">Clear all at home marks</button></div></details>`;
+ h+=`<div class="row"><button class="btn gold full" data-share>Send the buy list</button></div><div class="row" style="margin-top:8px"><button class="btn ghost sm" data-newshop style="flex:1">Start a new shop</button><button class="btn ghost sm" data-clearlist style="flex:1">Clear the list</button></div>`;
  return h;
 }
 
@@ -416,17 +531,27 @@ document.addEventListener("click",e=>{
  if(d.list){if(S.list[d.list]!=null)delete S.list[d.list];else S.list[d.list]=1;save();render();return;}
  if(d.listall){all().filter(r=>r.tab===d.listall).forEach(r=>S.list[r.id]=1);save();view="list";render();scrollTo(0,0);return;}
  if(d.got){S.got[d.got]=!S.got[d.got];save();render();return;}
- if(d.clearlist!=null){if(confirm("Clear the whole shopping list?")){S.list={};S.got={};save();render();}return;}
+ if(d.clearlist!=null){if(confirm("Take every recipe off the buy list?")){S.list={};S.got={};save();render();}return;}
  if(d.tmr){const k=d.tmr;if(T[k]){delete T[k];b.className="tmr";b.textContent="Start "+d.min+" min timer";}else{T[k]={end:Date.now()+d.min*60000};tick();}return;}
  if(d.edit){editing=byId(d.edit);render();scrollTo(0,0);return;}
  if(d.reset){delete S.edits[d.reset];save();render();return;}
  if(d.del){if(confirm("Delete this recipe from the Power Station?")){S.mine=S.mine.filter(r=>r.id!==d.del);delete S.list[d.del];save();open=null;render();}return;}
  if(d.export!=null){const blob=new Blob([JSON.stringify({mine:S.mine,edits:S.edits,hidden:S.hidden,serv:S.serv||{}},null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="gna-power-station-backup.json";a.click();return;}
- if(d.share!=null){const t=app.querySelectorAll(".card")[1];const lines=[...t.querySelectorAll(".chk:not(.on) span")].map(s=>{const c=s.cloneNode(true);const sm=c.querySelector("small");if(sm)sm.remove();return "• "+c.textContent.trim();}).join("\n");
-  const txt="GNA Power Station shopping list\n"+lines;
-  if(navigator.share) navigator.share({text:txt}).catch(()=>{}); else navigator.clipboard.writeText(txt).then(()=>alert("List copied."));return;}
+ if(d.rtog){if(S.list[d.rtog]!=null)delete S.list[d.rtog];else S.list[d.rtog]=1;save();render();return;}
+ if(d.home){S.home=S.home||{};S.home[d.home]=!S.home[d.home];if(!S.home[d.home])delete S.home[d.home];save();render();return;}
+ if(d.clearhome!=null){S.home={};save();render();return;}
+ if(d.newshop!=null){S.got={};save();render();return;}
+ if(d.share!=null){const {items}=buildList();const need=items.filter(m=>!S.home[m.home]&&!S.got[m.k]);
+  let txt="GNA Power Station grocery buy list";
+  AISLES.forEach(a=>{const its=need.filter(m=>aisleOf(m.t)===a);if(!its.length)return;txt+="\n\n"+a[1].toUpperCase()+"\n"+its.map(m=>"• "+(m.q?fmt(m.q,m.u)+" ":"")+m.t).join("\n");});
+  if(!need.length) txt+="\n\nNothing left to buy.";
+  if(navigator.share) navigator.share({text:txt}).catch(()=>{}); else if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>alert("Buy list copied. Paste it into WhatsApp or notes.")); return;}
 });
 render();
+(function(){const sp=document.getElementById("splash");let gone=false;
+ const go=()=>{if(gone)return;gone=true;sp.classList.add("gone");setTimeout(()=>sp.remove(),600);};
+ sp.addEventListener("click",go);sp.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")go();});
+ setTimeout(go,matchMedia("(prefers-reduced-motion: reduce)").matches?900:2600);})();
 </script>
 </body>
 </html>
