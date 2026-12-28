@@ -58,5 +58,5 @@ Live: https://greatness-hub-ops.github.io/gna-athlete/enc/
 
 * A shared planner for two people: look back questions, who we are in four areas, daily and monthly standards, a wedding budget and savings table, dreams, and a private space each.
 * Google sign in through the same Firebase project as the Power Station. Shared data sits under `enc/main` in Firestore and each person's private notes under `encPrivate/<uid>`. Nothing personal is stored in this repository.
-* Access is limited to two email addresses in the Firestore rules (`enc` and `encPrivate` blocks).
+* Anyone can sign in with any Google account. The first two accounts to sign in become the members (`encMembers/main`), and the Firestore rules let only members read or write the space. A member can open one more place from the Setup tab.
 * Setup tab: names, backup download, and import from a backup or from the first artifact version.

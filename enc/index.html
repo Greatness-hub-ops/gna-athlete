@@ -676,44 +676,84 @@ addEventListener('resize',()=>main.querySelectorAll('textarea').forEach(autosize
    Uses the same Firebase project as the Power Station. Nothing personal lives in this file:
    names, dates, answers and amounts are all stored in Firestore, behind the sign in. */
 const FIREBASE_CONFIG={apiKey:"AIzaSyBt2bSih8SeEN05OipUod2JwqI4IE9l5hc",authDomain:"gna-power-station.firebaseapp.com",projectId:"gna-power-station",storageBucket:"gna-power-station.firebasestorage.app",messagingSenderId:"517316109248",appId:"1:517316109248:web:8249da258c2ec9c7ab1e25"};
-const SPACE='enc/main';
-let FB=null,fs=null,authUser=null,authKnown=false,fbErr='',cfg=null,cfgKnown=false,signErr='',importMsg='',importOk=false,unsubs=[],timer=0;
+const SPACE='enc/main',MEMBERS='encMembers/main';
+let FB=null,fs=null,authUser=null,authKnown=false,fbErr='',cfg=null,cfgKnown=false,signErr='',importMsg='',importOk=false,unsubs=[],dataSubs=[],timer=0;
+let mem=null,memKnown=false,full=false,off=false,joining=false,opened=false,retries=0,retryT=0;
 function mapPath(p){
   if(p.indexOf('data/users/')===0){const r=p.split('/');return 'encPrivate/'+r[2]+'/items'+(r[3]?'/'+r[3]:'');}
   return SPACE+'/'+p;
 }
 const dbx={doc:p=>fs.doc(mapPath(p)),collection:p=>fs.collection(mapPath(p))};
 
-function stop(){
-  unsubs.forEach(u=>{try{u();}catch(e){}});unsubs=[];clearTimeout(timer);
+function closeData(){
+  dataSubs.forEach(u=>{try{u();}catch(e){}});dataSubs=[];clearTimeout(retryT);opened=false;
   got.clear();fresh.clear();COLS.forEach(c=>{S[c]={};});S.priv={};
-  loaded=false;ready=false;denied=false;broken=false;slow=false;cfg=null;cfgKnown=false;me='';uid=null;db=null;setPeople([]);
+  loaded=false;ready=false;cfg=null;cfgKnown=false;me='';setPeople([]);
+}
+function stop(){
+  unsubs.forEach(u=>{try{u();}catch(e){}});unsubs=[];clearTimeout(timer);closeData();
+  denied=false;broken=false;slow=false;uid=null;db=null;
+  mem=null;memKnown=false;full=false;off=false;joining=false;retries=0;
 }
 function settle(){
   loaded=COLS.every(c=>got.has(c));
   const r=!broken&&!denied&&COLS.every(c=>fresh.has(c));
-  if(r&&!ready){ready=true;slow=false;clearTimeout(timer);setNote();dirty=true;}
+  if(r&&!ready){ready=true;slow=false;retries=0;clearTimeout(timer);setNote();dirty=true;}
   schedule();
 }
-function start(u){
-  uid=u.uid;db=dbx;
-  timer=setTimeout(()=>{slow=true;setNote();},10000);
-  const onErr=e=>{if(e&&e.code==='permission-denied')denied=true;else broken=true;clearTimeout(timer);setNote();render();};
-  unsubs.push(fs.doc(SPACE).onSnapshot(snap=>{
+/* Anyone can sign in with any Google account. The first two accounts to sign in become the
+   people of this space. After that the space is closed, unless one of them opens another place in Setup. */
+const memUids=()=>(mem&&Array.isArray(mem.uids))?mem.uids:[];
+const memSeats=()=>(mem&&+mem.seats)||2;
+function join(){
+  if(joining||!uid)return;joining=true;const my=uid,ref=fs.doc(MEMBERS);
+  fs.runTransaction(async tx=>{
+    const s=await tx.get(ref);
+    if(!s.exists){tx.set(ref,{uids:[my],seats:2});return;}
+    const d=s.data()||{},u=Array.isArray(d.uids)?d.uids:[];
+    if(u.indexOf(my)>=0)return;
+    if(u.length>=((+d.seats)||2))throw {code:'full'};
+    tx.update(ref,{uids:u.concat([my])});
+  }).then(()=>{joining=false;},e=>{joining=false;const c=e&&e.code;
+    if(c==='full'||c==='permission-denied')full=true;else broken=true;setNote();render();});
+}
+function openSpace(){
+  if(opened||!uid)return;opened=true;
+  const onErr=e=>{
+    if(e&&e.code==='permission-denied'){
+      closeData();
+      if(retries<3){retries++;retryT=setTimeout(()=>{if(uid&&memUids().indexOf(uid)>=0)openSpace();},1500);}
+      else{denied=true;clearTimeout(timer);}
+    }else{broken=true;clearTimeout(timer);}
+    setNote();render();
+  };
+  dataSubs.push(fs.doc(SPACE).onSnapshot(snap=>{
     if(!snap.exists&&snap.metadata&&snap.metadata.fromCache)return;
     cfg=snap.exists?(snap.data()||{}):{};cfgKnown=true;
     setPeople(Array.isArray(cfg.people)?cfg.people.filter(p=>p&&p.id&&p.name).slice(0,2).map(p=>({id:String(p.id),name:String(p.name)})):[]);
     me=(cfg.claims||{})[uid]||'';if(me&&!PEOPLE.some(p=>p.id===me))me='';
     schedule();
   },onErr));
-  COLS.forEach(c=>unsubs.push(db.collection(c).onSnapshot(snap=>{
+  COLS.forEach(c=>dataSubs.push(db.collection(c).onSnapshot(snap=>{
     const m={};snap.docs.forEach(d=>{m[d.id]=d.data()||{};});S[c]=m;got.add(c);
     if(!snap.metadata||!snap.metadata.fromCache)fresh.add(c);
     settle();
   },onErr)));
-  unsubs.push(db.collection('data/users/'+uid).onSnapshot(snap=>{
+  dataSubs.push(db.collection('data/users/'+uid).onSnapshot(snap=>{
     const m={};snap.docs.forEach(d=>{m[d.id]=d.data()||{};});S.priv=m;schedule();
   },()=>{}));
+}
+function start(u){
+  uid=u.uid;db=dbx;
+  timer=setTimeout(()=>{slow=true;setNote();},10000);
+  unsubs.push(fs.doc(MEMBERS).onSnapshot(snap=>{
+    if(!snap.exists&&snap.metadata&&snap.metadata.fromCache)return;
+    if(snap.metadata&&snap.metadata.hasPendingWrites)return;
+    mem=snap.exists?(snap.data()||{}):null;memKnown=true;
+    if(memUids().indexOf(uid)>=0){full=false;openSpace();}
+    else{if(opened)closeData();if(memUids().length<memSeats()){full=false;join();}else full=true;}
+    schedule();
+  },e=>{if(e&&e.code==='permission-denied')off=true;else broken=true;clearTimeout(timer);setNote();render();}));
 }
 function signIn(){
   if(!FB)return;signErr='';
@@ -734,12 +774,20 @@ function gate(){
   if(fbErr)return [h('section',{class:'card gate'},h('h2',{text:'No connection'}),h('p',{text:fbErr}))];
   if(!authKnown)return [h('p',{class:'loading',text:'Connecting.'})];
   if(!authUser)return [h('section',{class:'card gate'},h('h2',{text:'Sign in'}),
-    h('p',{text:'Use your own Google account. Only the two of you can open this space.'}),
+    h('p',{text:'Sign in with any Google account you like.'}),
     h('button',{class:'btn big',type:'button',onclick:signIn},'Continue with Google'),
     signErr?h('p',{class:'msg',text:signErr}):null)];
-  if(denied)return [h('section',{class:'card gate'},h('h2',{text:'This account is not on the list'}),
-    h('p',{text:'You are signed in as '+(authUser.email||'this account')+', but only the two email addresses in the space rules can open it. Sign out and use the right account, or ask for this address to be added.'}),
-    h('button',{class:'btn',type:'button',onclick:signOut},'Sign out'))];
+  const who=authUser.email||authUser.displayName||'this account';
+  if(off)return [h('section',{class:'card gate'},h('h2',{text:'Almost there'}),
+    h('p',{text:'You are signed in as '+who+'. Sign in worked. One step is left: the storage rules for this app must be published in Firebase once. After that, tap Try again.'}),
+    h('div',{class:'add'},h('button',{class:'btn',type:'button',onclick:()=>location.reload()},'Try again'),h('button',{class:'btn ghost',type:'button',onclick:signOut},'Sign out')))];
+  if(full)return [h('section',{class:'card gate'},h('h2',{text:'This space already has its people'}),
+    h('p',{text:'You are signed in as '+who+'. To let this account in, one of the people already inside opens Setup and taps "Allow one more account". Then tap Try again.'}),
+    h('div',{class:'add'},h('button',{class:'btn',type:'button',onclick:()=>{full=false;join();render();}},'Try again'),h('button',{class:'btn ghost',type:'button',onclick:signOut},'Sign out')))];
+  if(denied)return [h('section',{class:'card gate'},h('h2',{text:'Could not open the space'}),
+    h('p',{text:'You are signed in as '+who+', but the space did not open. Close the app and open it again.'}),
+    h('button',{class:'btn ghost',type:'button',onclick:signOut},'Sign out'))];
+  if(!memKnown||!opened)return [h('p',{class:'loading',text:'Opening your space.'})];
   if(!cfgKnown)return [h('p',{class:'loading',text:'Opening your space.'})];
   if(PEOPLE.length<2)return [
     h('section',{class:'card gate'},h('h2',{text:'Set up your space'}),
@@ -795,6 +843,16 @@ function vSetup(){
     h('section',{class:'card'},h('h3',{text:'Account'}),
       h('p',{class:'lede',text:'Signed in as '+(authUser.displayName||'you')+(authUser.email?' ('+authUser.email+')':'')+'.'}),
       h('div',{class:'add'},h('button',{class:'btn ghost',type:'button',onclick:signOut},'Sign out'))),
+    h('section',{class:'card'},h('h3',{text:'Who can open this space'}),
+      h('p',{class:'lede',text:memUids().length+' of '+memSeats()+' places are taken. The first two accounts to sign in are let in. Nobody else can open the space unless you allow one more account here.'}),
+      h('div',{class:'rows'},memUids().map(u=>{const pid=((cfg&&cfg.claims)||{})[u];
+        return h('div',{class:'row'},h('div',{class:'lab',text:u===uid?'This account'+(NAME[pid]?' ('+NAME[pid]+')':''):(NAME[pid]?NAME[pid]+'\u2019s account':'An account that has not picked a name')}),h('span',{}),
+          u===uid?null:rm(()=>{fs.doc(MEMBERS).update({uids:memUids().filter(x=>x!==u)}).catch(fail);
+            try{fs.doc(SPACE).update({['claims.'+u]:FB.firestore.FieldValue.delete()}).catch(()=>{});}catch(e){}}));})),
+      h('div',{class:'add'},
+        h('button',{class:'btn ghost',type:'button',disabled:memSeats()>memUids().length||memUids().length>=6,onclick:()=>fs.doc(MEMBERS).update({seats:memUids().length+1}).catch(fail)},
+          memSeats()>memUids().length?'One place is open for a new account':'Allow one more account'),
+        memSeats()>Math.max(2,memUids().length)?h('button',{class:'btn ghost',type:'button',onclick:()=>fs.doc(MEMBERS).update({seats:Math.max(2,memUids().length)}).catch(fail)},'Close the open place'):null)),
     h('section',{class:'card'},h('h3',{text:'Names'}),
       h('div',{class:'calc'},PEOPLE.map((p,i)=>h('label',{},i===0?'First person':'Second person',tx('nm-'+p.id,p.name,v=>savePeople(i,v),'First name')))),
       h('p',{class:'lede',text:'You are writing as '+NAME[me]+'.'}),
