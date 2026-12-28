@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ENC</title>
+<title>E and C</title>
 <meta name="theme-color" content="#ffffff">
 <meta http-equiv="Cache-Control" content="no-cache">
 <link rel="icon" href="icon-192.png">
@@ -49,9 +49,9 @@ button,input,textarea,select{font:inherit;color:inherit}
 </style>
 <header class="top">
   <div>
-    <img class="logo" src="logo.svg" alt="" width="64" height="64">
+    <img class="logo" src="icon-192.png" alt="" width="64" height="64">
     <p class="eyebrow" id="names">Two people, one direction</p>
-    <h1>ENC</h1>
+    <h1>E and C</h1>
     <p class="sub">Who we are becoming, what we are building, and the road ahead of us.</p>
     <div class="strip" aria-hidden="true"><i style="background:var(--fin)"></i><i style="background:var(--hea)"></i><i style="background:var(--spi)"></i><i style="background:var(--rel)"></i><i style="background:var(--gold)"></i></div>
   </div>
@@ -716,7 +716,7 @@ function importCard(){
   const file=h('input',{type:'file',id:'imp-file',accept:'.json,application/json','aria-label':'Or choose a backup file'});
   file.addEventListener('change',()=>{const f=file.files&&file.files[0];if(!f)return;f.text().then(t=>{drafts['imp-box']=t;box.value=t;autosize(box);});});
   return h('section',{class:'card gate'},h('h3',{text:'Bring in what you already wrote'}),
-    h('p',{class:'lede',text:'In the first version of this app, tap "Copy everything for the ENC app" at the bottom of the page, then paste it here. You can also choose a backup file. Items with the same name here are replaced.'}),
+    h('p',{class:'lede',text:'In the first version of this app, tap "Copy everything for the E and C app" at the bottom of the page, then paste it here. You can also choose a backup file. Items with the same name here are replaced.'}),
     h('div',{class:'stack'},box,file,h('button',{class:'btn',type:'button',onclick:doImport},'Bring it in')),
     importMsg?h('p',{class:'msg'+(importOk?' ok':''),text:importMsg}):null);
 }

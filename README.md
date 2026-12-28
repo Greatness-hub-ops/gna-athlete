@@ -52,7 +52,7 @@ Chiky's cookbook, powered by GNA. A personal app, not for sale.
 * Shopping list combines the recipes you add and scales them to your servings; copy or share it from the phone.
 * Built in recipes sit in the COOKBOOK DATA block at the top of the script in `powerstation/index.html`. Recipes added in the app are saved on the phone; use Add, Backup to save or load a backup file.
 
-## ENC (`/enc/`)
+## E and C (`/enc/`)
 
 Live: https://greatness-hub-ops.github.io/gna-athlete/enc/
 
