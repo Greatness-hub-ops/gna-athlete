@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENC</title>
+<meta name="theme-color" content="#ffffff">
+<meta http-equiv="Cache-Control" content="no-cache">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{ /* Layout: one column app, sticky tab bar, cards with a colour edge per life area. */
+  --paper:#f3f2f7;--card:#ffffff;--ink:#1c1a2b;--muted:#625f76;--line:#dcdae8;--accent:#5b2a86;--on-accent:#ffffff;--soft:#ece9f5;
+  --fin:#0f7b6c;--hea:#c8401f;--spi:#3b55d9;--rel:#b8257a;--gold:#a56a00;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#14131d;--card:#1e1c2b;--ink:#eeecf7;--muted:#a9a5c0;--line:#35324b;--accent:#c9a0f2;--on-accent:#1c1230;--soft:#262338;--fin:#4fd1b8;--hea:#ff8a6b;--spi:#93a5ff;--rel:#f283c3;--gold:#f0bd4f}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#14131d;--card:#1e1c2b;--ink:#eeecf7;--muted:#a9a5c0;--line:#35324b;--accent:#c9a0f2;--on-accent:#1c1230;--soft:#262338;--fin:#4fd1b8;--hea:#ff8a6b;--spi:#93a5ff;--rel:#f283c3;--gold:#f0bd4f}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 var(--body);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px 72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;justify-content:space-between;padding:28px 0 14px}
+.eyebrow{margin:0 0 4px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.top h1{font-size:clamp(2.3rem,7vw,3.6rem);font-weight:800;letter-spacing:-.02em}
+.sub{margin:8px 0 0;color:var(--muted);max-width:44ch}
+.logo{display:block;border-radius:16px;margin-bottom:12px;box-shadow:0 1px 0 var(--line)}
+.strip{display:flex;height:6px;border-radius:6px;overflow:hidden;margin-top:14px;max-width:220px}
+.strip i{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-width:150px}
+.chip strong{display:block;font-family:var(--display);font-size:1.35rem;font-variant-numeric:tabular-nums;line-height:1.1}
+.chip span{font-size:.84rem;color:var(--muted)}
+.mebar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:4px 0 12px;font-size:.92rem;color:var(--muted)}
+.mebar b{color:var(--ink)}
+</style>
+<header class="top">
+  <div>
+    <img class="logo" src="logo.svg" alt="" width="64" height="64">
+    <p class="eyebrow" id="names">Two people, one direction</p>
+    <h1>ENC</h1>
+    <p class="sub">Who we are becoming, what we are building, and the road ahead of us.</p>
+    <div class="strip" aria-hidden="true"><i style="background:var(--fin)"></i><i style="background:var(--hea)"></i><i style="background:var(--spi)"></i><i style="background:var(--rel)"></i><i style="background:var(--gold)"></i></div>
+  </div>
+  <div class="chips" id="chips"></div>
+</header>
+<div class="mebar" id="mebar"></div>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 0;background:var(--paper);border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs a{flex:none;padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;border:1px solid transparent}
+.tabs a:hover{color:var(--ink);border-color:var(--line)}
+.tabs a[aria-current="page"]{background:var(--ink);color:var(--paper)}
+.note{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:.92rem}
+</style>
+<nav class="tabs" id="tabs" aria-label="Sections" hidden>
+  <a href="#review">Look back</a>
+  <a href="#becoming">Who we are</a>
+  <a href="#standards">Standards</a>
+  <a href="#wedding">Wedding</a>
+  <a href="#dreams">Dreams</a>
+  <a href="#just-me">Just me</a>
+  <a href="#setup">Setup</a>
+</nav>
+<p class="note" id="note" hidden></p>
+
+<style>
+main{padding-top:20px;display:flex;flex-direction:column;gap:18px}
+.loading,.empty{color:var(--muted)}
+.lede{margin:0;color:var(--muted);max-width:65ch}
+h2{font-size:1.6rem;font-weight:800;letter-spacing:-.01em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card>h3,.area header h3{font-size:1.2rem;font-weight:700}
+.q-head{display:flex;gap:12px;align-items:baseline;margin-bottom:12px}
+.q-head h3{flex:1;font-size:1.15rem;font-weight:700}
+.q-n{font-family:var(--display);font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pair>*,.trio>*{min-width:0}
+@media (max-width:820px){.trio{grid-template-columns:1fr}}
+@media (max-width:640px){.pair{grid-template-columns:1fr}}
+.who{font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;color:var(--muted)}
+textarea,input[type=text],input[type=date],select{width:100%;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+textarea{display:block;resize:none;overflow:hidden;min-height:64px;line-height:1.45}
+textarea:disabled,input:disabled{opacity:.7}
+.said{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;padding:9px 12px;border-radius:10px;background:var(--soft);min-height:64px}
+.said.none{color:var(--muted);font-style:italic;background:transparent;border:1px dashed var(--line)}
+.btn{background:var(--accent);color:var(--on-accent);border:0;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.rm{background:none;border:0;padding:2px 0;color:var(--muted);font-size:.82rem;text-decoration:underline;cursor:pointer;flex:none}
+.rm.armed{color:var(--hea);font-weight:700}
+.add{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.add input,.add select{flex:1 1 180px;width:auto}
+.area{border-top:6px solid var(--c)}
+.fin{--c:var(--fin)}.hea{--c:var(--hea)}.spi{--c:var(--spi)}.rel{--c:var(--rel)}.wed{--c:var(--gold)}
+.area header{margin-bottom:14px}
+.area header h3{color:var(--c)}
+.area header p{margin:2px 0 0;color:var(--muted);font-size:.93rem}
+.goals{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.goals li{display:flex;gap:8px;align-items:flex-start;font-size:.95rem}
+.goals input[type=checkbox]{width:18px;height:18px;margin:3px 0 0;accent-color:var(--c);flex:none}
+.goals .g-t{flex:1;min-width:0;overflow-wrap:anywhere}
+.goals em{display:block;font-style:normal;color:var(--muted);font-size:.84rem}
+.goals li.done .g-t{text-decoration:line-through;color:var(--muted)}
+.monthbar{display:flex;align-items:center;gap:12px}
+.monthbar h2{min-width:9.5em;text-align:center;font-size:1.3rem}
+.std{padding:14px 0;border-top:1px solid var(--line)}
+.std:first-of-type{border-top:0}
+.std-head{display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+.std-head strong{overflow-wrap:anywhere}
+.std small{color:var(--muted);display:block;margin-top:6px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:6px;margin-top:10px}
+.day{aspect-ratio:1;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:.85rem;font-variant-numeric:tabular-nums;cursor:pointer;padding:0}
+.day[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.day.today{box-shadow:0 0 0 2px var(--gold)}
+.day:disabled{cursor:default}
+.day.future{opacity:.35}
+.kept{margin-top:10px;display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 16px;font-weight:600;cursor:pointer}
+.kept[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.kept:disabled{cursor:default}
+.rows{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:1fr 150px;gap:4px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .lab{min-width:0;overflow-wrap:anywhere;font-weight:600}
+.row .why{grid-column:1/-1;margin:0;color:var(--muted);font-size:.88rem;max-width:70ch}
+.row .rm{grid-column:1/-1;justify-self:start}
+.money{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+.money input{text-align:right}
+.total{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding-top:12px;margin-top:6px;border-top:2px solid var(--ink);font-weight:700}
+.total b,.big{font-family:var(--display);font-size:1.35rem;font-variant-numeric:tabular-nums}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0;align-items:end}
+.calc label{font-size:.85rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+.fact{background:var(--soft);border-radius:12px;padding:12px 14px}
+.fact span{display:block;font-size:.84rem;color:var(--muted)}
+.bar{height:12px;border-radius:12px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:12px;width:0}
+.scroll{overflow-x:auto}
+table{width:100%;max-width:560px;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 8px;border-top:1px solid var(--line)}
+th{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-top:0}
+td input{min-width:0;text-align:right}
+td.ro{text-align:right;color:var(--muted)}
+.src{font-size:.86rem;color:var(--muted)}
+.src a{color:var(--accent)}
+.priv{border-left:6px solid var(--accent)}
+.pgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:8px}
+@media (max-width:640px){.pgrid{grid-template-columns:1fr}.row{grid-template-columns:1fr 130px}}
+.pgrid label{font-size:.82rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+
+/* colour pass: every tab and card takes one of the five colours from the strip */
+body{--t:var(--accent);background:linear-gradient(180deg,color-mix(in srgb,var(--t) 22%,var(--paper)),var(--paper) 460px) no-repeat var(--paper)}
+body[data-tab=review]{--t:var(--spi)}body[data-tab=becoming]{--t:var(--fin)}body[data-tab=standards]{--t:var(--hea)}body[data-tab=wedding]{--t:var(--gold)}body[data-tab=dreams]{--t:var(--rel)}
+.top h1{background:linear-gradient(90deg,var(--spi),var(--rel) 55%,var(--hea));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.eyebrow{color:var(--t)}
+.strip{height:8px;max-width:300px}
+.chip{border:0;color:var(--on-accent);background:var(--rel)}
+.chip:nth-child(3n+2){background:var(--gold)}.chip:nth-child(3n){background:var(--spi)}
+.chip span{color:inherit;opacity:.92}
+.tabs{background:color-mix(in srgb,var(--paper) 86%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.tabs a{--k:var(--accent);color:var(--k);background:color-mix(in srgb,var(--k) 13%,transparent)}
+.tabs a:nth-child(1){--k:var(--spi)}.tabs a:nth-child(2){--k:var(--fin)}.tabs a:nth-child(3){--k:var(--hea)}.tabs a:nth-child(4){--k:var(--gold)}.tabs a:nth-child(5){--k:var(--rel)}.tabs a:nth-child(7){--k:var(--muted)}
+.tabs a:hover{color:var(--k);border-color:var(--k)}
+.tabs a[aria-current="page"]{background:var(--k);color:var(--on-accent)}
+h2{color:var(--t)}
+:focus-visible{outline-color:var(--t)}
+.btn{background:var(--t)}
+.btn.ghost{background:transparent;color:var(--c,var(--t));border-color:color-mix(in srgb,var(--c,var(--t)) 45%,var(--line))}
+.c0{--c:var(--spi)}.c1{--c:var(--fin)}.c2{--c:var(--hea)}.c3{--c:var(--rel)}.c4{--c:var(--gold)}
+.q{border-left:6px solid var(--c);background:color-mix(in srgb,var(--c) 7%,var(--card))}
+.q .q-n{background:var(--c);color:var(--on-accent);border-radius:999px;padding:1px 10px;font-size:.9rem}
+.area{background:color-mix(in srgb,var(--c) 6%,var(--card))}
+.area .total{border-top-color:var(--c)}
+.pa{--pc:var(--accent)}.pb{--pc:var(--gold)}.us{--pc:var(--fin)}
+.pa>.who,.pb>.who,.us>.who{color:var(--pc)}
+.said{background:color-mix(in srgb,var(--pc,var(--t)) 11%,var(--card))}
+textarea:focus,input:focus,select:focus{border-color:var(--c,var(--t))}
+section.pa,section.pb{border-top:6px solid var(--pc)}
+.std-head strong{color:var(--c)}
+.day[aria-pressed=true],.kept[aria-pressed=true]{background:var(--c);border-color:var(--c)}
+.day:not(:disabled):hover{border-color:var(--c)}
+.fact{background:color-mix(in srgb,var(--c) 13%,var(--card));border-left:4px solid var(--c)}
+.fact:nth-child(5n+1){--c:var(--fin)}.fact:nth-child(5n+2){--c:var(--spi)}.fact:nth-child(5n+3){--c:var(--hea)}.fact:nth-child(5n+4){--c:var(--rel)}.fact:nth-child(5n){--c:var(--gold)}
+.bar i{background:linear-gradient(90deg,var(--fin),var(--spi),var(--rel),var(--gold))}
+.src a{color:var(--t)}
+.gate{max-width:560px}
+.gate p{margin:8px 0 14px}
+.btn.big{padding:13px 20px;font-size:1.05rem}
+.msg{margin:10px 0 0;font-weight:600;color:var(--hea)}
+.msg.ok{color:var(--fin)}
+.stack{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+</style>
+<main id="main"><p class="loading">Connecting.</p></main>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const main=$('main');
+let PEOPLE=[];
+const NAME={us:'Together'};
+function setPeople(p){PEOPLE=p;p.forEach(x=>{NAME[x.id]=x.name;});}
+setPeople(PEOPLE);
+const cls=w=>w==='us'?'us':PEOPLE[0]&&w===PEOPLE[0].id?'pa':'pb';
+const AREAS=[
+  {id:'financial',name:'Financial',c:'fin',ask:'How we earn, save, give and spend.'},
+  {id:'health',name:'Health',c:'hea',ask:'How we eat, train, sleep and rest.'},
+  {id:'spiritual',name:'Spiritual',c:'spi',ask:'How we walk with God, alone and together.'},
+  {id:'relational',name:'Relational',c:'rel',ask:'How we love each other, our families, our friends and the people we lead.'}];
+const TABS=['review','becoming','standards','wedding','dreams','just-me','setup'];
+const COLS=['prompts','answers','identity','goals','standards','ticks','budget','milestones','savings','settings'];
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const S={priv:{}};COLS.forEach(c=>S[c]={});
+const got=new Set(),fresh=new Set(),drafts={},binds=[],queue={};
+let db=null,user=null,uid=null,loaded=false,ready=false,broken=false,slow=false,denied=false,signedOut=false;
+let dirty=false,pointer=false,openAdd='',me='';
+const now=new Date();
+let viewY=now.getFullYear(),viewM=now.getMonth()+1;
+
+/* ---------- small helpers ---------- */
+function h(tag,attrs,...kids){
+  const e=document.createElement(tag);
+  for(const k in attrs||{}){const v=attrs[k];if(v==null||v===false)continue;
+    if(k==='class')e.className=v;else if(k==='text')e.textContent=v;
+    else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);
+    else e.setAttribute(k,v===true?'':v);}
+  for(const c of kids.flat(3)){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)));}
+  return e;
+}
+const pad=n=>String(n).padStart(2,'0');
+const fmt=n=>String(Math.round(n||0)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const rand=n=>'R '+fmt(n);
+const parseNum=s=>{const n=parseInt(String(s).replace(/[^\d]/g,''),10);return isFinite(n)?n:0;};
+const other=()=>(PEOPLE.find(p=>p.id!==me)||{id:''}).id;
+const sorted=(obj,key)=>Object.entries(obj).sort((a,b)=>((a[1][key]||0)-(b[1][key]||0))||(a[0]<b[0]?-1:1));
+function autosize(el){el.style.height='auto';el.style.height=(el.scrollHeight+2)+'px';}
+function bind(el,fn){binds.push([el,fn]);return el;}
+function patch(){for(const [el,fn] of binds){const v=fn();if(el.tagName==='I')el.style.width=v;else if(el.textContent!==v)el.textContent=v;}}
+function parseDate(s){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null;}
+function niceDate(d){return d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear();}
+function daysTo(d){const t=new Date(now.getFullYear(),now.getMonth(),now.getDate());return Math.round((d-t)/864e5);}
+
+/* ---------- saving ---------- */
+function fail(e){
+  const code=e&&e.code;
+  if(code==='invalid_argument'||code==='permission-denied'){denied=true;}
+  else if(code==='revoked'||code==='not_granted'){broken=true;}
+  else{slow=true;}
+  setNote();schedule();
+}
+function put(path,data){
+  if(!db||!ready)return Promise.resolve();
+  const p=(queue[path]||Promise.resolve()).then(()=>db.doc(path).set(data)).catch(fail);
+  queue[path]=p;return p;
+}
+function del(path){
+  if(!db||!ready)return Promise.resolve();
+  const p=(queue[path]||Promise.resolve()).then(()=>db.doc(path).delete()).catch(fail);
+  queue[path]=p;return p;
+}
+function add(col,data){if(!db||!ready)return;db.collection(col).add(data).catch(fail);}
+
+/* ---------- field builders ---------- */
+function ta(id,path,val,build,ph){
+  const el=h('textarea',{id,rows:2,placeholder:ph,'aria-label':ph,disabled:!ready});
+  el.value=val||'';let last=el.value,t;
+  const save=()=>{clearTimeout(t);if(el.value===last)return;last=el.value;put(path,build(el.value));};
+  el.addEventListener('input',()=>{autosize(el);clearTimeout(t);t=setTimeout(save,1500);});
+  el.addEventListener('change',save);el.addEventListener('blur',save);
+  return el;
+}
+function tx(id,val,onSave,ph){
+  const el=h('input',{id,type:'text',placeholder:ph,'aria-label':ph,disabled:!ready});
+  el.value=val||'';let last=el.value;
+  el.addEventListener('change',()=>{if(el.value===last)return;last=el.value;onSave(el.value.trim());});
+  return el;
+}
+function num(id,val,onSave,label){
+  const el=h('input',{id,type:'text',inputmode:'numeric',placeholder:'0','aria-label':label,disabled:!ready});
+  el.value=val?fmt(val):'';let last=el.value;
+  el.addEventListener('change',()=>{const n=parseNum(el.value);el.value=n?fmt(n):'';if(el.value===last)return;last=el.value;onSave(n);});
+  return el;
+}
+function money(input){return h('div',{class:'money'},h('span',{text:'R'}),input);}
+function draft(id,ph){
+  const el=h('input',{id,type:'text',placeholder:ph,'aria-label':ph,disabled:!ready});
+  el.value=drafts[id]||'';el.addEventListener('input',()=>{drafts[id]=el.value;});
+  return el;
+}
+function take(id){const v=(drafts[id]||'').trim();drafts[id]='';const el=$(id);if(el)el.value='';return v;}
+function rm(fn){
+  const b=h('button',{class:'rm',type:'button',disabled:!ready},'Remove');let armed=false,t;
+  b.addEventListener('click',()=>{
+    if(armed){clearTimeout(t);fn();return;}
+    armed=true;b.textContent='Tap again to remove';b.classList.add('armed');
+    t=setTimeout(()=>{armed=false;b.textContent='Remove';b.classList.remove('armed');},3500);
+  });
+  return b;
+}
+function said(doc,who){
+  const t=doc&&doc.text&&doc.text.trim();
+  return h('p',{class:t?'said':'said none',text:t?doc.text:NAME[who]+' has not written here yet.'});
+}
+function form(kids,onSubmit){
+  const f=h('form',{class:'add'},kids);
+  f.addEventListener('submit',e=>{e.preventDefault();if(!ready)return;onSubmit();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();});
+  return f;
+}
+
+/* ---------- Look back and Dreams ---------- */
+function vPrompts(group,title,intro,ph){
+  const list=sorted(S.prompts,'order').filter(([,p])=>p.group===group);
+  const out=[h('h2',{text:title}),h('p',{class:'lede',text:intro})];
+  if(!list.length)out.push(h('p',{class:'empty',text:'No questions here yet. Add the first one below.'}));
+  list.forEach(([id,p],i)=>{
+    const box=w=>{
+      const key=id+'_'+w,a=S.answers[key];
+      return h('div',{class:cls(w)},h('div',{class:'who',text:NAME[w]}),
+        w===me?ta('a-'+key,'answers/'+key,a&&a.text,v=>({text:v,at:Date.now()}),'Your answer, '+NAME[w]):said(a,w));
+    };
+    out.push(h('section',{class:'card q c'+(i%5)},
+      h('div',{class:'q-head'},h('span',{class:'q-n',text:pad(i+1)}),h('h3',{text:p.text||''}),rm(()=>del('prompts/'+id))),
+      h('div',{class:'pair'},box(me),box(other()))));
+  });
+  const did='new-'+group;
+  out.push(h('section',{class:'card'},h('h3',{text:'Add a question'}),
+    form([draft(did,'Type a question you both want to answer'),h('button',{class:'btn',type:'submit',disabled:!ready},'Add question')],()=>{
+      const t=take(did);if(!t)return;
+      const max=list.reduce((m,[,p])=>Math.max(m,p.order||0),0);
+      add('prompts',{group,text:t,order:max+1});
+    })));
+  return out;
+}
+
+/* ---------- Who we are ---------- */
+function vBecoming(){
+  const out=[h('h2',{text:'Who we are going to be'}),
+    h('p',{class:'lede',text:'Four areas. In each one, write who you are going to be, then the goals that prove it. You write your own column and the Together column. You can read the other column but not change it.'})];
+  AREAS.forEach(a=>{
+    const col=w=>{
+      const key=a.id+'_'+w,cur=S.identity[key],mine=w===me||w==='us';
+      const goals=sorted(S.goals,'at').filter(([,g])=>g.area===a.id&&g.who===w);
+      const k='g-'+a.id+'-'+w;
+      const ul=h('ul',{class:'goals'},goals.map(([id,g])=>h('li',{class:g.done?'done':''},
+        h('input',{type:'checkbox',id:'gc-'+id,'aria-label':'Done: '+(g.text||''),checked:!!g.done,disabled:!mine||!ready,
+          onchange:()=>put('goals/'+id,Object.assign({},g,{done:!g.done}))}),
+        h('span',{class:'g-t'},g.text||'',g.target?h('em',{text:g.target}):null),
+        mine?rm(()=>del('goals/'+id)):null)));
+      return h('div',{class:cls(w)},
+        h('div',{class:'who',text:w==='us'?'Together':NAME[w]}),
+        mine?ta('i-'+key,'identity/'+key,cur&&cur.text,v=>({text:v,at:Date.now()}),
+          w==='us'?'Who are we going to be together?':'Who are you going to be, '+NAME[w]+'?'):said(cur,w),
+        ul,
+        !mine?null:openAdd===k?form([draft(k+'-t','The goal'),draft(k+'-by','By when or how much (optional)'),
+          h('button',{class:'btn',type:'submit',disabled:!ready},'Add goal')],()=>{
+            const t=take(k+'-t'),by=take(k+'-by');if(!t)return;
+            add('goals',{area:a.id,who:w,text:t,target:by,done:false,at:Date.now()});
+          }):h('button',{class:'btn ghost',type:'button',style:'margin-top:10px',disabled:!ready,onclick:()=>{openAdd=k;render();const f=$(k+'-t');if(f)f.focus();}},'Add a goal'));
+    };
+    out.push(h('section',{class:'card area '+a.c},
+      h('header',{},h('h3',{text:a.name}),h('p',{text:a.ask})),
+      h('div',{class:'trio'},col(me),col(other()),col('us'))));
+  });
+  return out;
+}
+
+/* ---------- Standards ---------- */
+function vStandards(){
+  const ym=viewY+'-'+pad(viewM),nDays=new Date(viewY,viewM,0).getDate();
+  const cur=viewY===now.getFullYear()&&viewM===now.getMonth()+1;
+  const past=viewY<now.getFullYear()||(viewY===now.getFullYear()&&viewM<now.getMonth()+1);
+  const elapsed=cur?now.getDate():past?nDays:0;
+  const step=d=>{viewM+=d;if(viewM<1){viewM=12;viewY--;}if(viewM>12){viewM=1;viewY++;}render();};
+  const out=[h('h2',{text:'Standards'}),
+    h('p',{class:'lede',text:'A standard is something that does not move, like meeting with God at 5am. Tick the day when you kept it. For a monthly standard, tick once when the month is done and you kept your word.'}),
+    h('div',{class:'monthbar'},
+      h('button',{class:'btn ghost',type:'button',onclick:()=>step(-1),'aria-label':'Previous month'},'Back'),
+      h('h2',{text:MONTHS[viewM-1]+' '+viewY}),
+      h('button',{class:'btn ghost',type:'button',onclick:()=>step(1),'aria-label':'Next month'},'Next'))];
+  [me,other()].forEach(w=>{
+    const mine=w===me;
+    const list=sorted(S.standards,'at').filter(([,s])=>s.who===w);
+    const card=h('section',{class:'card '+cls(w)},h('div',{class:'who',text:NAME[w]}));
+    if(!list.length)card.append(h('p',{class:'empty',text:mine?'You have no standards yet. Add your first one below.':NAME[w]+' has not added a standard yet.'}));
+    list.forEach(([id,s],si)=>{
+      const tid=id+'_'+ym,t=S.ticks[tid]||{};
+      const box=h('div',{class:'std c'+(si%5)},h('div',{class:'std-head'},h('strong',{text:s.text||''}),mine?rm(()=>del('standards/'+id)):null));
+      if(s.cadence==='monthly'){
+        const on=!!t.kept;
+        if(mine)box.append(h('button',{class:'kept',type:'button','aria-pressed':String(on),disabled:!ready,
+          onclick:()=>put('ticks/'+tid,{kept:!on})},on?'Kept in '+MONTHS[viewM-1]:'Tick when you kept it in '+MONTHS[viewM-1]));
+        else box.append(h('small',{text:on?NAME[w]+' kept this in '+MONTHS[viewM-1]+'.':'Not ticked for '+MONTHS[viewM-1]+' yet.'}));
+      }else{
+        const d=t.d||{};
+        const grid=h('div',{class:'days'});
+        for(let i=1;i<=nDays;i++){
+          const on=!!d[i],future=i>elapsed;
+          grid.append(h('button',{class:'day'+(cur&&i===now.getDate()?' today':'')+(future?' future':''),type:'button','aria-pressed':String(on),
+            'aria-label':i+' '+MONTHS[viewM-1]+(on?', kept':''),disabled:!mine||!ready||future,
+            onclick:()=>{const nd=Object.assign({},d);if(on)delete nd[i];else nd[i]=true;put('ticks/'+tid,{d:nd});}},i));
+        }
+        const n=Object.keys(d).length;
+        box.append(grid,h('small',{text:elapsed?'Kept on '+n+' of '+elapsed+(cur?' days so far.':' days.'):'This month has not started.'}));
+      }
+      card.append(box);
+    });
+    if(mine){
+      const sel=h('select',{id:'new-std-c','aria-label':'How often',disabled:!ready},h('option',{value:'daily'},'Every day'),h('option',{value:'monthly'},'Once a month'));
+      card.append(form([draft('new-std','A new standard, for example: no phone after 9pm'),sel,
+        h('button',{class:'btn',type:'submit',disabled:!ready},'Add standard')],()=>{
+          const t=take('new-std');if(!t)return;add('standards',{who:me,text:t,cadence:sel.value,at:Date.now()});
+        }));
+    }
+    out.push(card);
+  });
+  return out;
+}
+
+/* ---------- Wedding ---------- */
+const menu=()=>Object.assign({guests:100,burgers:2,burgerPrice:35,cokes:2,cokePrice:12},S.settings.menu||{});
+const food=()=>{const m=menu();return m.guests*(m.burgers*m.burgerPrice+m.cokes*m.cokePrice);};
+const sum=g=>Object.values(S.budget).reduce((t,l)=>t+(l.group===g?(+l.amount||0):0),0);
+const wedTotal=()=>sum('wedding')+food();
+const grand=()=>wedTotal()+sum('honeymoon');
+const fund=()=>S.settings.fund||{};
+const target=()=>(+fund().target||0)||grand();
+const saved=()=>(+fund().opening||0)+Object.values(S.savings).reduce((t,s)=>t+(+s.amount||0),0);
+function weddingDate(){
+  const ms=Object.values(S.milestones).filter(m=>parseDate(m.date));
+  const w=ms.find(m=>m.kind==='wedding')||ms.sort((a,b)=>a.date<b.date?1:-1)[0];
+  return w?parseDate(w.date):null;
+}
+function monthsLeft(){const w=weddingDate();if(!w)return 0;return Math.max(1,(w.getFullYear()-now.getFullYear())*12+w.getMonth()-now.getMonth());}
+
+function vWedding(){
+  const out=[h('h2',{text:'The road to the wedding'}),
+    h('p',{class:'lede',text:'The dates we are working towards, what the day and the honeymoon could cost, and how the saving is going. Every amount is a starting estimate. Change any of them as real quotes come in.'})];
+
+  /* dates */
+  const ms=sorted(S.milestones,'date').sort((a,b)=>(a[1].date||'')<(b[1].date||'')?-1:1);
+  const dates=h('section',{class:'card area rel'},h('header',{},h('h3',{text:'Our dates'})));
+  if(!ms.length)dates.append(h('p',{class:'empty',text:'No dates yet. Add one below.'}));
+  const rows=h('div',{class:'rows'});
+  ms.forEach(([id,m])=>{
+    const d=parseDate(m.date),n=d?daysTo(d):null;
+    const di=h('input',{type:'date',id:'ms-'+id,'aria-label':'Date for '+(m.label||''),disabled:!ready});di.value=m.date||'';
+    di.addEventListener('change',()=>{if(di.value)put('milestones/'+id,Object.assign({},m,{date:di.value}));});
+    rows.append(h('div',{class:'row'},h('div',{class:'lab',text:m.label||''}),di,
+      h('p',{class:'why',text:(d?(n>0?n+' days to go.':n===0?'Today.':'This date has passed.'):'')+(m.note?' '+m.note:'')}),rm(()=>del('milestones/'+id))));
+  });
+  const nd=h('input',{type:'date',id:'new-ms-d','aria-label':'Date',disabled:!ready});
+  dates.append(rows,form([draft('new-ms','Another date, for example: book the venue'),nd,h('button',{class:'btn',type:'submit',disabled:!ready},'Add date')],()=>{
+    if(!nd.value)return;const t=take('new-ms');if(!t)return;add('milestones',{label:t,date:nd.value});
+  }));
+  out.push(dates);
+
+  /* menu */
+  const m=menu();
+  const setMenu=(k,v)=>put('settings/menu',Object.assign({},menu(),{[k]:v}));
+  const mf=(k,label,isMoney)=>h('label',{},label,isMoney?money(num('mn-'+k,m[k],v=>setMenu(k,v),label)):num('mn-'+k,m[k],v=>setMenu(k,v),label));
+  out.push(h('section',{class:'card area hea'},h('header',{},h('h3',{text:'The menu: cheeseburgers and Coke Zero'}),
+      h('p',{text:'Change the numbers to see what the food costs.'})),
+    h('div',{class:'calc'},mf('guests','Guests'),mf('burgers','Cheeseburgers each'),mf('burgerPrice','Price per cheeseburger',true),mf('cokes','Coke Zeros each'),mf('cokePrice','Price per Coke Zero',true)),
+    h('div',{class:'total'},h('span',{text:'Food and drinks for everyone'}),bind(h('b',{}),()=>rand(food()))),
+    h('p',{class:'why',style:'color:var(--muted);font-size:.9rem;margin:10px 0 0'},
+      bind(h('span',{}),()=>'A normal sit-down wedding meal at about R750 a guest would cost '+rand(menu().guests*750)+'. This menu saves about '+rand(Math.max(0,menu().guests*750-food()))+'.'),
+      ' The last listed McDonald\u2019s price for a cheeseburger was R24.90. R35 leaves room for the beef price rises in 2026. A Coke Zero is about R22 at the counter and closer to R12 a can if you buy cases from a wholesaler.')));
+
+  /* budget */
+  const lines=g=>{
+    const box=h('div',{class:'rows'});
+    const list=sorted(S.budget,'order').filter(([,l])=>l.group===g);
+    if(g==='wedding')box.append(h('div',{class:'row'},h('div',{class:'lab',text:'Food and drinks (from the menu above)'}),h('div',{class:'money',style:'justify-content:flex-end'},bind(h('span',{}),()=>rand(food())))));
+    list.forEach(([id,l])=>box.append(h('div',{class:'row'},h('div',{class:'lab',text:l.label||''}),
+      money(num('b-'+id,l.amount,v=>put('budget/'+id,Object.assign({},S.budget[id]||l,{amount:v})),l.label||'Amount')),
+      l.note?h('p',{class:'why',text:l.note}):null,rm(()=>del('budget/'+id)))));
+    const k='new-b-'+g;
+    box.append(form([draft(k,'Another cost'),draft(k+'-a','Amount in rand'),h('button',{class:'btn ghost',type:'submit',disabled:!ready},'Add cost')],()=>{
+      const t=take(k),a=parseNum(take(k+'-a'));if(!t)return;
+      const max=list.reduce((mx,[,l])=>Math.max(mx,l.order||0),0);
+      add('budget',{group:g,label:t,amount:a,order:max+1});
+    }));
+    return box;
+  };
+  out.push(h('section',{class:'card area wed'},h('header',{},h('h3',{text:'The wedding day'}),h('p',{text:'About 100 guests, a venue with a view, on a Monday in November.'})),
+    lines('wedding'),h('div',{class:'total'},h('span',{text:'Wedding day total'}),bind(h('b',{}),()=>rand(wedTotal())))));
+  out.push(h('section',{class:'card area fin'},h('header',{},h('h3',{text:'The honeymoon'}),h('p',{text:'Two weeks in Zanzibar. South Africans need no visa, but you both need a passport.'})),
+    lines('honeymoon'),h('div',{class:'total'},h('span',{text:'Honeymoon total'}),bind(h('b',{}),()=>rand(sum('honeymoon')))),
+    h('div',{class:'total'},h('span',{text:'Wedding and honeymoon together'}),bind(h('b',{}),()=>rand(grand())))));
+
+  /* fund */
+  const setFund=(k,v)=>put('settings/fund',Object.assign({},fund(),{[k]:v}));
+  const pledge=w=>(S.settings['pledge_'+w]||{}).monthly||0;
+  const tbl=h('table',{},h('thead',{},h('tr',{},h('th',{text:'Month'}),h('th',{text:NAME[me]}),h('th',{text:NAME[other()]}))));
+  const tb=h('tbody',{});
+  for(let i=1;i<=11;i++){
+    const ym='2027-'+pad(i);
+    const cell=w=>{
+      const key=w+'_'+ym,v=(S.savings[key]||{}).amount||0;
+      return w===me?h('td',{},money(num('sv-'+key,v,n=>put('savings/'+key,{amount:n}),NAME[w]+' saved in '+MONTHS[i-1]))):h('td',{class:'ro',text:v?rand(v):'\u00b7'});
+    };
+    tb.append(h('tr',{},h('td',{text:MONTHS[i-1]}),cell(me),cell(other())));
+  }
+  tbl.append(tb);
+  out.push(h('section',{class:'card area spi'},h('header',{},h('h3',{text:'Our wedding fund'}),
+      h('p',{text:'Be honest here. Type what you really put away each month, not what you hoped to.'})),
+    h('div',{class:'calc'},
+      h('label',{},'Already saved before January',money(num('f-open',fund().opening,v=>setFund('opening',v),'Already saved before January'))),
+      h('label',{},'What we are believing for (leave empty to use the totals above)',money(num('f-target',fund().target,v=>setFund('target',v),'What we are believing for'))),
+      h('label',{},NAME[me]+' plans to save each month',money(num('f-pl',pledge(me),v=>put('settings/pledge_'+me,{monthly:v}),'Your monthly plan'))),
+      h('label',{},NAME[other()]+' plans to save each month',h('div',{class:'money'},bind(h('span',{}),()=>pledge(other())?rand(pledge(other())):'Not set yet')))),
+    h('div',{class:'bar','aria-hidden':'true'},bind(h('i',{}),()=>Math.min(100,target()?saved()/target()*100:0)+'%')),
+    h('div',{class:'facts'},
+      h('div',{class:'fact'},h('span',{text:'Saved so far'}),bind(h('div',{class:'big'}),()=>rand(saved()))),
+      h('div',{class:'fact'},h('span',{text:'Goal'}),bind(h('div',{class:'big'}),()=>rand(target()))),
+      h('div',{class:'fact'},h('span',{text:'Still to save'}),bind(h('div',{class:'big'}),()=>rand(Math.max(0,target()-saved())))),
+      h('div',{class:'fact'},bind(h('span',{}),()=>monthsLeft()?'Needed each month for '+monthsLeft()+' months':'Add a wedding date to see this'),
+        bind(h('div',{class:'big'}),()=>monthsLeft()?rand(Math.max(0,target()-saved())/monthsLeft()):'\u00b7')),
+      h('div',{class:'fact'},h('span',{text:'Our plans add up to, each month'}),bind(h('div',{class:'big'}),()=>rand(PEOPLE.reduce((t,p)=>t+pledge(p.id),0))))),
+    h('div',{class:'scroll'},tbl)));
+
+  const link=(t,u)=>h('a',{href:u,target:'_blank',rel:'noopener'},t);
+  out.push(h('p',{class:'src'},'Where the starting numbers came from: ',
+    link('Bridebook wedding budget breakdown','https://app.bridebook.com/za-en/article/the-ultimate-south-african-wedding-budget-breakdown'),', ',
+    link('a 100 guest cost example','https://onlinecalculators-za.pages.dev/everyday/wedding-cost-calculator'),', ',
+    link('McDonald\u2019s price list','https://briefly.co.za/facts-lifehacks/services/167749-mcdonalds-menu-prices-south-africa-updated'),', ',
+    link('a Zanzibar package price list','https://holidays.africastay.com/sultan-sands-island-resort-zanzibar-package/'),' and ',
+    link('the Zanzibar insurance rule','https://blog.wego.com/tanzania-travel-insurance/'),'. Checked in December 2026.'));
+  return out;
+}
+
+/* ---------- Just me ---------- */
+function vPrivate(){
+  const out=[h('h2',{text:'Just me'}),
+    h('p',{class:'lede',text:'Only you can see what you write here. It is tied to your own Google sign in, so '+NAME[other()]+' cannot open it from their account. Use it for savings and plans you want to keep as a surprise.'})];
+  if(!uid){out.push(h('p',{class:'empty',text:'This space only works when you are signed in.'}));return out;}
+  const base='data/users/'+uid+'/';
+  const list=sorted(S.priv,'at');
+  if(!list.length)out.push(h('p',{class:'empty',text:'Nothing here yet. Add your first private goal below.'}));
+  list.forEach(([id,p])=>{
+    const save=patchObj=>put(base+id,Object.assign({},S.priv[id]||p,patchObj));
+    const left=Math.max(0,(+p.target||0)-(+p.saved||0));
+    out.push(h('section',{class:'card priv'},
+      h('div',{class:'pgrid'},
+        h('label',{},'What it is',tx('p-l-'+id,p.label,v=>save({label:v}),'What it is')),
+        h('label',{},'Goal',money(num('p-t-'+id,p.target,v=>save({target:v}),'Goal amount'))),
+        h('label',{},'Saved so far',money(num('p-s-'+id,p.saved,v=>save({saved:v}),'Saved so far')))),
+      ta('p-n-'+id,base+id,p.note,v=>Object.assign({},S.priv[id]||p,{note:v}),'Notes for yourself'),
+      h('div',{class:'std-head',style:'margin-top:8px'},h('small',{style:'color:var(--muted)',text:p.target?(left?rand(left)+' still to go.':'Goal reached.'):''}),rm(()=>del(base+id)))));
+  });
+  out.push(h('section',{class:'card'},h('h3',{text:'Add a private goal'}),
+    form([draft('new-p','What are you saving or planning for?'),draft('new-p-t','Goal amount in rand (optional)'),h('button',{class:'btn',type:'submit',disabled:!ready},'Add')],()=>{
+      const t=take('new-p'),a=parseNum(take('new-p-t'));if(!t)return;
+      db.collection('data/users/'+uid).add({label:t,target:a,saved:0,note:'',at:Date.now()}).catch(fail);
+    })));
+  return out;
+}
+
+/* ---------- frame ---------- */
+function curTab(){
+  const hsh=location.hash.slice(1);if(TABS.includes(hsh))return hsh;
+  let t='';try{t=localStorage.getItem('enc.tab')||''}catch(e){}
+  return TABS.includes(t)?t:'review';
+}
+function drawHeader(){
+  const chips=sorted(S.milestones,'date').filter(([,m])=>parseDate(m.date)).sort((a,b)=>a[1].date<b[1].date?-1:1).slice(0,3).map(([,m])=>{
+    const d=parseDate(m.date),n=daysTo(d);
+    return h('div',{class:'chip'},h('strong',{text:n>0?n+' days':n===0?'Today':'Done'}),h('span',{text:(m.label||'')+', '+niceDate(d)}));
+  });
+  $('chips').replaceChildren(...chips);
+  const inApp=!!(authUser&&me&&!denied&&PEOPLE.length===2);
+  document.body.dataset.tab=inApp?curTab():'';
+  $('names').textContent=PEOPLE.length===2?PEOPLE[0].name+' and '+PEOPLE[1].name:'Two people, one direction';
+  $('tabs').hidden=!inApp;$('chips').hidden=!inApp;$('mebar').hidden=!inApp;
+  $('mebar').replaceChildren(h('span',{},'You are writing as ',h('b',{text:NAME[me]||''}),'.'));
+  const t=curTab();
+  document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+}
+function setNote(){
+  const n=$('note');let t='';
+  if(authUser&&!denied){
+    if(broken)t='The saved answers cannot be reached right now. Check your connection, then open the app again.';
+    else if(slow&&!ready)t='Still fetching the latest saved answers. You can read what is here, and typing unlocks once it is up to date.';
+  }
+  n.textContent=t;n.hidden=!t;
+}
+function render(){
+  dirty=false;binds.length=0;
+  drawHeader();
+  const g=gate();
+  if(g){main.replaceChildren(...g.flat().filter(Boolean));main.querySelectorAll('textarea').forEach(autosize);return;}
+  if(!loaded){main.replaceChildren(h('p',{class:'loading',text:'Opening your space.'}));return;}
+  const t=curTab();
+  const v=t==='review'?vPrompts('review','Looking back on 2026','Take one question at a time. Each of you writes your own answer, then read them to each other.')
+    :t==='becoming'?vBecoming():t==='standards'?vStandards():t==='wedding'?vWedding()
+    :t==='dreams'?vPrompts('dreams','Dreams and purpose','Life outside the wedding, saving and work. Dream out loud here.'):t==='setup'?vSetup():vPrivate();
+  main.replaceChildren(...v.flat().filter(Boolean));
+  main.querySelectorAll('textarea').forEach(autosize);
+  patch();
+}
+function fieldFocused(){
+  const a=document.activeElement;
+  return !!a&&main.contains(a)&&(a.tagName==='TEXTAREA'||a.tagName==='SELECT'||(a.tagName==='INPUT'&&a.type!=='checkbox'));
+}
+function schedule(){patch();if(pointer||fieldFocused()){dirty=true;return;}render();}
+function flush(){if(dirty&&!pointer&&!fieldFocused())render();}
+addEventListener('pointerdown',()=>{pointer=true;},true);
+addEventListener('click',()=>setTimeout(()=>{pointer=false;flush();},0),true);
+addEventListener('pointerup',()=>setTimeout(()=>{pointer=false;flush();},400),true);
+addEventListener('pointercancel',()=>{pointer=false;flush();},true);
+main.addEventListener('focusout',()=>setTimeout(flush,80));
+addEventListener('hashchange',()=>{try{localStorage.setItem('enc.tab',curTab())}catch(e){}openAdd='';render();scrollTo(0,0);});
+addEventListener('resize',()=>main.querySelectorAll('textarea').forEach(autosize));
+
+/* ---------- Google sign in and shared storage (Firebase) ----------
+   Uses the same Firebase project as the Power Station. Nothing personal lives in this file:
+   names, dates, answers and amounts are all stored in Firestore, behind the sign in. */
+const FIREBASE_CONFIG={apiKey:"AIzaSyBt2bSih8SeEN05OipUod2JwqI4IE9l5hc",authDomain:"gna-power-station.firebaseapp.com",projectId:"gna-power-station",storageBucket:"gna-power-station.firebasestorage.app",messagingSenderId:"517316109248",appId:"1:517316109248:web:8249da258c2ec9c7ab1e25"};
+const SPACE='enc/main';
+let FB=null,fs=null,authUser=null,authKnown=false,fbErr='',cfg=null,cfgKnown=false,signErr='',importMsg='',importOk=false,unsubs=[],timer=0;
+function mapPath(p){
+  if(p.indexOf('data/users/')===0){const r=p.split('/');return 'encPrivate/'+r[2]+'/items'+(r[3]?'/'+r[3]:'');}
+  return SPACE+'/'+p;
+}
+const dbx={doc:p=>fs.doc(mapPath(p)),collection:p=>fs.collection(mapPath(p))};
+
+function stop(){
+  unsubs.forEach(u=>{try{u();}catch(e){}});unsubs=[];clearTimeout(timer);
+  got.clear();fresh.clear();COLS.forEach(c=>{S[c]={};});S.priv={};
+  loaded=false;ready=false;denied=false;broken=false;slow=false;cfg=null;cfgKnown=false;me='';uid=null;db=null;setPeople([]);
+}
+function settle(){
+  loaded=COLS.every(c=>got.has(c));
+  const r=!broken&&!denied&&COLS.every(c=>fresh.has(c));
+  if(r&&!ready){ready=true;slow=false;clearTimeout(timer);setNote();dirty=true;}
+  schedule();
+}
+function start(u){
+  uid=u.uid;db=dbx;
+  timer=setTimeout(()=>{slow=true;setNote();},10000);
+  const onErr=e=>{if(e&&e.code==='permission-denied')denied=true;else broken=true;clearTimeout(timer);setNote();render();};
+  unsubs.push(fs.doc(SPACE).onSnapshot(snap=>{
+    if(!snap.exists&&snap.metadata&&snap.metadata.fromCache)return;
+    cfg=snap.exists?(snap.data()||{}):{};cfgKnown=true;
+    setPeople(Array.isArray(cfg.people)?cfg.people.filter(p=>p&&p.id&&p.name).slice(0,2).map(p=>({id:String(p.id),name:String(p.name)})):[]);
+    me=(cfg.claims||{})[uid]||'';if(me&&!PEOPLE.some(p=>p.id===me))me='';
+    schedule();
+  },onErr));
+  COLS.forEach(c=>unsubs.push(db.collection(c).onSnapshot(snap=>{
+    const m={};snap.docs.forEach(d=>{m[d.id]=d.data()||{};});S[c]=m;got.add(c);
+    if(!snap.metadata||!snap.metadata.fromCache)fresh.add(c);
+    settle();
+  },onErr)));
+  unsubs.push(db.collection('data/users/'+uid).onSnapshot(snap=>{
+    const m={};snap.docs.forEach(d=>{m[d.id]=d.data()||{};});S.priv=m;schedule();
+  },()=>{}));
+}
+function signIn(){
+  if(!FB)return;signErr='';
+  const prov=new FB.auth.GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});
+  FB.auth().signInWithPopup(prov).catch(e=>{const c=(e&&e.code)||'';
+    signErr=c==='auth/popup-blocked'?'Your browser blocked the Google window. Allow pop-ups for this site, then tap Continue with Google again.'
+      :/popup-closed|cancelled-popup/.test(c)?'The Google window closed before sign in finished. Tap Continue with Google and pick your account.'
+      :c==='auth/network-request-failed'?'No connection to Google. Check your internet and try again.'
+      :'Sign in did not work ('+c+'). Try again.';
+    render();});
+}
+function signOut(){if(FB)FB.auth().signOut().catch(()=>{});}
+const takenByOther=id=>Object.entries((cfg&&cfg.claims)||{}).some(([u,v])=>u!==uid&&v===id);
+function claim(id){fs.doc(SPACE).set({claims:{[uid]:id}},{merge:true}).catch(fail);}
+
+/* ---------- screens before the app opens ---------- */
+function gate(){
+  if(fbErr)return [h('section',{class:'card gate'},h('h2',{text:'No connection'}),h('p',{text:fbErr}))];
+  if(!authKnown)return [h('p',{class:'loading',text:'Connecting.'})];
+  if(!authUser)return [h('section',{class:'card gate'},h('h2',{text:'Sign in'}),
+    h('p',{text:'Use your own Google account. Only the two of you can open this space.'}),
+    h('button',{class:'btn big',type:'button',onclick:signIn},'Continue with Google'),
+    signErr?h('p',{class:'msg',text:signErr}):null)];
+  if(denied)return [h('section',{class:'card gate'},h('h2',{text:'This account is not on the list'}),
+    h('p',{text:'You are signed in as '+(authUser.email||'this account')+', but only the two email addresses in the space rules can open it. Sign out and use the right account, or ask for this address to be added.'}),
+    h('button',{class:'btn',type:'button',onclick:signOut},'Sign out'))];
+  if(!cfgKnown)return [h('p',{class:'loading',text:'Opening your space.'})];
+  if(PEOPLE.length<2)return [
+    h('section',{class:'card gate'},h('h2',{text:'Set up your space'}),
+      h('p',{text:'Type both first names. You can change them later under Setup.'}),
+      form([draft('set-n1','Your first name'),draft('set-n2','Your partner\u2019s first name'),h('button',{class:'btn',type:'submit'},'Start')],()=>{
+        const a=take('set-n1'),b=take('set-n2');if(!a||!b)return;
+        fs.doc(SPACE).set({people:[{id:'p1',name:a},{id:'p2',name:b}],claims:{[uid]:'p1'}},{merge:true}).catch(fail);
+      })),
+    importCard()];
+  if(!me)return [h('section',{class:'card gate'},h('h2',{text:'Who are you?'}),
+    h('p',{text:'Pick your own name. What you write is saved under it.'}),
+    h('div',{class:'add'},PEOPLE.map(p=>h('button',{class:'btn big',type:'button',disabled:takenByOther(p.id),onclick:()=>claim(p.id)},
+      'I am '+p.name+(takenByOther(p.id)?' (taken by the other account)':'')))))];
+  return null;
+}
+function importCard(){
+  const box=h('textarea',{id:'imp-box',rows:4,placeholder:'Paste the copied text here','aria-label':'Paste the copied text here'});
+  box.value=drafts['imp-box']||'';box.addEventListener('input',()=>{drafts['imp-box']=box.value;});
+  const file=h('input',{type:'file',id:'imp-file',accept:'.json,application/json','aria-label':'Or choose a backup file'});
+  file.addEventListener('change',()=>{const f=file.files&&file.files[0];if(!f)return;f.text().then(t=>{drafts['imp-box']=t;box.value=t;autosize(box);});});
+  return h('section',{class:'card gate'},h('h3',{text:'Bring in what you already wrote'}),
+    h('p',{class:'lede',text:'In the first version of this app, tap "Copy everything for the ENC app" at the bottom of the page, then paste it here. You can also choose a backup file. Items with the same name here are replaced.'}),
+    h('div',{class:'stack'},box,file,h('button',{class:'btn',type:'button',onclick:doImport},'Bring it in')),
+    importMsg?h('p',{class:'msg'+(importOk?' ok':''),text:importMsg}):null);
+}
+async function doImport(){
+  let data=null;importOk=false;
+  try{data=JSON.parse((drafts['imp-box']||'').trim());}catch(e){}
+  if(!data||typeof data.collections!=='object'||!data.collections){importMsg='That is not a full copy. Copy it again and paste all of it.';render();return;}
+  const ops=[];
+  COLS.forEach(c=>{const m=data.collections[c];if(!m||typeof m!=='object')return;
+    Object.keys(m).forEach(id=>{if(/^[\w.~:@+-]{1,200}$/.test(id)&&m[id]&&typeof m[id]==='object')ops.push([SPACE+'/'+c+'/'+id,m[id]]);});});
+  try{
+    for(let i=0;i<ops.length;i+=400){const b=fs.batch();ops.slice(i,i+400).forEach(([p,d])=>b.set(fs.doc(p),d));await b.commit();}
+    if(Array.isArray(data.people)&&data.people.length===2&&data.people.every(p=>p&&p.id&&p.name)){
+      await fs.doc(SPACE).set({people:data.people.map(p=>({id:String(p.id),name:String(p.name)})),claims:{}});
+    }
+    drafts['imp-box']='';importOk=true;importMsg='Done. '+ops.length+' items came across.';
+  }catch(e){importMsg='The import did not finish ('+((e&&(e.code||e.message))||'unknown')+'). Nothing was removed. Try again.';}
+  render();
+}
+function backup(){
+  const out={app:'enc',version:1,people:PEOPLE,collections:{}};COLS.forEach(c=>{out.collections[c]=S[c];});
+  const a=h('a',{href:URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:'application/json'})),download:'enc-backup.json'});
+  document.body.append(a);a.click();a.remove();
+}
+
+/* ---------- Setup tab ---------- */
+function vSetup(){
+  const o=other();
+  const savePeople=(i,v)=>{if(!v)return;const np=PEOPLE.map((p,k)=>k===i?{id:p.id,name:v}:{id:p.id,name:p.name});fs.doc(SPACE).set({people:np},{merge:true}).catch(fail);};
+  return [h('h2',{text:'Setup'}),
+    h('section',{class:'card'},h('h3',{text:'Account'}),
+      h('p',{class:'lede',text:'Signed in as '+(authUser.displayName||'you')+(authUser.email?' ('+authUser.email+')':'')+'.'}),
+      h('div',{class:'add'},h('button',{class:'btn ghost',type:'button',onclick:signOut},'Sign out'))),
+    h('section',{class:'card'},h('h3',{text:'Names'}),
+      h('div',{class:'calc'},PEOPLE.map((p,i)=>h('label',{},i===0?'First person':'Second person',tx('nm-'+p.id,p.name,v=>savePeople(i,v),'First name')))),
+      h('p',{class:'lede',text:'You are writing as '+NAME[me]+'.'}),
+      h('div',{class:'add'},h('button',{class:'btn ghost',type:'button',disabled:!o||takenByOther(o),onclick:()=>claim(o)},
+        takenByOther(o)?NAME[o]+' is taken by the other account':'Switch me to '+NAME[o]))),
+    h('section',{class:'card'},h('h3',{text:'Backup'}),
+      h('p',{class:'lede',text:'Download everything you share in this space as one file. Your Just me notes are not included.'}),
+      h('div',{class:'add'},h('button',{class:'btn',type:'button',onclick:backup},'Download a backup'))),
+    importCard()];
+}
+
+/* ---------- start ---------- */
+render();
+(function loadFirebase(){
+  const v='10.12.2',libs=['app','auth','firestore'];
+  const next=i=>{
+    if(i===libs.length){
+      FB=window.firebase;FB.initializeApp(FIREBASE_CONFIG);fs=FB.firestore();
+      FB.auth().onAuthStateChanged(u=>{stop();authKnown=true;authUser=u||null;if(u)start(u);setNote();render();});
+      return;
+    }
+    const sc=document.createElement('script');sc.src='https://www.gstatic.com/firebasejs/'+v+'/firebase-'+libs[i]+'-compat.js';
+    sc.onload=()=>next(i+1);sc.onerror=()=>{fbErr='Could not reach Google. Check your connection and open the app again.';render();};
+    document.head.appendChild(sc);
+  };
+  next(0);
+})();
+})();
+</script>
+</body>
+</html>
