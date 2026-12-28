@@ -144,7 +144,7 @@ ol.plain,ul.plain{padding-left:20px;font-size:14px} ol.plain li,ul.plain li{padd
 @keyframes pulse{50%{transform:scale(1.03)}}
 
 /* nav */
-nav{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(448px,calc(100% - 32px));background:#0B0907;border:1px solid var(--line);border-radius:999px;padding:7px;display:grid;grid-template-columns:repeat(4,1fr);z-index:20}
+nav{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(448px,calc(100% - 32px));background:#0B0907;border:1px solid var(--line);border-radius:999px;padding:7px;display:grid;grid-template-columns:repeat(5,1fr);z-index:20}
 nav button{height:54px;border-radius:999px;display:grid;place-items:center;color:var(--cream2)}
 nav button svg{width:23px;height:23px}
 nav button.on{background:var(--gold);color:var(--ink)}
@@ -187,6 +187,24 @@ label.f{display:block;font-size:12px;color:var(--cream2);margin:12px 2px 6px;fon
 .phase b{display:block;font-size:13.5px}.phase span{font-size:12.5px;color:var(--cream2)}
 .day:disabled{cursor:default}
 .seg button{line-height:1.25}
+
+/* fuel */
+.mrow{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}
+.mrow:first-child{border-top:0}
+.mrow small{display:block;color:var(--mute);font-size:12px}
+.mrow b{font-weight:600;white-space:nowrap}
+.mac{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.mac>div{background:var(--ink);border-radius:14px;padding:10px}
+.mac b{font-family:"Bebas Neue";font-size:26px;font-weight:400;display:block;line-height:1;color:var(--cream)}
+.mac span{font-size:11px;color:var(--cream2)}
+.x,.ibtn{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);color:var(--cream2);flex:none;font-size:16px;line-height:1}
+.ibtn{font-family:"Space Mono",monospace;font-size:13px;color:var(--gold)}
+.res{display:block;width:100%;text-align:left;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.res small{display:block;color:var(--mute);font-size:12px}
+.seg3{grid-template-columns:repeat(3,1fr)}
+.btn.sm{padding:10px 15px;font-size:11.5px}
+details.meal{margin-bottom:8px}
+details.meal summary small{margin-top:2px}
 </style>
 </head>
 <body>
@@ -200,6 +218,7 @@ label.f{display:block;font-size:12px;color:var(--cream2);margin:12px 2px 6px;fon
 <main>
   <section class="view on" id="v-home"></section>
   <section class="view" id="v-prog"></section>
+  <section class="view" id="v-fuel"></section>
   <section class="view" id="v-rep"></section>
   <section class="view" id="v-set"></section>
   <section class="view" id="v-run"></section>
@@ -208,6 +227,7 @@ label.f{display:block;font-size:12px;color:var(--cream2);margin:12px 2px 6px;fon
 <nav id="nav">
   <button data-v="home" class="on"><span>Home</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M12 15v2"/></svg></button>
   <button data-v="prog"><span>Programme</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg></button>
+  <button data-v="fuel"><span>Fuel</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a2.5 2.5 0 0 0 5 0V3M8.5 3v18M17 21V3c-2.2 1.6-3.5 4.4-3.5 8H17"/></svg></button>
   <button data-v="rep"><span>Tracker</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M9 16v-3M12 16V8M15 16v-5"/></svg></button>
   <button data-v="set"><span>Profile and settings</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.2 7-5.2s6.200 1.600 7 5.200z"/></svg></button>
 </nav>
@@ -567,7 +587,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function go(v){ view=v; document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v)); document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v)); render(); window.scrollTo(0,0); }
 function render(){ $("#hello").textContent="Hello, "+(st.name||"Athlete"); $("#todayTxt").textContent="Today "+fmt(today(),{weekday:"short",day:"numeric",month:"short"});
- ({home:rHome,prog:rProg,rep:rRep,set:rSet,run:rSes})[view](); }
+ ({home:rHome,prog:rProg,fuel:rFuel,rep:rRep,set:rSet,run:rSes})[view](); }
 const ST={well:["Done well","p-done"],reason:["Cut short, valid reason","p-short"],open:["Not counted","p-inc"]};
 const pill=r=>`<span class="pill ${ST[r.status][1]}">${ST[r.status][0]}</span>`;
 const tick=(on,attr,label,small,dis)=>`<button class="chk ${on?"on":""}" data-tk="${attr}" ${dis?"disabled":""}><span class="box"></span><span>${label}${small?`<small>${small}</small>`:""}</span></button>`;
@@ -618,7 +638,7 @@ function rHome(){
   `<div class="sech"><h3>Your plan</h3><span class="mono mute">${DN[(sdDate.getDay()+6)%7]} ${fmt(sdDate)}</span></div>`+plan+
   (pl.phase?`<div class="sech"><h3>Core ${coreOf(sdDate)}</h3><span class="mono mute">Every day</span></div><div class="card">${coreH}</div>`+
   `<div class="sech"><h3>Daily protocols</h3></div><div class="card">${daily}</div>`+
-  `<div class="sech"><h3>Fuel rules kept</h3></div><div class="card">${fuelH}<div class="row"><button class="btn ghost" data-tk="fuelall|${dk}" ${isFuture?"disabled":""}>Kept them all</button></div></div>`:"")+
+  `<div class="sech"><h3>Fuel rules kept</h3></div><div class="card">${fuelH}<div class="row"><button class="btn ghost" data-tk="fuelall|${dk}" ${isFuture?"disabled":""}>Kept them all</button><button class="btn gold" data-fl="gofuel">Meals and food log</button></div></div>`:"")+
   `<div class="sync" id="syncTxt"></div>`;
  el.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{selDate=parse(b.dataset.day);render()});
  el.querySelectorAll("[data-wk]").forEach(b=>b.onclick=()=>{ selDate=clampDate(addD(selDate,7*+b.dataset.wk)); render(); });
@@ -756,6 +776,9 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-tk]"); if
  else if(type==="fuel"){ const c=day(a); c.fuel=c.fuel||{}; c.fuel[k]=!c.fuel[k]; }
  else if(type==="fuelall"){ const c=day(a), p=planOf(parse(a)); c.fuel={}; (p?p.fuel:[]).forEach((x,i)=>c.fuel[i]=true); }
  else if(type==="chk"){ const c=day(a); c[k]=!c[k]; }
+ else if(type==="sup"){ const f=fuelInit(); f.sup[a]=f.sup[a]||{}; f.sup[a][k]=!f.sup[a][k]; }
+ else if(type==="fopt"){ const f=fuelInit(); f.opt[a]=!f.opt[a]; }
+ else if(type==="fkeep"){ addState.keep=!addState.keep; b.classList.toggle("on"); return; }
  save(); const y=window.scrollY; render(); window.scrollTo(0,y); });
 
 /* ============ UI BITS ============ */
@@ -787,6 +810,273 @@ async function push(){ if(!gh.token) return; try{ const body={message:"Log updat
   if(r.ok){ sha=(await r.json()).content.sha; setSync("Saved to GitHub at "+new Date().toLocaleTimeString("en-ZA",{hour:"2-digit",minute:"2-digit"})+"."); }
   else setSync(r.status===401||r.status===403||r.status===404?"GitHub refused the save. Check the token and repository name.":"GitHub save failed ("+r.status+").");
  }catch(e){ setSync("Offline. Saved on this device, will sync on the next change."); } }
+
+/* ============ FUEL: THE 2027 PLAN ============ */
+/* Edit the meals, swaps, supplements and food list here. Numbers are per serving as written. */
+const FUEL_BUILD="2026-12-29";
+const BASE={k:1907,p:220,c:59,f:90};
+const I=(n,q,k,p,c,f)=>({n,q,k,p,c,f});
+const SHAKE=I("Protein shake, Meta Lab","1 scoop",118,24,2,1.5), CHOC=I("Lindt dark chocolate","1 square",50,1,3,4);
+const MEALS={
+ b:{n:"Breakfast",w:[0,1,0,2,0,3,4],o:[
+  {t:"Mince, eggs and sweet potato",i:[I("Beef mince, cooked","85 g",222,22,0,15),I("Fried eggs","2",204,12.6,0.8,16.6),I("Sweet potato","half a large one",96,2,22,0.1),I("Olive oil","1 tsp",40,0,0,4.5),I("Dates","2",45,0.4,12,0),SHAKE]},
+  {t:"Steak and eggs",i:[I("Rump steak, raw weight","150 g",188,33,0,6.2),I("Fried eggs","3",306,18.9,1.2,24.9),I("Banana","1 medium",105,1.3,27,0.4),SHAKE]},
+  {t:"Four egg omelette and oats",i:[I("Eggs, as an omelette","4",312,25.2,2.4,21.2),I("Olive oil","1 tsp",40,0,0,4.5),I("Spinach and tomato","a handful and 1 tomato",35,2.5,6,0.4),I("Rolled oats","40 g dry",152,5.3,27,2.6),I("Blueberries","80 g",46,0.6,11.6,0.2),SHAKE]},
+  {t:"Pilchards, eggs and sweet potato",i:[I("Pilchards in tomato sauce","200 g, half a big tin",260,36,3,12),I("Boiled eggs","2",156,12.6,1.2,10.6),I("Sweet potato, cooked","150 g",135,3,31,0.2),I("Avocado","a quarter",80,1,4.3,7.4),SHAKE]},
+  {t:"Yoghurt bowl and eggs, no cooking",i:[I("Plain low fat yoghurt","300 g",189,15.6,21,4.5),I("Protein powder stirred in","1 scoop",118,24,2,1.5),I("Dates, chopped","2",45,0.4,12,0),I("Almonds","30 g",174,6.3,6.5,15),I("Boiled eggs","3",234,18.9,1.8,15.9)]}]},
+ l:{n:"Lunch",w:[0,1,2,0,3,4,5],o:[
+  {t:"Droëwors",i:[I("Beef droëwors","100 g",400,35,9,26)]},
+  {t:"Biltong and almonds",i:[I("Lean beef biltong","80 g",216,41.6,1.6,4.8),I("Almonds","30 g",174,6.3,6.5,15)]},
+  {t:"Tuna and eggs",i:[I("Tuna in brine, drained","1 tin",139,30.6,0,1),I("Boiled eggs","2",156,12.6,1.2,10.6),I("Olive oil","2 tsp",80,0,0,9),I("Cucumber and tomato","a cup",25,1,5,0.2)]},
+  {t:"Chicken thighs and salad",i:[I("Chicken thighs, skinless, cooked","200 g",360,50,0,17),I("Green salad","2 handfuls",17,1.2,3.3,0.2),I("Olive oil","1 tsp",40,0,0,4.5)]},
+  {t:"Mince and greens",i:[I("Beef mince, cooked","130 g",340,33.7,0,22.9),I("Broccoli or green beans","150 g",51,4.2,9.9,0.6)]},
+  {t:"Eggs and biltong",i:[I("Boiled eggs","3",234,18.9,1.8,15.9),I("Lean beef biltong","60 g",162,31.2,1.2,3.6)]}]},
+ d:{n:"Dinner",w:[0,1,0,3,2,5,4],o:[
+  {t:"Rump steak",i:[I("Rump steak, raw weight","437.5 g",547,96,0,18),CHOC]},
+  {t:"Chicken breast",i:[I("Chicken breast, skinless, raw weight","420 g",504,94.5,0,10.9),I("Olive oil","1 tsp",40,0,0,4.5),CHOC]},
+  {t:"Ostrich steak",i:[I("Ostrich steak, raw weight","430 g",503,94.6,0,12.5),I("Olive oil","1 tsp",40,0,0,4.5),CHOC]},
+  {t:"Hake",i:[I("Hake fillets, raw weight","550 g",440,96,0,5.5),I("Olive oil or butter","1 tbsp",120,0,0,13.5),CHOC]},
+  {t:"Pork fillet",i:[I("Pork fillet, raw weight","450 g",540,94.5,0,15.8),CHOC]},
+  {t:"Mixed braai",i:[I("Rump steak, raw weight","250 g",313,55,0,10.3),I("Chicken breast, skinless, raw weight","200 g",240,45,0,5.2),CHOC]},
+  {t:"Sirloin, fat trimmed",i:[I("Sirloin, fat trimmed, raw weight","420 g",546,92.4,0,18.9),CHOC]}]},
+ s:{n:"Snacks",w:[0,2,0,1,3,4,0],o:[
+  {t:"Blueberries, chocolate and a shake",i:[I("Blueberries","30 g",17,0.2,4.3,0.1),CHOC,SHAKE]},
+  {t:"Strawberries, chocolate and a shake",i:[I("Strawberries","100 g",32,0.7,7.7,0.3),CHOC,SHAKE]},
+  {t:"Cottage cheese and berries",i:[I("Low fat cottage cheese","200 g",164,24,7,4),I("Blueberries","30 g",17,0.2,4.3,0.1)]},
+  {t:"Biltong and chocolate",i:[I("Lean beef biltong","50 g",135,26,1,3),CHOC]},
+  {t:"Banana shake",i:[SHAKE,I("Banana","half",53,0.7,13.5,0.2)]}]}
+};
+const MKEYS=["b","l","d","s"];
+const CARBS=[I("Banana, before the session","1 medium",105,1.3,27,0.4),I("Cooked rice, at the meal after","150 g",195,4,42,0.5)];
+const STEPS={
+ "2026-12-29":{t:"Step 1: Protein leads",d:"Travel day. Protein at every meal and nothing sweet to drink. Pack biltong or droëwors, boiled eggs, fruit and water for the road.",on:[],p:160},
+ "2026-12-30":{t:"Step 2: Lock in breakfast",d:"Eat the plan breakfast. Lunch and dinner stay normal: protein first, one fist of carbs with each.",on:["b"],p:180},
+ "2026-12-31":{t:"Step 3: Breakfast and lunch",d:"Plan breakfast and plan lunch. New Year's Eve dinner is yours: protein first, enjoy it, stop when you are full.",on:["b","l"],p:180},
+ "2027-01-01":{t:"Step 4: Add the snack",d:"Plan breakfast, lunch and snack. Dinner is the plan's meat with half your usual carbs on the side.",on:["b","l","s"],p:200},
+ "2027-01-02":{t:"Step 5: Dress rehearsal",d:"The full plan for one day before camp. Weigh the steak raw, log everything and note how training and sleep feel.",on:["b","l","d","s"],p:220,full:1}
+};
+const CAMP=[
+ ["Protein first","Two palm sized portions of meat, chicken, fish or eggs at every meal. Aim for 160 g of protein a day or more."],
+ ["Bring your own","Protein tub and shaker (2 scoops a day is 48 g), 100 g of biltong or droëwors a day, nuts, dates, creatine and a water bottle."],
+ ["Build the plate","Half the plate meat and veg or salad, one cupped hand of rice, pap, potato or bread, a thumb of fat. You are on your feet all day, so some carbs are fine."],
+ ["Breakfast","Eggs if they are there, with fruit and a shake. If it is only porridge or cereal, take a small bowl with the shake."],
+ ["Skip","Seconds, pudding, cooldrinks, juice and the tuck shop. Water at 2 to 3 L in the heat."],
+ ["Micros","Two pieces of fruit a day and veg or salad at lunch and supper cover vitamin C, potassium, folate, fibre and magnesium. Salt your food, you are sweating."],
+ ["No weighing","Do not count at camp. Tick the fuel rules on the home screen and log only if you want to."]
+];
+const SUPPS=[
+ {k:"crea",n:"Creatine monohydrate",dose:"5 g",when:"Morning",slot:0,ev:"Strong",v:"Keep",
+  does:"Tops up the phosphocreatine store your muscles use to remake ATP in short, hard efforts. Over months of training that means more reps at a given load, better repeat sprints and more lean mass.",
+  note:"Take it every day, training or not. Timing does not matter. Expect 1 to 2 kg of water held in muscle in the first weeks, which is not fat. Buy plain monohydrate, nothing fancier.",
+  buy:"Dis-Chem: Biogen Creatine Monohydrate (about R170 for 100 g, R235 for 200 g, R445 for 500 g), NPL and USN. Faithful to Nature: pure creatine 200 g, about R229. 500 g lasts 100 days."},
+ {k:"d3k2",n:"Vitamin D3 + K2 MK-7",dose:"5 000 IU + 100 mcg",when:"Morning, with breakfast",slot:0,ev:"Strong if you are low",v:"Keep, lower dose unless tested",
+  does:"Vitamin D lets you absorb calcium and supports bone, muscle and immune function. K2 switches on the proteins that put calcium into bone rather than soft tissue.",
+  note:"5 000 IU a day is above the adult upper limit of 4 000 IU. You train outdoors in a South African summer, so you may not be low at all. Best move is a vitamin D blood test, 25(OH)D, at Lancet, Ampath or PathCare. Without a test, 1 000 to 2 000 IU a day is the sensible long run dose. K2 works against warfarin.",
+  buy:"Dis-Chem: NRF Vitamin D3 and K2. Clicks: Wellvita Vitamin K2 + D3, 30 capsules. Faithful to Nature: Neogenesis Pure K2 + D3 (4 000 IU + 200 mcg), 60 capsules. An exact 5 000 IU + 100 mcg capsule is mostly an import (iHerb, Takealot, Desertcart)."},
+ {k:"vitc",n:"Vitamin C, buffered",dose:"1 000 mg",when:"Morning",slot:0,ev:"Strong against deficiency, weak beyond",v:"Keep a smaller dose, or eat fruit",
+  does:"Needed to make collagen for tendons, ligaments and skin, helps you absorb iron from plants and works as an antioxidant. Buffered forms (calcium or magnesium ascorbate) are easier on the stomach.",
+  note:"The plan has very little fruit or veg, so some vitamin C makes sense. The need is about 90 mg a day and 200 to 500 mg covers it. The upper limit is 2 000 mg. Some trials suggest 1 000 mg a day blunts part of the endurance training response, so there is no gain in going high. Two pieces of fruit or a cup of broccoli does the same job.",
+  buy:"Clicks: Clicks Buffered Vitamin C (calcium ascorbate), 100 capsules. Dis-Chem: Select Buffered C 1000 mg, 30 tablets, and The Real Thing Nutra C (about R255 to R285). NOW C-1000 Complex Buffered, 90 tablets, about R480."},
+ {k:"coq",n:"CoQ10 ubiquinol",dose:"100 mg",when:"Morning, with food",slot:0,ev:"Limited at your age",v:"Optional, first to drop",
+  does:"CoQ10 carries electrons in the mitochondria, the step that makes most of your ATP, and protects cell membranes as an antioxidant. Ubiquinol is the reduced, better absorbed form.",
+  note:"Your body makes its own, and red meat is one of the richest food sources. The clearer evidence is in people on statins, with heart failure or much older. It is the most expensive item on the list. It can weaken warfarin.",
+  buy:"Dis-Chem: Solal Ubiquinol Co-Q10, 60 capsules (true ubiquinol). Cheaper ubiquinone: Vital Co-enzyme Q10 100 mg, 30 capsules (about R184 on Takealot) or BioLife CoQ10 100 mg (about R169 at Faithful to Nature)."},
+ {k:"prob",n:"Probiotic, multi strain",dose:"10 billion CFU",when:"Morning",slot:0,ev:"Limited for a healthy gut",v:"Optional",
+  does:"Live bacteria that can settle some gut complaints, mainly diarrhoea after antibiotics and some IBS symptoms. Effects depend on the strain and fade when you stop.",
+  note:"A plan this low in fibre gives gut bacteria little to feed on, and a capsule does not fix that. Greens, berries, sweet potato and fermented foods (plain yoghurt, amasi, kefir) do more. Worth using after a course of antibiotics. Keep it cool and check the expiry date.",
+  buy:"Dis-Chem: Vivomixx Revise 10 billion, 30 capsules, about R350, or FoodGrown Broad Spectrum 10 Strain, 60 capsules, about R327. Clicks: 9-Strain Flora Blend, 30 capsules, about R169."},
+ {k:"omega",n:"Omega-3 EPA and DHA",dose:"2 g",when:"With meals, 1 g morning and 1 g evening",slot:2,ev:"Moderate",v:"Keep, or eat oily fish",
+  does:"EPA and DHA are built into every cell membrane, lower blood triglycerides and feed the body's anti-inflammatory signalling. Useful here because the plan has no oily fish.",
+  note:"Read the label for EPA plus DHA per capsule. A 1 000 mg fish oil capsule often holds only 300 mg of EPA and DHA, so 2 g of fish oil is not 2 g of omega-3. Two tins of pilchards or sardines a week does a similar job. Check with a doctor first if you take blood thinners.",
+  buy:"Dis-Chem: Biogen Platinum Supreme Omega 3 (450 mg EPA + 300 mg DHA per capsule). Clicks: The Real Thing Mega Omega Supreme, Revite Omega-3 Double Strength."},
+ {k:"mag",n:"Magnesium glycinate",dose:"400 mg",when:"Evening",slot:1,ev:"Moderate",v:"Keep",
+  does:"A cofactor in energy production, muscle contraction and relaxation, nerve signalling and blood sugar control. The glycinate form is gentle on the gut. People who sweat a lot and eat few greens, nuts and grains often run low.",
+  note:"Check the label for elemental magnesium, which is often only 10 to 20 percent of the capsule weight. The adult upper limit from supplements is 350 mg of elemental magnesium a day. Above that the usual problem is loose stools.",
+  buy:"Clicks: Clicks Expert Magnesium Glycinate, 60 capsules, about R199. Dis-Chem: Revite Magnesium Glycinate, 30 capsules, about R110, or Solal Magnesium Glycinate, 60 capsules, about R450 to R465 (Takealot from about R309)."},
+ {k:"zinc",n:"Zinc bisglycinate",dose:"25 mg",when:"Evening, with food",slot:1,ev:"Strong only if you are short",v:"Probably not needed on this plan",
+  does:"Needed for immune function, wound healing, making protein and DNA, and normal testosterone production.",
+  note:"Red meat is the best everyday source. The base day (rump, mince, droëwors, eggs) already gives roughly 25 to 30 mg by standard food tables, against a need of 11 mg and an upper limit of 40 mg. Adding 25 mg takes you past the limit, and long term high zinc can cause copper deficiency. Keep it for chicken or fish days, or skip it. Never on an empty stomach, it causes nausea.",
+  buy:"Faithful to Nature: BEET Goodness Zinc Glycinate 25 mg, 60 tablets, about R100, or Biolife Zinc 25 mg, 60 tablets, about R95. Dis-Chem and Faithful to Nature: Metagenics Zinc Glycinate, from about R175."},
+ {k:"ashw",n:"Ashwagandha KSM-66",dose:"300 mg",when:"Evening",slot:1,ev:"Moderate for stress, short term",v:"Optional, use in blocks",
+  does:"A root extract used for stress and sleep. In trials of 6 to 8 weeks people reported less stress and fatigue and had lower cortisol. Sleep gains were small and showed mostly at 600 mg a day.",
+  note:"Studied for up to about 3 months. Long term safety is not established, and rare cases of liver injury are on record, usually 2 to 12 weeks after starting. Stop and see a doctor if you get dark urine, yellow eyes, itching or nausea. Not for people with thyroid or autoimmune conditions. Run 8 weeks on and 4 weeks off, and only if stress or sleep needs it.",
+  buy:"Faithful to Nature: PrimeSelf KSM66 Ashwagandha 600 mg, 60 capsules, about R399, Incredible Living Ashwagandha KSM 66, 30 capsules, about R395, or New Leaf Ashwagandha KSM-66 tablets, from about R276."}
+];
+/* Starter food list. n name, u unit, b base amount, then kcal, protein, carbs, fat per base, d default amount. Reference values, rounded. */
+const F=(n,u,b,k,p,c,f,d)=>({n,u,b,k,p,c,f,d:d||b});
+const FOODS=[
+ F("Rump steak, lean, raw weight","g",100,125,22,0,4.1,437.5),F("Sirloin, fat trimmed, raw weight","g",100,130,22,0,4.5,300),F("Beef fillet, raw weight","g",100,155,22,0,7,300),
+ F("Beef mince, cooked","g",100,261,25.9,0,17.6,85),F("Beef mince, lean, cooked","g",100,210,29,0,9.5,130),F("Beef droëwors","g",100,400,35,9,26,100),F("Beef biltong, lean","g",100,270,52,2,6,50),
+ F("Boerewors, grilled","g",100,290,16,2,24,100),F("Lamb chop, grilled","g",100,290,25,0,21,150),F("Pork fillet, raw weight","g",100,120,21,0,3.5,300),
+ F("Chicken breast, skinless, raw weight","g",100,120,22.5,0,2.6,300),F("Chicken breast, skinless, cooked","g",100,165,31,0,3.6,200),F("Chicken thigh, skinless, cooked","g",100,180,25,0,8.5,200),
+ F("Ostrich steak, raw weight","g",100,117,22,0,2.9,300),F("Hake fillet, raw weight","g",100,80,17.5,0,1,300),F("Salmon fillet, raw weight","g",100,208,20,0,13,150),
+ F("Tuna in brine, drained","tin",1,139,30.6,0,1),F("Pilchards in tomato sauce","g",100,130,18,1.5,6,200),
+ F("Egg, fried","egg",1,102,6.3,0.4,8.3,2),F("Egg, boiled","egg",1,78,6.3,0.6,5.3,2),F("Egg, scrambled","egg",1,91,6.1,1,6.7,2),
+ F("Protein shake, Meta Lab","scoop",1,118,24,2,1.5),F("Cottage cheese, low fat","g",100,82,12,3.5,2,200),F("Plain yoghurt, low fat","g",100,63,5.2,7,1.5,200),F("Greek yoghurt, double cream","g",100,130,5,5,10,150),
+ F("Milk, full cream","ml",250,155,8,12,8.5),F("Milk, low fat","ml",250,125,8.3,12,5),F("Amasi","ml",250,160,8.3,11,8.8),F("Cheddar cheese","g",30,121,7.5,0.4,10),
+ F("Sweet potato, half a large one","portion",1,96,2,22,0.1),F("Sweet potato, cooked","g",100,90,2,20.7,0.2,150),F("Potato, boiled","g",100,87,1.9,20,0.1,150),F("White rice, cooked","g",100,130,2.7,28,0.3,150),F("Brown rice, cooked","g",100,123,2.7,25.6,1,150),
+ F("Pap, stiff, cooked","g",100,110,2.5,24,0.4,200),F("Rolled oats, dry","g",40,152,5.3,27,2.6),F("Pasta, cooked","g",100,158,5.8,30.9,0.9,150),F("Brown bread","slice",1,85,3.3,15,1,2),F("White bread","slice",1,90,2.8,17,1,2),
+ F("Banana, medium","banana",1,105,1.3,27,0.4),F("Apple, medium","apple",1,95,0.5,25,0.3),F("Orange, medium","orange",1,62,1.2,15.4,0.2),F("Dates","date",1,22.5,0.2,6,0,2),F("Blueberries","g",100,57,0.7,14.5,0.3,30),F("Strawberries","g",100,32,0.7,7.7,0.3),F("Mango","g",100,60,0.8,15,0.4,150),F("Grapes","g",100,69,0.7,18,0.2),
+ F("Broccoli","g",100,34,2.8,6.6,0.4,150),F("Spinach, cooked","g",100,23,3,3.8,0.3),F("Green beans, cooked","g",100,35,1.9,7.9,0.3,150),F("Green salad, no dressing","g",100,17,1.2,3.3,0.2),F("Tomato, medium","tomato",1,22,1.1,4.8,0.2),F("Cucumber","g",100,15,0.7,3.6,0.1),F("Butternut, cooked","g",100,40,0.9,10.5,0.1,150),F("Carrots","g",100,41,0.9,9.6,0.2),F("Avocado, half","portion",1,160,2,8.5,14.7),
+ F("Olive oil","tsp",1,40,0,0,4.5),F("Butter","tsp",1,36,0,0,4.1),F("Almonds","g",30,174,6.3,6.5,15),F("Mixed nuts","g",30,180,5,6,16),F("Peanut butter","tbsp",1,94,3.6,3.6,8),F("Mayonnaise","tbsp",1,94,0.1,0.1,10.3),F("Honey","tsp",1,21,0,5.8,0),
+ F("Lindt dark chocolate","square",1,50,1,3,4),F("Coca-Cola","ml",330,139,0,35,0),F("Orange juice","ml",250,112,1.7,26,0.5),F("Beer","ml",340,143,1.2,12,0),F("Dry wine","ml",150,125,0.1,4,0),F("Coffee, black","cup",1,2,0,0,0)
+];
+
+/* ---- state helpers ---- */
+function fuelInit(){ const f=st.fuel=st.fuel||{}; f.log=f.log||{}; f.pick=f.pick||{}; f.sup=f.sup||{}; f.have=f.have||{}; f.my=f.my||[]; f.opt=f.opt||{}; return f; }
+let fuelDate=null, addState=null;
+const r0=x=>Math.round(x), r1=x=>Math.round(x*10)/10;
+const sum=a=>a.reduce((t,x)=>({k:t.k+(+x.k||0),p:t.p+(+x.p||0),c:t.c+(+x.c||0),f:t.f+(+x.f||0)}),{k:0,p:0,c:0,f:0});
+const fuelPhase=k=>k<FUEL_BUILD?"pre":k<CAMP_START?"build":k<BUILD_START?"camp":"plan";
+const pickOf=(k,m)=>{ const f=fuelInit(), p=(f.pick[k]||{})[m]; return p!=null&&MEALS[m].o[p]?p:MEALS[m].w[(parse(k).getDay()+6)%7]; };
+const mealOn=(k,m)=>{ const ph=fuelPhase(k); return ph==="camp"?false:ph==="build"?STEPS[k].on.includes(m):true; };
+const hasSession=k=>{ try{ const p=planOf(parse(k)); return !!(p&&p.ses); }catch(e){ return false; } };
+const carbDay=k=>!!fuelInit().opt.carbs&&fuelPhase(k)!=="camp"&&hasSession(k);
+function fuelTarget(k){ const ph=fuelPhase(k);
+ if(ph==="camp") return {p:160};
+ if(ph==="build"&&!STEPS[k].full) return {p:STEPS[k].p};
+ const x=carbDay(k)?sum(CARBS):{k:0,p:0,c:0,f:0}; return {k:BASE.k+x.k,p:r0(BASE.p+x.p),c:r0(BASE.c+x.c),f:r0(BASE.f+x.f)}; }
+const dayLog=k=>fuelInit().log[k]||[];
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function logAdd(k,m,items){ const f=fuelInit(); f.log[k]=f.log[k]||[]; items.forEach(x=>f.log[k].push({id:uid(),m,n:x.n,q:x.q,k:r0(x.k),p:r1(x.p),c:r1(x.c),f:r1(x.f)})); save(); }
+
+/* ---- render ---- */
+function macTile(lab,v,t){ const pc=t?Math.min(100,v/t*100):0; return `<div><b>${r0(v)}<small style="font-size:13px;color:var(--mute)"> g</small></b><span>${lab}${t?" of "+t+" g":""}</span>${t?`<div class="bar" style="margin-top:7px;background:var(--ink3)"><i style="width:${pc}%"></i></div>`:""}</div>`; }
+function rFuel(){ const el=$("#v-fuel"), f=fuelInit(), t=today(); if(!fuelDate) fuelDate=new Date(t);
+ const k=iso(fuelDate), ph=fuelPhase(k), tg=fuelTarget(k), log=dayLog(k), tot=sum(log), isT=+fuelDate===+t;
+ const phName={pre:"The 2027 plan, starting 11 January",build:"Build up week",camp:"Summer camp week",plan:"The 2027 plan"}[ph];
+ let h=`<div class="mono gold">GNA Fuel</div><h2 class="disp" style="font-size:34px;margin:4px 0 12px">Fuel</h2>
+ <div class="wknav" style="margin:0 2px 12px"><button data-fl="day|-1" aria-label="Previous day">\u2039</button><span>${isT?"Today, ":""}${fmt(fuelDate,{weekday:"short",day:"numeric",month:"short"})}</span><button data-fl="day|1" aria-label="Next day">\u203A</button></div>`;
+ /* totals */
+ const left=tg.k?tg.k-tot.k:null;
+ h+=`<div class="card"><div class="count"><div class="big">${r0(tot.k)}</div><div style="flex:1"><div class="mono gold">Calories eaten</div><div style="font-weight:600;margin-top:2px">${tg.k?(left>=0?r0(left)+" left of "+tg.k:r0(-left)+" over "+tg.k):"No calorie target today"}</div><div class="mute" style="font-size:12.5px">${phName}${tg.k&&carbDay(k)?", session carbs added":""}</div></div></div>
+ ${tg.k?`<div class="bar"><i style="width:${Math.min(100,tot.k/tg.k*100)}%;${tot.k>tg.k*1.05?"background:var(--red)":""}"></i></div>`:""}
+ <div class="mac">${macTile("Protein",tot.p,tg.p)}${macTile("Carbs",tot.c,tg.c)}${macTile("Fat",tot.f,tg.f)}</div>${isT?"":`<div class="row"><button class="btn ghost sm" data-fl="today">Back to today</button></div>`}</div>`;
+ /* phase card */
+ if(ph==="build"){ const s=STEPS[k]; h+=`<div class="tile t-gold" style="min-height:0;margin-bottom:12px"><span class="tag">Build up, ${Object.keys(STEPS).indexOf(k)+1} of 5</span><h4>${esc(s.t)}</h4><p>${esc(s.d)}</p><p style="margin-top:8px;font-weight:700">Protein target today: ${s.p} g</p></div>`; }
+ if(ph==="camp"){ h+=`<div class="tile t-green" style="min-height:0;margin-bottom:12px"><span class="tag">3 to 10 January</span><h4>Camp fuel</h4><p>You cannot run the plan at camp, so run the rules. The full plan starts Monday 11 January.</p></div><div class="card">${CAMP.map(x=>`<div class="mrow" style="display:block"><b style="display:block;white-space:normal">${esc(x[0])}</b><span style="font-size:13px;color:var(--cream2)">${esc(x[1])}</span></div>`).join("")}</div>`; }
+ if(ph==="pre") h+=`<div class="note">The build up starts on 29 December, camp runs 3 to 10 January and the full plan starts on 11 January. You can log food on any day.</div>`;
+ /* meals */
+ MKEYS.forEach(m=>{ const M=MEALS[m], mine=log.filter(x=>x.m===m), ms=sum(mine), on=mealOn(k,m);
+  h+=`<div class="sech"><h3>${M.n}</h3><span class="mono mute">${mine.length?r0(ms.k)+" kcal logged":"Nothing logged"}</span></div>`;
+  if(on){ const pi=pickOf(k,m), o=M.o[pi], os=sum(o.i), logged=mine.some(x=>x.pl);
+   h+=`<details class="meal" ${mine.length?"":"open"}><summary><span><b>${esc(o.t)}</b><small>${pi===0?"The original":"Swap "+pi+" of "+(M.o.length-1)} \u00B7 ${r0(os.k)} kcal \u00B7 P ${r0(os.p)} C ${r0(os.c)} F ${r0(os.f)}</small></span></summary><div class="dbody">
+   ${o.i.map(x=>`<div class="mrow"><span>${esc(x.n)}<small>${esc(x.q)}</small></span><b>${r0(x.k)}</b></div>`).join("")}
+   ${m==="d"||m==="l"?`<div class="mrow"><span>Greens on the side<small>Spinach, broccoli, green beans or salad. A fist or two, not counted</small></span><b>free</b></div>`:""}
+   <div class="row"><button class="btn gold sm" data-fl="logmeal|${m}">${logged?"Log it again":"Log this meal"}</button><button class="btn ghost sm" data-fl="swap|${m}">Swap</button></div></div></details>`; }
+  else if(ph==="build") h+=`<div class="note" style="margin-top:0">Not locked in yet today. Eat as normal, protein first, and log it if you want the numbers.</div>`;
+  if(mine.length) h+=`<div class="card" style="padding:6px 18px">${mine.map(x=>`<div class="mrow" style="align-items:center"><span>${esc(x.n)}<small>${esc(x.q)} \u00B7 P ${r0(x.p)} C ${r0(x.c)} F ${r0(x.f)}</small></span><span style="display:flex;align-items:center;gap:10px"><b>${r0(x.k)}</b><button class="x" data-fl="del|${x.id}" aria-label="Remove ${esc(x.n)}">\u00D7</button></span></div>`).join("")}</div>`;
+  h+=`<button class="btn ghost full sm" data-fl="add|${m}" style="margin-bottom:4px">Add food to ${M.n.toLowerCase()}</button>`; });
+ /* session carbs */
+ if(ph!=="camp"&&hasSession(k)){ const cs=sum(CARBS); h+=`<div class="sech"><h3>Session carbs</h3><span class="mono mute">Optional</span></div><div class="card"><p style="font-size:13.5px;color:var(--cream2)">The plan holds carbs at about 59 g. On a training day you can add ${r0(cs.c)} g around the session (${r0(cs.k)} kcal) to protect the quality of the work. Coach to confirm.</p>
+  ${CARBS.map(x=>`<div class="mrow"><span>${esc(x.n)}<small>${esc(x.q)}</small></span><b>${r0(x.k)}</b></div>`).join("")}
+  ${tick(!!f.opt.carbs,"fopt|carbs","Count session carbs in my target on training days","Adds "+r0(cs.k)+" kcal and "+r0(cs.c)+" g carbs to the day's target")}
+  <div class="row"><button class="btn ghost sm" data-fl="logcarbs">Log session carbs</button></div></div>`; }
+ /* supplements */
+ const have=SUPPS.filter(s=>f.have[s.k]), sup=f.sup[k]||{}, done=have.filter(s=>sup[s.k]).length;
+ h+=`<div class="sech"><h3>Supplements</h3><span class="mono mute">${have.length?done+" of "+have.length+" taken":"None bought yet"}</span></div><div class="card">`;
+ if(!have.length) h+=`<p style="font-size:13.5px;color:var(--cream2)">Nothing is marked as bought yet. Open the stack, read what each one does and where to get it, and mark each one as you buy it. It then shows here to tick off every day.</p>`;
+ else ["Morning","Evening","With meals"].forEach((lab,si)=>{ const L=have.filter(s=>s.slot===si); if(!L.length) return; h+=`<div class="mono gold" style="margin:8px 0 2px">${lab}</div>`+L.map(s=>`<div style="display:flex;align-items:center;gap:8px">${tick(!!sup[s.k],"sup|"+k+"|"+s.k,esc(s.n),esc(s.dose))}<button class="ibtn" data-fl="sinfo|${s.k}" aria-label="About ${esc(s.n)}">i</button></div>`).join(""); });
+ h+=`<div class="row"><button class="btn ${have.length?"ghost":"gold"} sm" data-fl="stack">Open the stack</button></div></div>`;
+ /* last 7 days */
+ const days=[]; for(let i=6;i>=0;i--){ const d=addD(fuelDate,-i), dk=iso(d), s=sum(dayLog(dk)), tt=fuelTarget(dk); days.push({d,k:s.k,p:s.p,t:tt.k||0,n:dayLog(dk).length}); }
+ const lg=days.filter(x=>x.n), mx=Math.max(BASE.k,...days.map(x=>x.k)), avg=(a,g)=>a.length?r0(a.reduce((x,y)=>x+g(y),0)/a.length):0;
+ h+=`<div class="sech"><h3>Last 7 days</h3></div><div class="stats"><div class="stat"><b>${lg.length}</b><span>days logged</span></div><div class="stat"><b>${avg(lg,x=>x.k)}</b><span>average kcal</span></div><div class="stat"><b>${avg(lg,x=>x.p)}</b><span>average protein, g</span></div></div>
+ <div class="card"><div class="wk">${days.map(x=>`<div><em>${x.n?r0(x.k):""}</em><i style="height:${x.k/mx*100}%;${x.t&&x.k>x.t*1.05?"background:var(--red)":""}${x.n?"":"background:var(--line)"}"></i><small>${DN[(x.d.getDay()+6)%7]}</small></div>`).join("")}</div><div class="mute" style="font-size:12px;margin-top:10px">Gold is on or under the day's target, red is more than 5 percent over. The plan day is ${BASE.k} kcal: protein ${BASE.p} g, carbs ${BASE.c} g, fat ${BASE.f} g.</div></div>
+ <div class="row" style="margin-bottom:10px"><button class="btn ghost sm" data-fl="shop">Week shop for the original plan</button><button class="btn ghost sm" data-fl="about">About the numbers</button></div><div class="sync" id="syncTxt"></div>`;
+ el.innerHTML=h; showSync();
+}
+
+/* ---- sheets ---- */
+function suppInfo(key){ const s=SUPPS.find(x=>x.k===key), f=fuelInit();
+ sheet(`<div class="mono gold">${esc(s.dose)} \u00B7 ${esc(s.when)}</div><h3>${esc(s.n)}</h3>
+ <div class="phase" style="margin:0 0 12px"><b>${esc(s.v)}</b><span>Evidence: ${esc(s.ev)}</span></div>
+ <label class="f" style="margin-top:0">What it does</label><p>${esc(s.does)}</p><label class="f">Before you buy</label><p>${esc(s.note)}</p><label class="f">Where to get it in South Africa</label><p>${esc(s.buy)}</p>
+ <p class="mute" style="font-size:12px">Prices are as listed online in December 2026 and move. This is general information, not medical advice. Check with a pharmacist or doctor if you take any medicine or have a health condition.</p>
+ <div class="row"><button class="btn ${f.have[key]?"ghost":"gold"}" data-fl="have|${key}">${f.have[key]?"Remove from my stack":"I have bought it"}</button><button class="btn ghost" data-fl="stack">Back to the stack</button></div>`); }
+function stackSheet(){ const f=fuelInit();
+ sheet(`<h3>The supplement stack</h3><p>Tap one to see what it does, what to check and where to buy it. Mark it as bought and it joins your daily tick list.</p>
+ ${SUPPS.map(s=>`<button class="res" data-fl="sinfo|${s.k}"><span style="display:flex;justify-content:space-between;gap:10px"><span>${esc(s.n)}<small>${esc(s.dose)} \u00B7 ${esc(s.when)}</small><small style="color:var(--gold)">${esc(s.v)}</small></span><span class="pill ${f.have[s.k]?"p-done":""}" style="align-self:center;${f.have[s.k]?"":"border:1.5px solid var(--line);color:var(--mute)"}">${f.have[s.k]?"Bought":"Not yet"}</span></span></button>`).join("")}
+ <div class="row"><button class="btn ghost" data-fl="close">Done</button></div>`); }
+function shopSheet(){ sheet(`<h3>Week shop</h3><p>Seven days of the original plan, before any swaps.</p><ul class="plain">
+ <li>Rump steak, lean: 3.1 kg raw (7 portions of 437.5 g)</li><li>Beef droëwors: 700 g</li><li>Beef mince: about 800 g raw, which cooks down to 600 g</li><li>Eggs: 14</li><li>Sweet potatoes: 4 large</li><li>Dates: 14</li><li>Blueberries: 210 g</li>
+ <li>Lindt dark chocolate: 14 squares</li><li>Protein powder: 14 scoops</li><li>Olive oil</li><li>Greens for lunch and dinner: spinach, broccoli, green beans, salad</li></ul>
+ <div class="row"><button class="btn ghost" data-fl="close">Done</button></div>`); }
+function aboutSheet(){ sheet(`<h3>About the numbers</h3>
+ <p>The original meals use the figures from your FatSecret log of 16 November: ${BASE.k} kcal, protein ${BASE.p} g, carbs ${BASE.c} g and fat ${BASE.f} g. Every swap is built to land within about 10 percent of the meal it replaces.</p>
+ <p>Weigh meat raw. The steak figure only holds for raw, lean weight; 437.5 g of cooked rump is closer to 800 kcal.</p>
+ <p>The food list holds rounded reference values per 100 g or per item. For branded food, use the label. Online search uses Open Food Facts, a free and open product database (openfoodfacts.org, Open Database Licence). Only your search words leave the phone.</p>
+ <p>FatSecret is not wired in. Its free developer tier covers United States food only, needs a secret key held on a server, and does not allow its food data to be stored. Keep using the FatSecret app for scanning if you like, and copy the figures in here with Add food, My own.</p>
+ <div class="row"><button class="btn ghost" data-fl="close">Done</button></div>`); }
+
+/* ---- add food ---- */
+const calc=(fd,a)=>{ const x=(+a||0)/fd.b; return {k:fd.k*x,p:fd.p*x,c:fd.c*x,f:fd.f*x}; };
+const unitTxt=(fd,a)=>fd.u==="g"||fd.u==="ml"?a+" "+fd.u:a+" "+fd.u+(+a===1||/^(tsp|tbsp)$/.test(fd.u)?"":"s");
+function addSheet(m){ addState={m,tab:"list",q:"",res:[],sel:null,msg:""}; drawAdd(); }
+function localFind(q){ const all=fuelInit().my.concat(FOODS), w=q.toLowerCase().split(/\s+/).filter(Boolean); return (w.length?all.filter(x=>w.every(t=>x.n.toLowerCase().includes(t))):all).slice(0,40); }
+function drawAdd(){ const a=addState, M=MEALS[a.m]; let h=`<div class="mono gold">${M.n} \u00B7 ${fmt(fuelDate,{weekday:"short",day:"numeric",month:"short"})}</div><h3>Add food</h3>`;
+ if(a.sel){ const fd=a.sel, v=calc(fd,a.amt);
+  h+=`<p style="margin-bottom:6px;color:var(--cream)"><b>${esc(fd.n)}</b></p><p>${r0(fd.k)} kcal per ${fd.b===1?fd.u:fd.b+" "+fd.u} \u00B7 P ${r1(fd.p)} C ${r1(fd.c)} F ${r1(fd.f)}${fd.sv?" \u00B7 label serving "+esc(fd.sv):""}</p>
+  <label class="f" for="fa">How much (${fd.u==="g"||fd.u==="ml"||/^(tsp|tbsp)$/.test(fd.u)?fd.u:fd.u+"s"})</label><input id="fa" type="number" inputmode="decimal" min="0" step="any" value="${a.amt}">
+  <div class="mac" id="fcalc">${calcHtml(v)}</div>
+  ${fd.src==="off"?tick(!!a.keep,"fkeep","Keep in my foods","So it is in the list next time"):""}
+  <div class="row"><button class="btn gold" data-fl="addgo">Add</button><button class="btn ghost" data-fl="addback">Back</button></div>`;
+ } else {
+  h+=`<div class="seg seg3" style="margin:0 0 12px"><button class="${a.tab==="list"?"on":""}" data-fl="tab|list">Food list</button><button class="${a.tab==="web"?"on":""}" data-fl="tab|web">Search online</button><button class="${a.tab==="own"?"on":""}" data-fl="tab|own">My own</button></div>`;
+  if(a.tab==="list"){ const L=localFind(a.q); h+=`<input id="fq" type="search" placeholder="Search the list: steak, egg, rice" value="${esc(a.q)}" autocomplete="off"><div id="fres" style="margin-top:6px">${resHtml(L)}</div>`; }
+  else if(a.tab==="web"){ h+=`<input id="fq" type="search" placeholder="Product name or barcode number" value="${esc(a.q)}" autocomplete="off"><div class="row" style="margin-top:8px"><button class="btn gold sm" data-fl="web">Search Open Food Facts</button></div>
+   <p class="mute" style="font-size:12px;margin:10px 0 0">${esc(a.msg||"Packaged food with a barcode: South African products first, then the world list. Values come from the label as other users entered them, so check them against the pack.")}</p><div id="fres" style="margin-top:6px">${resHtml(a.res)}</div>`; }
+  else { h+=`<p>Type it from a label or from FatSecret. Tick the box to keep it in your list.</p><label class="f" for="on" style="margin-top:0">Name</label><input id="on" placeholder="Woolworths chicken salad">
+   <label class="f" for="oq">Serving</label><input id="oq" placeholder="1 tub, 250 g" value="1 serving">
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="f" for="ok">Calories</label><input id="ok" type="number" inputmode="decimal" min="0" step="any"></div><div><label class="f" for="op">Protein, g</label><input id="op" type="number" inputmode="decimal" min="0" step="any"></div><div><label class="f" for="oc">Carbs, g</label><input id="oc" type="number" inputmode="decimal" min="0" step="any"></div><div><label class="f" for="of">Fat, g</label><input id="of" type="number" inputmode="decimal" min="0" step="any"></div></div>
+   <div style="margin-top:6px">${tick(!!a.keep,"fkeep","Keep in my foods","")}</div><div class="row"><button class="btn gold" data-fl="owngo">Add</button></div>`; }
+  h+=`<div class="row"><button class="btn ghost" data-fl="close">Close</button></div>`;
+ }
+ sheet(h);
+ const q=$("#fq"); if(q){ q.oninput=()=>{ a.q=q.value; if(a.tab==="list") $("#fres").innerHTML=resHtml(localFind(a.q)); }; q.onkeydown=e=>{ if(e.key==="Enter"&&a.tab==="web"){ e.preventDefault(); webSearch(); } }; }
+ const fa=$("#fa"); if(fa) fa.oninput=()=>{ a.amt=fa.value; $("#fcalc").innerHTML=calcHtml(calc(a.sel,a.amt)); };
+}
+const calcHtml=v=>`<div><b>${r0(v.k)}</b><span>kcal</span></div><div><b>${r1(v.p)}</b><span>protein, g</span></div><div><b>${r1(v.c)} / ${r1(v.f)}</b><span>carbs / fat, g</span></div>`;
+function resHtml(L){ addState.shown=L; return L.length?L.map((x,i)=>`<button class="res" data-fl="pick|${i}">${esc(x.n)}<small>${r0(x.k)} kcal per ${x.b===1?x.u:x.b+" "+x.u} \u00B7 P ${r1(x.p)} C ${r1(x.c)} F ${r1(x.f)}${x.src==="my"?" \u00B7 my food":x.src==="off"?" \u00B7 Open Food Facts":""}</small></button>`).join(""):(addState.tab==="list"?`<p class="mute" style="margin-top:10px">Not in the list. Try Search online, or add it under My own.</p>`:""); }
+function offMap(p){ const n=p.nutriments||{}, num=x=>{ const v=parseFloat(x); return isFinite(v)?v:null; };
+ let k=num(n["energy-kcal_100g"]); if(k==null&&num(n.energy_100g)!=null) k=num(n.energy_100g)/4.184; const name=(p.product_name||"").trim(); if(k==null||!name) return null;
+ const sq=num(p.serving_quantity); return {n:name+(p.brands?", "+String(p.brands).split(",")[0].trim():""),u:"g",b:100,k,p:num(n.proteins_100g)||0,c:num(n.carbohydrates_100g)||0,f:num(n.fat_100g)||0,d:sq&&sq>0&&sq<2000?sq:100,sv:p.serving_size||"",src:"off"}; }
+async function webSearch(){ const a=addState, q=(a.q||"").trim(); if(!q) return; a.msg="Searching\u2026"; a.res=[]; drawAdd();
+ const FL="code,product_name,brands,serving_size,serving_quantity,nutriments"; let out=[], failed=false;
+ try{ if(/^\d{8,14}$/.test(q)){ const r=await fetch(`https://world.openfoodfacts.org/api/v2/product/${q}.json?fields=${FL}`); const j=await r.json(); const m=j&&j.product&&offMap(j.product); if(m) out=[m]; }
+  else for(const u of ["za","world"]){ const r=await fetch(`https://${u}.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=20&fields=${FL}`); if(!r.ok){ failed=true; continue; } const j=await r.json(); out=(j.products||[]).map(offMap).filter(Boolean); if(out.length) break; } }
+ catch(e){ failed=true; }
+ if(addState!==a) return; a.res=out; a.msg=out.length?out.length+" found. Check the values against the pack.":failed?"Could not reach Open Food Facts just now. Try again in a minute, or add it under My own.":"Nothing found. Try fewer words, the barcode number, or add it under My own."; drawAdd(); }
+
+/* ---- one handler for the fuel buttons ---- */
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-fl]"); if(!b||b.disabled) return; const [t,a]=b.dataset.fl.split("|"), f=fuelInit(), k=iso(fuelDate||today());
+ const redraw=()=>{ const y=window.scrollY; render(); window.scrollTo(0,y); };
+ if(t==="day"){ fuelDate=addD(fuelDate,+a); render(); window.scrollTo(0,0); }
+ else if(t==="today"){ fuelDate=today(); render(); }
+ else if(t==="swap"){ f.pick[k]=f.pick[k]||{}; f.pick[k][a]=(pickOf(k,a)+1)%MEALS[a].o.length; save(); redraw(); }
+ else if(t==="logmeal"){ const o=MEALS[a].o[pickOf(k,a)]; logAdd(k,a,o.i.map(x=>Object.assign({},x))); f.log[k].slice(-o.i.length).forEach(x=>x.pl=1); save(); redraw(); toast(MEALS[a].n+" logged"); }
+ else if(t==="logcarbs"){ logAdd(k,"s",CARBS); redraw(); toast("Session carbs logged"); }
+ else if(t==="del"){ f.log[k]=(f.log[k]||[]).filter(x=>x.id!==a); if(!f.log[k].length) delete f.log[k]; save(); redraw(); }
+ else if(t==="add") addSheet(a);
+ else if(t==="tab"){ addState.tab=a; addState.sel=null; drawAdd(); }
+ else if(t==="web") webSearch();
+ else if(t==="pick"){ const fd=addState.shown[+a]; if(fd){ addState.sel=fd; addState.amt=fd.d; addState.keep=false; drawAdd(); } }
+ else if(t==="addback"){ addState.sel=null; drawAdd(); }
+ else if(t==="addgo"){ const s=addState, fd=s.sel, amt=+s.amt; if(!(amt>0)) return toast("Enter an amount"); const v=calc(fd,amt); logAdd(k,s.m,[{n:fd.n,q:unitTxt(fd,amt),k:v.k,p:v.p,c:v.c,f:v.f}]);
+  if(s.keep&&fd.src==="off"&&!f.my.some(x=>x.n===fd.n)){ f.my.unshift({n:fd.n,u:fd.u,b:fd.b,k:r0(fd.k),p:r1(fd.p),c:r1(fd.c),f:r1(fd.f),d:fd.d,src:"my"}); save(); }
+  closeSheet(); redraw(); toast("Added"); }
+ else if(t==="owngo"){ const g=id=>$("#"+id).value, n=g("on").trim(), kc=parseFloat(g("ok")); if(!n||!(kc>=0)) return toast("Name and calories needed");
+  const it={n,q:g("oq").trim()||"1 serving",k:kc,p:parseFloat(g("op"))||0,c:parseFloat(g("oc"))||0,f:parseFloat(g("of"))||0}; logAdd(k,addState.m,[it]);
+  if(addState.keep&&!f.my.some(x=>x.n===n)){ f.my.unshift({n:n+" ("+it.q+")",u:"serving",b:1,k:r0(it.k),p:r1(it.p),c:r1(it.c),f:r1(it.f),d:1,src:"my"}); save(); }
+  closeSheet(); redraw(); toast("Added"); }
+ else if(t==="stack") stackSheet();
+ else if(t==="sinfo") suppInfo(a);
+ else if(t==="have"){ f.have[a]=!f.have[a]; save(); stackSheet(); render(); }
+ else if(t==="shop") shopSheet();
+ else if(t==="about") aboutSheet();
+ else if(t==="close") closeSheet();
+ else if(t==="gofuel"){ fuelDate=selDate?new Date(selDate):today(); go("fuel"); }
+});
 
 /* ============ BOOT ============ */
 load();

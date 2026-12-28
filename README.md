@@ -41,6 +41,15 @@ Live: https://greatness-hub-ops.github.io/gna-athlete/kuhle/
 * The Bash: 26 rounds of 1 km plus 3 exercises. The date and the 3 exercises are set in Profile; the build resizes to fit the date (default 10 weeks, Bash on 20 Mar 2027).
 * Profile switches between this and the Foundation Builder; both logs are kept.
 
+## Fuel tab (root app)
+
+* The 2027 eating plan from 11 January: the original day (1 907 kcal, protein 220 g, carbs 59 g, fat 90 g) with like for like swaps for every meal, rotated through the week. Swap changes the meal for that day only.
+* Build up from 29 December to 2 January (one more plan meal each day), camp rules for 3 to 10 January, then the full plan.
+* Food log per meal with calories, protein, carbs and fat against the day's target: log the planned meal in one tap, pick from the built in food list, search Open Food Facts for packaged products, or type your own from a label.
+* Supplement stack: what each one does, what to check, where to buy it in South Africa. Mark one as bought and it joins the daily tick list.
+* Optional session carbs on training days, a week shop list and a 7 day summary.
+* All meals, swaps, supplements and the food list sit in the FUEL block near the end of the script in `index.html`. The log is saved in the same athlete file as the training log.
+
 ## The GNA Power Station (`/powerstation/`)
 
 Live: https://greatness-hub-ops.github.io/gna-athlete/powerstation/
