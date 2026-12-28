@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>E and C</title>
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f7f5f0">
 <meta http-equiv="Cache-Control" content="no-cache">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{ /* Layout: one column app, sticky tab bar, cards with a colour edge per life area. */
-  --paper:#f3f2f7;--card:#ffffff;--ink:#1c1a2b;--muted:#625f76;--line:#dcdae8;--accent:#5b2a86;--on-accent:#ffffff;--soft:#ece9f5;
-  --fin:#0f7b6c;--hea:#c8401f;--spi:#3b55d9;--rel:#b8257a;--gold:#a56a00;
-  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#14131d;--card:#1e1c2b;--ink:#eeecf7;--muted:#a9a5c0;--line:#35324b;--accent:#c9a0f2;--on-accent:#1c1230;--soft:#262338;--fin:#4fd1b8;--hea:#ff8a6b;--spi:#93a5ff;--rel:#f283c3;--gold:#f0bd4f}}
-:root[data-theme="dark"]{color-scheme:dark;--paper:#14131d;--card:#1e1c2b;--ink:#eeecf7;--muted:#a9a5c0;--line:#35324b;--accent:#c9a0f2;--on-accent:#1c1230;--soft:#262338;--fin:#4fd1b8;--hea:#ff8a6b;--spi:#93a5ff;--rel:#f283c3;--gold:#f0bd4f}
+:root{ /* One look by choice: white leather, gold line work, ink text. Layout: one column, tab bar, framed cards. */
+  color-scheme:light;
+  --paper:#f7f5f0;--card:rgba(255,255,255,.8);--ink:#2a251d;--muted:#6f6657;--line:#dccfae;--accent:#8c6a1e;--on-accent:#2a251d;--soft:rgba(176,138,54,.09);
+  --fin:#8c6a1e;--hea:#8c6a1e;--spi:#8c6a1e;--rel:#8c6a1e;--gold:#8c6a1e;
+  --foil:linear-gradient(120deg,#b98a2e,#e6cb7c 38%,#c39636 62%,#edd791 82%,#ad7c1f);
+  --display:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Georgia,serif;--body:"Jost","Avenir Next","Century Gothic",system-ui,sans-serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0}
@@ -203,6 +203,51 @@ section.pa,section.pb{border-top:6px solid var(--pc)}
 .msg{margin:10px 0 0;font-weight:600;color:var(--hea)}
 .msg.ok{color:var(--fin)}
 .stack{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+
+/* white leather and gold */
+body{background:linear-gradient(rgba(247,245,240,.58),rgba(247,245,240,.58)),#f7f5f0 url(leather.jpg);background-size:auto,512px 512px}
+h1,h2,h3{font-weight:600;letter-spacing:0}
+.top h1{font-size:clamp(2.8rem,9vw,4.4rem);font-weight:600;letter-spacing:.01em;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{letter-spacing:.28em;font-weight:500;color:var(--accent)}
+.sub{font-size:1.02rem}
+.strip{height:1px;max-width:240px;background:var(--foil)}.strip i{display:none}
+.logo{border-radius:4px;border:1px solid var(--line);box-shadow:none}
+.chip,.chip:nth-child(3n+2),.chip:nth-child(3n){background:rgba(255,255,255,.72);border:1px solid #c9ad66;border-radius:3px;color:var(--ink)}
+.chip strong{font-family:var(--display);font-size:1.7rem;font-weight:600;color:var(--accent)}
+.chip span{color:var(--muted);opacity:1}
+.tabs{background:rgba(247,245,240,.9);border-bottom:1px solid #c9ad66;gap:2px}
+.tabs a,.tabs a:nth-child(n){--k:var(--accent);background:none;color:var(--muted);border:0;border-bottom:2px solid transparent;border-radius:0;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:500;padding:10px 12px}
+.tabs a:hover{color:var(--accent);border-color:transparent}
+.tabs a[aria-current="page"]{background:none;color:var(--accent);border-bottom-color:#b08a36;font-weight:600}
+h2{font-size:2.1rem;color:var(--ink)}
+.card>h3,.area header h3{font-size:1.5rem}
+.q-head h3{font-size:1.4rem}
+.card,.q,.area{background:var(--card);border:1px solid #c9ad66;border-radius:3px;outline:1px solid rgba(176,138,54,.22);outline-offset:-6px;padding:22px}
+.q{border-left:1px solid #c9ad66}
+.q .q-n{background:none;color:var(--accent);border:1px solid #c9ad66;font-family:var(--display);font-size:1.05rem;font-weight:600;padding:0 9px}
+.area,section.pa,section.pb{border-top:1px solid #c9ad66}
+.area header h3{color:var(--ink)}
+.who{letter-spacing:.22em;font-weight:500}
+.pa,.pb,.us{--pc:var(--accent)}
+textarea,input[type=text],input[type=date],select{background:rgba(255,255,255,.85);border-color:var(--line);border-radius:2px}
+.said{border-radius:2px;background:rgba(176,138,54,.08)}
+.btn{background:var(--foil);color:var(--ink);border-radius:2px;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:600;padding:11px 16px}
+.btn.ghost{background:rgba(255,255,255,.6);color:var(--accent);border:1px solid #c9ad66}
+.btn.big{font-size:.9rem;padding:14px 22px}
+.rm{letter-spacing:.04em}
+.day{background:rgba(255,255,255,.7);border-color:#d9c690}
+.day[aria-pressed=true],.kept[aria-pressed=true]{background:var(--foil);border-color:#b08a36;color:var(--ink)}
+.day.today{box-shadow:0 0 0 2px #b08a36}
+.kept{border-radius:2px;background:rgba(255,255,255,.7);border-color:#c9ad66}
+.std-head strong{font-family:var(--display);font-size:1.25rem;font-weight:600;color:var(--ink)}
+.fact{background:rgba(176,138,54,.08);border-left:1px solid #b08a36;border-radius:2px}
+.bar{border-radius:0;height:6px}.bar i{background:var(--foil);border-radius:0}
+.total{border-top:1px solid #b08a36}
+.total b,.big{font-family:var(--display);font-size:1.6rem;font-weight:600}
+.priv{border-left:1px solid #c9ad66}
+.note{background:rgba(255,255,255,.8);border-color:#c9ad66;border-radius:2px}
+.monthbar h2{font-size:1.6rem}
+th{letter-spacing:.16em;font-weight:500}
 </style>
 <main id="main"><p class="loading">Connecting.</p></main>
 </div>
